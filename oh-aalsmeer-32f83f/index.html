@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Restaurant Oh! · Aalsmeer</title>
+<meta name="description" content="Restaurant Oh! aan de Ophelialaan in Aalsmeer. Koken met liefde, serveren met passie. Dinsdag t/m zondag vanaf 17:00.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23ad9459'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-style='italic' font-size='28' fill='%23fff' text-anchor='middle'%3EOh!%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Sans:wght@400;500;600&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<style>
+:root{
+  --avond:#0f1a3d;      /* hun navy */
+  --avond-2:#17244f;
+  --messing:#ad9459;    /* hun goudkleurige logo-cirkel */
+  --messing-licht:#cdb886;
+  --celadon:#a8c4b8;    /* de groene borden */
+  --blad:#e8eee9;
+  --wit:#fbfcfa;
+  --inkt:#1a2238;
+  --grijs:#5a6272;
+  --lijn:rgba(26,34,56,.16);
+  --display:"EB Garamond",Georgia,serif;
+  --body:"Instrument Sans",system-ui,sans-serif;
+  --script:"Mrs Saint Delafield",cursive;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;font-family:var(--body);color:var(--inkt);background:var(--wit);font-size:1rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.1;margin:0}
+p{margin:0 0 1em}
+:focus-visible{outline:2px solid var(--messing);outline-offset:3px}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+
+/* knoppen */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;padding:.85em 1.5em;border-radius:999px;font-weight:600;font-size:.95rem;text-decoration:none;border:1.5px solid transparent;transition:background .2s,color .2s,border-color .2s}
+.btn-messing{background:var(--messing);color:#fff}
+.btn-messing:hover{background:#9a8249}
+.btn-lijn{border-color:rgba(255,255,255,.45);color:#fff}
+.btn-lijn:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.btn-donker{background:var(--avond);color:#fff}
+.btn-donker:hover{background:var(--avond-2)}
+.btn-lijn-donker{border-color:var(--avond);color:var(--avond)}
+.btn-lijn-donker:hover{background:var(--avond);color:#fff}
+
+/* logo */
+.zegel{display:inline-grid;place-items:center;border-radius:50%;background:var(--messing);color:#fff;font-family:var(--script);line-height:1;flex:none}
+.zegel span{transform:translate(-4%,8%)}
+
+/* header */
+.kop{position:fixed;inset:0 0 auto;z-index:50;background:var(--avond);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+.kop .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.merk{display:flex;align-items:center;gap:.7rem;text-decoration:none}
+.merk .zegel{width:44px;height:44px;font-size:30px}
+.merk b{font-family:var(--display);font-weight:500;font-size:1.25rem;letter-spacing:.01em}
+.nav{display:flex;align-items:center;gap:1.6rem}
+.nav a{text-decoration:none;font-size:.95rem;color:rgba(255,255,255,.82)}
+.nav a:hover{color:#fff}
+.nav .btn{color:#fff;padding:.6em 1.2em}
+.burger{display:none;background:none;border:0;color:#fff;width:44px;height:44px;cursor:pointer;padding:10px}
+.burger span{display:block;height:2px;background:currentColor;margin:5px 0;transition:transform .25s,opacity .25s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:min(100vh,860px);padding-top:68px;background:var(--avond);color:#fff}
+.hero-tekst{display:flex;flex-direction:column;justify-content:center;padding:clamp(2rem,5vw,5rem) clamp(1.5rem,4vw,4.5rem)}
+.hero .zegel{width:clamp(110px,12vw,150px);height:clamp(110px,12vw,150px);font-size:clamp(70px,8vw,98px);margin-bottom:2rem}
+.hero h1{font-size:clamp(2.4rem,4.6vw,4.1rem);font-weight:400;letter-spacing:-.01em;max-width:13ch}
+.hero .onder{color:rgba(255,255,255,.78);font-size:1.07rem;max-width:34ch;margin:1.4rem 0 2rem}
+.knoppen{display:flex;flex-wrap:wrap;gap:.8rem}
+.hero-foto{position:relative;overflow:hidden}
+.hero-foto img{width:100%;height:100%;object-fit:cover;animation:rust 1.8s ease-out both}
+.hero-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,26,61,.35),transparent 30%)}
+.vandaag{position:absolute;right:clamp(1rem,3vw,2.5rem);bottom:clamp(1rem,3vw,2.5rem);z-index:1;background:var(--wit);color:var(--inkt);border-radius:14px;padding:1rem 1.25rem;max-width:280px;box-shadow:0 12px 30px rgba(10,16,40,.3)}
+.vandaag strong{display:block;font-family:var(--display);font-size:1.25rem;font-weight:500}
+.vandaag small{color:var(--grijs);font-size:.88rem}
+@keyframes rust{from{transform:scale(1.05)}to{transform:none}}
+
+/* welkom */
+.welkom{background:var(--blad);padding:clamp(4rem,9vw,7.5rem) 0}
+.welkom .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,6vw,6rem);align-items:center}
+.portret{position:relative}
+.portret img{border-radius:220px 220px 14px 14px;aspect-ratio:4/5;object-fit:cover;object-position:top;width:100%}
+.portret figcaption{position:absolute;left:50%;bottom:-1.6rem;transform:translateX(-50%) rotate(-4deg);font-family:var(--script);font-size:3.4rem;color:var(--avond);white-space:nowrap;line-height:1}
+.welkom h2{font-size:clamp(2.1rem,4vw,3.2rem);color:var(--avond);margin-bottom:1.4rem}
+.welkom .lead{font-family:var(--display);font-size:1.35rem;line-height:1.45;color:var(--inkt)}
+.welkom p{max-width:58ch;color:#323a4f}
+.seizoen{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:2rem 0}
+.seizoen div{border-top:1.5px solid var(--avond);padding-top:.8rem}
+.seizoen h3{font-size:1.2rem;color:var(--avond);margin-bottom:.3rem}
+.seizoen p{font-size:.94rem;margin:0}
+.motto{font-family:var(--display);font-style:italic;font-size:1.25rem;color:var(--avond);margin-top:1.5rem}
+
+/* bar-strook */
+.strook{height:clamp(160px,26vw,320px);background:url(img/toog.jpg) center/cover no-repeat}
+
+/* kaart */
+.kaart{padding:clamp(4rem,9vw,7rem) 0;background:var(--wit)}
+.kaart-kop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem 2rem;margin-bottom:2.2rem}
+.kaart h2{font-size:clamp(2.3rem,4.5vw,3.5rem);color:var(--avond)}
+.kaart-kop p{max-width:44ch;color:var(--grijs);margin:0}
+.kaart-grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:clamp(2rem,4vw,3.5rem);align-items:start}
+.tabs{display:flex;gap:.4rem;overflow-x:auto;padding-bottom:.4rem;margin-bottom:1.8rem;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;font:inherit;font-weight:500;font-size:.95rem;border:1.5px solid var(--lijn);background:transparent;color:var(--inkt);padding:.55em 1.1em;border-radius:999px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.tabs button:hover{border-color:var(--avond)}
+.tabs button[aria-selected=true]{background:var(--avond);border-color:var(--avond);color:#fff}
+.paneel h3{font-size:1.5rem;color:var(--messing);font-style:italic;font-weight:400;margin:1.8rem 0 .6rem}
+.paneel h3:first-child{margin-top:0}
+.gerecht{display:grid;grid-template-columns:1fr auto;gap:.1rem 1rem;padding:.85rem 0;border-bottom:1px solid var(--lijn)}
+.gerecht .naam{font-family:var(--display);font-size:1.28rem;line-height:1.25;display:flex;align-items:baseline;gap:.4rem;flex-wrap:wrap}
+.gerecht .prijs{font-family:var(--display);font-size:1.2rem;color:var(--avond);white-space:nowrap}
+.gerecht .uitleg{grid-column:1/-1;color:var(--grijs);font-size:.92rem}
+.veg{display:inline-flex;align-items:center;gap:.25rem;font-family:var(--body);font-size:.72rem;font-weight:600;color:#3d7560;background:#dcebe3;border-radius:999px;padding:.1em .55em .1em .4em;transform:translateY(-2px)}
+.veg svg{width:11px;height:11px}
+.noot{font-size:.92rem;color:var(--grijs);margin-top:1.1rem;font-style:italic}
+.samen{background:var(--blad);border-radius:12px;padding:.9rem 1.1rem;margin-top:1rem;border:0}
+.samen .uitleg{color:#454d60}
+
+.buiten{position:sticky;top:96px;background:var(--avond);color:#fff;border-radius:18px;padding:2rem 1.8rem 2.2rem;text-align:center;overflow:hidden}
+.buiten::before{content:"Oh!";position:absolute;right:-30px;top:30px;font-family:var(--script);font-size:260px;line-height:1;color:rgba(255,255,255,.05);pointer-events:none}
+.buiten .zegel{width:64px;height:64px;font-size:42px;margin-bottom:1rem}
+.buiten h3{font-family:var(--display);font-size:1.75rem;color:var(--messing-licht);font-weight:500;letter-spacing:.04em;margin-bottom:.3rem}
+.buiten .klein{font-size:.86rem;color:rgba(255,255,255,.65);margin-bottom:1.4rem}
+.buiten dl{margin:0;position:relative}
+.buiten dt{font-family:var(--display);color:var(--messing-licht);font-size:1rem;letter-spacing:.06em;margin-top:1.1rem}
+.buiten dd{margin:.15rem 0 0;font-family:var(--display);font-size:1.2rem;line-height:1.35}
+
+/* proeverij */
+.proeverij{background:var(--avond);color:#fff;padding:clamp(4rem,9vw,7rem) 0}
+.proeverij .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,6vw,5.5rem);align-items:center}
+.proeverij img{border-radius:14px;aspect-ratio:1;object-fit:cover;width:100%}
+.gangen{font-family:var(--display);font-size:clamp(5.5rem,12vw,9rem);line-height:.8;color:var(--messing-licht);font-weight:400}
+.gangen small{display:block;font-size:1.5rem;color:#fff;margin-top:.8rem}
+.proeverij h2{font-size:clamp(2rem,3.6vw,2.8rem);margin:1.6rem 0 1rem}
+.proeverij p{color:rgba(255,255,255,.8);max-width:46ch}
+.prijsregel{display:flex;align-items:baseline;gap:.6rem;font-family:var(--display);font-size:1.9rem;margin:1.4rem 0 1.8rem}
+.prijsregel small{font-family:var(--body);font-size:.9rem;color:rgba(255,255,255,.65)}
+
+/* oh2go */
+.oh2go{background:var(--blad);padding:clamp(4rem,9vw,7rem) 0}
+.oh2go-kop{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.5rem 3rem;align-items:end;margin-bottom:2.6rem}
+.oh2go h2{font-size:clamp(2.2rem,4.2vw,3.3rem);color:var(--avond)}
+.korting{display:grid;place-items:center;text-align:center;width:150px;height:150px;border-radius:50%;background:var(--messing);color:#fff;font-family:var(--display);line-height:1;transform:rotate(-8deg)}
+.korting b{font-size:3.3rem;font-weight:500;display:block}
+.korting span{font-family:var(--body);font-size:.8rem;font-weight:600;display:block;margin-top:.2rem}
+.oh2go-intro{max-width:60ch;color:#323a4f}
+.stappen{list-style:none;padding:0;margin:2.4rem 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;counter-reset:stap}
+.stappen li{counter-increment:stap;background:var(--wit);border-radius:14px;padding:1.4rem 1.3rem 1.5rem;position:relative}
+.stappen li::before{content:counter(stap);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--avond);font-family:var(--display);font-size:1.1rem;color:var(--avond);margin-bottom:.9rem}
+.stappen li{font-size:.97rem}
+.catering{margin-top:2.5rem;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.5rem 2rem;align-items:center;background:var(--avond);color:#fff;border-radius:18px;padding:clamp(1.6rem,4vw,2.6rem)}
+.catering h3{font-size:1.9rem;margin-bottom:.6rem;color:var(--messing-licht)}
+.catering p{margin:0;color:rgba(255,255,255,.82);max-width:56ch}
+
+/* walking dinner */
+.walking{padding:clamp(4rem,9vw,7rem) 0;background:var(--wit)}
+.walking .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(2rem,6vw,5.5rem);align-items:center}
+.walking h2{font-size:clamp(2.2rem,4.2vw,3.3rem);color:var(--avond);margin-bottom:1.3rem}
+.walking .lead{font-family:var(--display);font-size:1.35rem;line-height:1.45}
+.walking p{max-width:56ch;color:#323a4f}
+.gelegenheden{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.4rem 0 2rem;padding:0;list-style:none}
+.gelegenheden li{border:1.5px solid var(--lijn);border-radius:999px;padding:.35em 1em;font-size:.92rem}
+.walking img{border-radius:14px 14px 220px 220px;aspect-ratio:4/5;object-fit:cover;width:100%}
+
+/* contact */
+.contact{background:var(--avond);color:#fff;padding:clamp(4rem,9vw,7rem) 0 clamp(3rem,6vw,4rem)}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr);gap:clamp(2rem,4vw,3.5rem)}
+.contact h2{font-size:clamp(2.2rem,4.2vw,3.3rem);margin-bottom:2.4rem}
+.contact h3{font-size:1.35rem;color:var(--messing-licht);margin-bottom:.8rem}
+.tijden{width:100%;border-collapse:collapse}
+.tijden td{padding:.55rem 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.tijden td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.tijden .dicht td:last-child{color:rgba(255,255,255,.55)}
+.contact address{font-style:normal;line-height:1.8}
+.contact address a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3)}
+.contact address a:hover{border-color:var(--messing-licht)}
+.sociaal{display:flex;gap:.6rem;margin-top:1.3rem}
+.sociaal a{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3);transition:border-color .2s,background .2s}
+.sociaal a:hover{border-color:var(--messing-licht);background:rgba(255,255,255,.06)}
+.sociaal svg{width:18px;height:18px;fill:#fff}
+.kaartje{border-radius:14px;overflow:hidden;min-height:300px;background:var(--avond-2)}
+.kaartje iframe{width:100%;height:100%;min-height:300px;border:0;display:block;filter:grayscale(.3)}
+.reserveer-blok{margin-top:3rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,.14);display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between}
+.reserveer-blok p{margin:0;color:rgba(255,255,255,.8);max-width:56ch}
+
+footer{background:#0a1230;color:rgba(255,255,255,.6);font-size:.88rem;padding:1.6rem 0 4.2rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem}
+.ribbon{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:60;background:rgba(26,34,56,.92);color:#fff;font-size:.78rem;padding:.45em 1.1em;border-radius:999px;white-space:nowrap;pointer-events:none}
+
+/* tablet / telefoon */
+@media (max-width:1000px){
+  .kaart-grid{grid-template-columns:minmax(0,1fr)}
+  .buiten{position:relative;top:0;max-width:520px}
+  .stappen{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .contact-grid{grid-template-columns:1fr 1fr}
+  .kaartje{grid-column:1/-1}
+}
+@media (max-width:860px){
+  .burger{display:block}
+  .nav{position:fixed;top:68px;left:0;right:0;background:var(--avond);flex-direction:column;align-items:stretch;gap:0;padding:.5rem 20px 1.5rem;border-bottom:1px solid rgba(255,255,255,.1);transform:translateY(-120%);visibility:hidden;transition:transform .3s ease,visibility .3s}
+  .nav.open{transform:none;visibility:visible}
+  .nav a{padding:.9rem 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:1.05rem}
+  .nav .btn{margin-top:1rem;border-bottom:0}
+  .hero{grid-template-columns:1fr;min-height:0}
+  .hero-foto{order:-1;height:44vh;min-height:280px}
+  .hero-foto::after{background:linear-gradient(0deg,rgba(15,26,61,.55),transparent 45%)}
+  .hero-tekst{padding:2.2rem 20px 3rem}
+  .hero .zegel{position:relative;z-index:2;align-self:flex-end;width:104px;height:104px;font-size:68px;margin:-5.4rem 0 .4rem;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+  .hero h1{max-width:14ch}
+  .vandaag{display:none}
+  .welkom .wrap,.proeverij .wrap,.walking .wrap{grid-template-columns:1fr}
+  .portret{max-width:420px;margin:0 auto 1.5rem}
+  .oh2go-kop{grid-template-columns:1fr}
+  .korting{width:120px;height:120px;justify-self:start}
+  .korting b{font-size:2.6rem}
+  .catering{grid-template-columns:1fr}
+  .walking img{max-width:420px}
+}
+@media (max-width:560px){
+  .stappen{grid-template-columns:1fr}
+  .seizoen{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:minmax(0,1fr)}
+  .hero h1{font-size:2.35rem}
+  .portret figcaption{font-size:2.8rem}
+  .btn{padding:.85em 1.25em}
+  .ribbon{font-size:.7rem}
+}
+@media (max-width:860px) and (max-height:500px){ .hero .zegel{display:none} }
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="kop">
+  <div class="wrap">
+    <a class="merk" href="#top" aria-label="Restaurant Oh!, naar boven">
+      <span class="zegel" aria-hidden="true"><span>Oh!</span></span>
+      <b>Restaurant Oh!</b>
+    </a>
+    <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu openen"><span></span><span></span><span></span></button>
+    <nav class="nav" id="nav" aria-label="Hoofdmenu">
+      <a href="#kaart">Menu</a>
+      <a href="#proeverij">Proeverij</a>
+      <a href="#oh2go">Oh2Go</a>
+      <a href="#walking-dinner">Walking dinner</a>
+      <a href="#contact">Contact</a>
+      <a class="btn btn-messing" href="https://module.lafourchette.com/nl_NL/module/253529-72423" target="_blank" rel="noopener">Reserveren</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-tekst">
+      <span class="zegel" aria-hidden="true"><span>Oh!</span></span>
+      <h1>Wij koken met liefde en serveren met passie.</h1>
+      <p class="onder">Restaurant aan de Ophelialaan in Aalsmeer. Een uitgebreide kaart, wekelijks iets buiten de kaart en een proeverij van tien gangen.</p>
+      <div class="knoppen">
+        <a class="btn btn-messing" href="https://module.lafourchette.com/nl_NL/module/253529-72423" target="_blank" rel="noopener">Reserveer een tafel</a>
+        <a class="btn btn-lijn" href="#kaart">Bekijk het menu</a>
+      </div>
+    </div>
+    <div class="hero-foto">
+      <img src="img/tafel.jpg" alt="Gedekte tafel bij Restaurant Oh! met groene borden en wijnglazen" fetchpriority="high">
+      <div class="vandaag" id="vandaag">
+        <strong>Dinsdag t/m zondag</strong>
+        <small>17:00 tot 23:00 · maandag gesloten</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="welkom" aria-labelledby="welkom-t">
+    <div class="wrap">
+      <figure class="portret" style="margin:0">
+        <img src="img/rob-en-arran.jpg" alt="Rob en Arran van Restaurant Oh! bij de bar" loading="lazy">
+        <figcaption>Rob &amp; Arran</figcaption>
+      </figure>
+      <div>
+        <h2 id="welkom-t">Welkom bij Oh!</h2>
+        <p class="lead">Wij serveren u de heerlijkste gerechten en wijnen van onze uitgebreide menukaart, en wekelijks wisselende verrassingen buiten de kaart om.</p>
+        <p>Alleen maar het beste: verse ingrediënten en heerlijke maaltijden. Wij werken veel samen met lokale leveranciers en koken met verse producten en biologische groenten. Ook een proeverij van 10 gangen behoort tot de mogelijkheden.</p>
+        <div class="seizoen">
+          <div><h3>In de zomer</h3><p>gaan de ramen en deuren van onze grote serre open.</p></div>
+          <div><h3>In de winter</h3><p>steken we binnen de kaarsjes aan, extra gezellig.</p></div>
+        </div>
+        <p>Volg ons op <a href="https://www.facebook.com/restaurantoh" target="_blank" rel="noopener">Facebook</a> en <a href="https://www.instagram.com/restaurant_oh" target="_blank" rel="noopener">Instagram</a> voor het laatste nieuws en speciale acties.</p>
+        <p class="motto">Wij hopen u snel te mogen verwelkomen in ons restaurant!</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="strook" role="img" aria-label="De bar van Restaurant Oh! met flessen en groen"></div>
+
+  <section class="kaart" id="kaart" aria-labelledby="kaart-t">
+    <div class="wrap">
+      <div class="kaart-kop">
+        <h2 id="kaart-t">Het menu</h2>
+        <p>Van bites bij de borrel tot de kaasplank van Sandy. Gerechten met een groen blaadje zijn vegetarisch.</p>
+      </div>
+      <div class="kaart-grid">
+        <div>
+          <div class="tabs" role="tablist" aria-label="Onderdelen van het menu">
+            <button role="tab" id="t-voor" aria-controls="p-voor" aria-selected="true">Bites &amp; voorgerechten</button>
+            <button role="tab" id="t-hoofd" aria-controls="p-hoofd" aria-selected="false" tabindex="-1">Hoofdgerechten</button>
+            <button role="tab" id="t-salade" aria-controls="p-salade" aria-selected="false" tabindex="-1">Salades</button>
+            <button role="tab" id="t-dessert" aria-controls="p-dessert" aria-selected="false" tabindex="-1">Desserts</button>
+            <button role="tab" id="t-kids" aria-controls="p-kids" aria-selected="false" tabindex="-1">Kidsmenu</button>
+          </div>
+
+          <div class="paneel" role="tabpanel" id="p-voor" aria-labelledby="t-voor">
+            <h3>Bites</h3>
+            <div class="gerecht"><span class="naam">Brood</span><span class="prijs">€ 6,50</span></div>
+            <div class="gerecht"><span class="naam">Olijven</span><span class="prijs">€ 6,50</span></div>
+            <div class="gerecht"><span class="naam">Ibérico-ham</span><span class="prijs">€ 22,50</span></div>
+            <h3>Voorgerechten</h3>
+            <div class="gerecht"><span class="naam">Tonijntartaar</span><span class="prijs">€ 19,50</span><span class="uitleg">Tomasu, wasabimayonaise</span></div>
+            <div class="gerecht"><span class="naam">Paling op brioche</span><span class="prijs">€ 18,50</span><span class="uitleg">Appel, krokante ui</span></div>
+            <div class="gerecht"><span class="naam">Bietencarpaccio <span class="veg"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M10.5 1.5C5 1.5 1.5 4 1.5 8.5c0 .7.1 1.3.3 2C3 6.8 5.5 5 8 4 5.8 5.4 4 7.3 3 10.3c4.8.5 7.5-3 7.5-8.8z" fill="currentColor"/></svg>vega</span></span><span class="prijs">€ 15,50</span><span class="uitleg">Tijm, geitenkaas, sinaasappel</span></div>
+            <div class="gerecht"><span class="naam">Rundercarpaccio</span><span class="prijs">€ 16,50</span><span class="uitleg">Creekstone rund, pesto, pijnboompitten, Parmezaanse kaas, rucola</span></div>
+            <div class="gerecht"><span class="naam">Gerookte ribeye</span><span class="prijs">€ 19,50</span><span class="uitleg">Van Frank’s Smokehouse, mierikswortelmayonaise, pijnboompitten</span></div>
+            <div class="gerecht"><span class="naam">Suikerbrood</span><span class="prijs">€ 18,50</span><span class="uitleg">Ibéricoham, truffelmascarpone</span></div>
+            <div class="gerecht"><span class="naam">Époisses-soufflé</span><span class="prijs">€ 16,50</span><span class="uitleg">Ingelegde rode ui, roodfruitschuim, peer, hazelnoot</span></div>
+            <div class="gerecht samen"><span class="naam">Proeverij van voorgerechten</span><span class="prijs">€ 25,50 p.p.</span><span class="uitleg">Een selectie van onze voorgerechten om samen van te genieten, minimaal 2 personen (prijs per persoon).</span></div>
+          </div>
+
+          <div class="paneel" role="tabpanel" id="p-hoofd" aria-labelledby="t-hoofd" hidden>
+            <h3>Hoofdgerechten</h3>
+            <div class="gerecht"><span class="naam">Kalfstournedos</span><span class="prijs">€ 38,50</span><span class="uitleg">Paddenstoelenroomsaus</span></div>
+            <div class="gerecht"><span class="naam">Ibérico-rack</span><span class="prijs">€ 36,50</span><span class="uitleg">Pedro Ximénez-saus</span></div>
+            <div class="gerecht"><span class="naam">Zeebaars</span><span class="prijs">€ 34,50</span><span class="uitleg">Prei, antiboise</span></div>
+            <div class="gerecht"><span class="naam">Tonijnmoot</span><span class="prijs">€ 39,50</span><span class="uitleg">Sojasaus</span></div>
+            <div class="gerecht"><span class="naam">Knolselderijsteak <span class="veg"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M10.5 1.5C5 1.5 1.5 4 1.5 8.5c0 .7.1 1.3.3 2C3 6.8 5.5 5 8 4 5.8 5.4 4 7.3 3 10.3c4.8.5 7.5-3 7.5-8.8z" fill="currentColor"/></svg>vega</span></span><span class="prijs">€ 32,50</span><span class="uitleg">Café de Paris-boter</span></div>
+            <div class="gerecht"><span class="naam">Wisselende ravioli</span><span class="prijs">€ 28,50</span><span class="uitleg">Vraag naar onze huidige vulling</span></div>
+            <div class="gerecht samen"><span class="naam">Proeverij van hoofdgerechten</span><span class="prijs">€ 43,50 p.p.</span><span class="uitleg">Een selectie van onze hoofdgerechten om samen van te genieten, minimaal 2 personen (prijs per persoon).</span></div>
+            <p class="noot">De hoofdgerechten worden geserveerd met puree en verse groenten.</p>
+            <h3>Bijgerechten</h3>
+            <div class="gerecht"><span class="naam">Huisgemaakte friet</span><span class="prijs">€ 5,50</span></div>
+            <div class="gerecht"><span class="naam">Salade</span><span class="prijs">€ 5,50</span></div>
+          </div>
+
+          <div class="paneel" role="tabpanel" id="p-salade" aria-labelledby="t-salade" hidden>
+            <h3>Salades</h3>
+            <div class="gerecht"><span class="naam">Salade gerookte ribeye</span><span class="prijs">€ 26,50</span></div>
+            <div class="gerecht"><span class="naam">Salade rundercarpaccio</span><span class="prijs">€ 26,50</span></div>
+            <div class="gerecht"><span class="naam">Salade geitenkaas <span class="veg"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M10.5 1.5C5 1.5 1.5 4 1.5 8.5c0 .7.1 1.3.3 2C3 6.8 5.5 5 8 4 5.8 5.4 4 7.3 3 10.3c4.8.5 7.5-3 7.5-8.8z" fill="currentColor"/></svg>vega</span></span><span class="prijs">€ 26,50</span></div>
+          </div>
+
+          <div class="paneel" role="tabpanel" id="p-dessert" aria-labelledby="t-dessert" hidden>
+            <h3>Desserts</h3>
+            <div class="gerecht"><span class="naam">Sticky toffee pudding</span><span class="prijs">€ 10,00</span><span class="uitleg">Vanille-ijs</span></div>
+            <div class="gerecht"><span class="naam">MonChou</span><span class="prijs">€ 10,00</span><span class="uitleg">Kersentopping</span></div>
+            <div class="gerecht"><span class="naam">Chocolademousse</span><span class="prijs">€ 10,00</span><span class="uitleg">Olijfolie, zeezout</span></div>
+            <div class="gerecht"><span class="naam">Wisselende smaken ijs van Pepijn</span><span class="prijs">€ 3,50</span><span class="uitleg">Prijs per bol</span></div>
+            <div class="gerecht"><span class="naam">Kaasplank van Sandy</span><span class="prijs">€ 19,50</span></div>
+          </div>
+
+          <div class="paneel" role="tabpanel" id="p-kids" aria-labelledby="t-kids" hidden>
+            <h3>Kidsmenu</h3>
+            <div class="gerecht"><span class="naam">Krokante kiphaasjes</span><span class="prijs">€ 19,50</span></div>
+            <div class="gerecht"><span class="naam">Kroket, frikandel of kaasstengels</span><span class="prijs">€ 17,50</span></div>
+            <div class="gerecht"><span class="naam">Kipsaté</span><span class="prijs">€ 19,50</span></div>
+            <div class="gerecht"><span class="naam">Ravioli <span class="veg"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M10.5 1.5C5 1.5 1.5 4 1.5 8.5c0 .7.1 1.3.3 2C3 6.8 5.5 5 8 4 5.8 5.4 4 7.3 3 10.3c4.8.5 7.5-3 7.5-8.8z" fill="currentColor"/></svg>vega</span></span><span class="prijs">€ 19,50</span></div>
+            <div class="gerecht"><span class="naam">Tournedos</span><span class="prijs">€ 22,50</span></div>
+            <p class="noot">Onze kindergerechten worden geserveerd met friet, salade en appelmoes.</p>
+          </div>
+        </div>
+
+        <aside class="buiten" aria-labelledby="buiten-t">
+          <span class="zegel" aria-hidden="true"><span>Oh!</span></span>
+          <h3 id="buiten-t">Buiten de kaart</h3>
+          <p class="klein">Wekelijks wisselend, vraag ernaar. Laatst op het bord:</p>
+          <dl>
+            <dt>Voorgerecht</dt><dd>Brioche met pastrami en gefrituurde zuurkool</dd>
+            <dt>Soep</dt><dd>Bospaddenstoelensoep</dd>
+            <dt>Hoofdgerechten</dt><dd>Gekonfijte eendenbout<br>Taurus ribeye<br>Vis van de dag</dd>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="proeverij" id="proeverij" aria-labelledby="proeverij-t">
+    <div class="wrap">
+      <div>
+        <div class="gangen" aria-hidden="true">10<small>gangen van de chef</small></div>
+        <h2 id="proeverij-t">De proeverij</h2>
+        <p>Geniet van een menu van 10 gangen van de chef: een uitgebreide mix van gerechten die op onze kaart staan, maar ook gerechten die alleen buiten de kaart om te krijgen zijn.</p>
+        <div class="prijsregel">€ 90,00 <small>per persoon</small></div>
+        <p style="font-size:.95rem">Een proeverij is uitsluitend mogelijk als deze van tevoren is gereserveerd.</p>
+        <div class="knoppen" style="margin-top:1.6rem">
+          <a class="btn btn-messing" href="https://module.lafourchette.com/nl_NL/module/253529-72423" target="_blank" rel="noopener">Reserveer de proeverij</a>
+        </div>
+      </div>
+      <img src="img/proeverij.jpg" alt="Gerechten van Restaurant Oh! op een leisteen plank" loading="lazy">
+    </div>
+  </section>
+
+  <section class="oh2go" id="oh2go" aria-labelledby="oh2go-t">
+    <div class="wrap">
+      <div class="oh2go-kop">
+        <div>
+          <h2 id="oh2go-t">Oh2Go: afhalen &amp; genieten</h2>
+          <p class="oh2go-intro" style="margin-top:1.2rem">Liever thuis genieten van onze gerechten? Dat kan! Bekijk ons menu, kies je favorieten en bel ons om je bestelling door te geven. Wij zorgen dat alles vers bereid en op tijd voor je klaarstaat, zodat jij alleen nog maar hoeft te komen ophalen en te genieten.</p>
+        </div>
+        <div class="korting" aria-label="10 procent korting bij afhalen"><div><b>10%</b><span>korting bij afhalen</span></div></div>
+      </div>
+      <p class="oh2go-intro">Als extra voordeel ontvang je bij afhalen altijd 10% korting op je hele bestelling. Een mooie reden om zelf langs te komen!</p>
+      <ol class="stappen">
+        <li>Bekijk ons <a href="#kaart">menu</a> en maak je keuze.</li>
+        <li>Bel ons op <a href="tel:+31297785793">0297 785 793</a> om je bestelling door te geven en een ophaaltijd af te spreken.</li>
+        <li>Kom op het afgesproken tijdstip langs en haal je verse maaltijd op.</li>
+        <li>Geniet thuis van je bestelling, met 10% korting!</li>
+      </ol>
+      <div class="catering">
+        <div>
+          <h3>Luxe thuiscatering</h3>
+          <p>Laat je verrassen door de kwaliteit en creativiteit van Restaurant Oh!, maar dan lekker thuis, in de tuin, op de boot of aan tafel met vrienden. Wij verzorgen het met liefde.</p>
+        </div>
+        <a class="btn btn-messing" href="mailto:info@restaurantoh.nl?subject=Thuiscatering">Vraag naar de mogelijkheden</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="walking" id="walking-dinner" aria-labelledby="walking-t">
+    <div class="wrap">
+      <div>
+        <h2 id="walking-t">Walking dinner</h2>
+        <p class="lead">Heb je iets te vieren? Een walking dinner is een mooie manier om een avond te genieten van elkaar én van heerlijke hapjes en drankjes.</p>
+        <ul class="gelegenheden" aria-label="Gelegenheden">
+          <li>Jubileum</li><li>Verjaardag</li><li>Bedrijfsfeest</li><li>Andere feestelijke gebeurtenis</li>
+        </ul>
+        <p>In verschillende gangen worden de hele avond de meest feestelijke en smakelijke gerechten langsgebracht. Zowel bij het afhuren van het restaurant als op een locatie naar uw keuze is van alles mogelijk.</p>
+        <p>Wij denken graag met u mee. Wilt u een avond zorgeloos genieten, begeleid door eten, drinken, (live) muziek en gezelligheid? Vraag bij ons naar de mogelijkheden!</p>
+        <div class="knoppen" style="margin-top:1.6rem">
+          <a class="btn btn-donker" href="mailto:info@restaurantoh.nl?subject=Walking%20dinner">Mail ons over uw feest</a>
+          <a class="btn btn-lijn-donker" href="tel:+31297785793">Bel 0297 785 793</a>
+        </div>
+      </div>
+      <img src="img/walking2.jpg" alt="Een rij borden met burrata en ham, klaar voor een walking dinner van Restaurant Oh!" loading="lazy">
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-t">
+    <div class="wrap">
+      <h2 id="contact-t">Tot ziens aan de Ophelialaan</h2>
+      <div class="contact-grid">
+        <div>
+          <h3>Openingstijden</h3>
+          <table class="tijden">
+            <tbody>
+              <tr><td>Dinsdag t/m zondag</td><td>17:00 – 23:00</td></tr>
+              <tr class="dicht"><td>Maandag</td><td>gesloten</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h3>Adres &amp; contact</h3>
+          <address>
+            Restaurant Oh!<br>
+            Ophelialaan 102<br>
+            1431 HM Aalsmeer<br>
+            <a href="tel:+31297785793">0297 785 793</a><br>
+            <a href="mailto:info@restaurantoh.nl">info@restaurantoh.nl</a>
+          </address>
+          <div class="sociaal">
+            <a href="https://www.facebook.com/restaurantoh" target="_blank" rel="noopener" aria-label="Restaurant Oh! op Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H7.5V14h2.7v8h3.3z"/></svg></a>
+            <a href="https://www.instagram.com/restaurant_oh" target="_blank" rel="noopener" aria-label="Restaurant Oh! op Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm4.9-8.9a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zM21.9 8c-.1-1.6-.4-3-1.6-4.2S17.6 2.2 16 2.1C14.4 2 9.6 2 8 2.1 6.4 2.2 5 2.5 3.8 3.7S2.2 6.4 2.1 8C2 9.6 2 14.4 2.1 16c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.6.1 6.4.1 8 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.6.1-6.4 0-8zm-2.1 9.7a3.2 3.2 0 0 1-1.8 1.8c-1.3.5-4.3.4-5.7.4s-4.4.1-5.7-.4a3.2 3.2 0 0 1-1.8-1.8C4.3 16.4 4.4 13.4 4.4 12s-.1-4.4.4-5.7A3.2 3.2 0 0 1 6.6 4.5C7.9 4 10.9 4.1 12.3 4.1s4.4-.1 5.7.4a3.2 3.2 0 0 1 1.8 1.8c.5 1.3.4 4.3.4 5.7s.1 4.4-.4 5.7z"/></svg></a>
+          </div>
+        </div>
+        <div class="kaartje">
+          <iframe title="Kaart met de locatie van Restaurant Oh!, Ophelialaan 102 in Aalsmeer" loading="lazy" src="https://maps.google.com/maps?q=Ophelialaan%20102%2C%201431%20HM%20Aalsmeer&amp;z=15&amp;output=embed"></iframe>
+        </div>
+      </div>
+      <div class="reserveer-blok">
+        <p>Reserveren gaat het snelst online. Vragen? Stuur een e-mail naar <a href="mailto:info@restaurantoh.nl">info@restaurantoh.nl</a>.</p>
+        <a class="btn btn-messing" href="https://module.lafourchette.com/nl_NL/module/253529-72423" target="_blank" rel="noopener">Reserveer een tafel</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Restaurant Oh! 2026 · Ophelialaan 102, Aalsmeer</span>
+    <span>Eigen foto’s van Restaurant Oh!</span>
+  </div>
+</footer>
+<div class="kw-strip" role="note">Voorbeeld door <b>Kievits Webdesign</b><span class="kw-sep">·</span><a href="https://wa.me/31634268481?text=Hoi%20Marco%2C%20ik%20heb%20de%20nieuwe%20website%20voor%20Oh!%20gezien." target="_blank" rel="noopener">Interesse? App Marco</a></div>
+<style>.kw-strip{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9999;background:#111;color:#fff;font:500 13px/1.3 system-ui,sans-serif;padding:9px 16px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.3);display:flex;gap:8px;align-items:center}
+.kw-strip b{color:#f0c66b;font-weight:600}.kw-strip a{color:#7ee2a8;font-weight:700;text-decoration:none}.kw-strip a:hover{text-decoration:underline}
+@media (max-width:420px){.kw-strip{font-size:12px;padding:8px 12px}}</style>
+
+<script>
+(function(){
+  var burger=document.querySelector('.burger'),nav=document.getElementById('nav');
+  burger.addEventListener('click',function(){
+    var open=burger.getAttribute('aria-expanded')!=='true';
+    burger.setAttribute('aria-expanded',open);
+    burger.setAttribute('aria-label',open?'Menu sluiten':'Menu openen');
+    nav.classList.toggle('open',open);
+  });
+  nav.addEventListener('click',function(e){
+    if(e.target.closest('a')){burger.setAttribute('aria-expanded','false');burger.setAttribute('aria-label','Menu openen');nav.classList.remove('open');}
+  });
+
+  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+  function kies(t,focus){
+    tabs.forEach(function(x){
+      var sel=x===t;
+      x.setAttribute('aria-selected',sel);
+      x.tabIndex=sel?0:-1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden=!sel;
+    });
+    if(focus)t.focus();
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){kies(t)});
+    t.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'){kies(tabs[(i+1)%tabs.length],true);e.preventDefault()}
+      if(e.key==='ArrowLeft'){kies(tabs[(i-1+tabs.length)%tabs.length],true);e.preventDefault()}
+    });
+  });
+
+  // Open of dicht vandaag (dinsdag t/m zondag 17:00-23:00)
+  var v=document.getElementById('vandaag'),d=new Date(),dag=d.getDay(),u=d.getHours();
+  if(v){
+    if(dag===1){v.innerHTML='<strong>Vandaag gesloten</strong><small>Morgen vanaf 17:00 weer open</small>';}
+    else if(u>=17&&u<23){v.innerHTML='<strong>Nu open</strong><small>Vandaag tot 23:00</small>';}
+    else if(u<17){v.innerHTML='<strong>Vanavond open</strong><small>Vandaag van 17:00 tot 23:00</small>';}
+  }
+})();
+</script>
+<!-- counter --><script data-goatcounter="https://kievits.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><!-- /counter -->
+</body>
+</html>

@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mevrouw Meijer · Restaurant in het Oude Noorden, Rotterdam</title>
+<meta name="description" content="Mevrouw Meijer: een wisselend, seizoensgebonden viergangenmenu aan de Gerard Scholtenstraat in Rotterdam. Woensdag tot en met zaterdag vanaf 18:00.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234a2648'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' fill='%23f3e6e3'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Karla:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --plum:#4a2648;      /* hun eigen paars, dieper */
+  --plum-2:#6b3f69;
+  --wall:#dfe7e3;      /* blauwgroen bloemetjesbehang */
+  --wall-2:#c9d6d1;
+  --linen:#fbf9f4;     /* tafellinnen */
+  --rose:#d8a29c;      /* rosé, bloemetjes */
+  --ink:#2b1f2b;
+  --muted:#5f5560;
+  --serif:'Bodoni Moda', Georgia, serif;
+  --sans:'Karla', system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--wall);color:var(--ink);font:400 1.0625rem/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* behang-patroon: kleine takjes, als het bloemetjesbehang binnen */
+.paper{
+  background-color:var(--wall);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%236b3f69' stroke-opacity='.22' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M30 50c4-10 4-20 0-30M30 38c-6-2-9-6-10-11M30 32c5-2 8-6 9-10'/%3E%3Cpath d='M90 110c4-10 4-20 0-30M90 98c-6-2-9-6-10-11M90 92c5-2 8-6 9-10'/%3E%3C/g%3E%3Cg fill='%23d8a29c' fill-opacity='.55'%3E%3Ccircle cx='30' cy='18' r='4'/%3E%3Ccircle cx='90' cy='78' r='4'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* header */
+.top{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,box-shadow .3s}
+.top.solid{background:var(--plum);box-shadow:0 1px 0 rgba(0,0,0,.15)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{font-family:var(--serif);font-size:1.15rem;letter-spacing:.32em;color:#fff;text-decoration:none;white-space:nowrap}
+.nav{display:flex;gap:26px;align-items:center}
+.nav a{color:#fff;text-decoration:none;font-size:.98rem}
+.nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.nav .btn-small{border:1px solid rgba(255,255,255,.7);padding:7px 16px;border-radius:999px}
+.menu-toggle{display:none;background:none;border:0;color:#fff;padding:10px;margin-right:-10px;cursor:pointer}
+.menu-toggle span{display:block;width:24px;height:1.5px;background:currentColor;margin:6px 0;transition:transform .25s,opacity .25s}
+@media (max-width:820px){
+  .menu-toggle{display:block}
+  .nav{position:fixed;top:66px;left:0;right:0;bottom:0;background:var(--plum);flex-direction:column;align-items:flex-start;gap:0;padding:18px 20px;transform:translateX(100%);transition:transform .3s;visibility:hidden}
+  .nav a{font-family:var(--serif);font-size:1.7rem;padding:12px 0;width:100%;border-bottom:1px solid rgba(255,255,255,.12)}
+  .nav .btn-small{border:0;border-bottom:1px solid rgba(255,255,255,.12);border-radius:0;padding:12px 0}
+  body.open .nav{transform:none;visibility:visible}
+  body.open .top{background:var(--plum)}
+  body.open .menu-toggle span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+  body.open .menu-toggle span:nth-child(2){opacity:0}
+  body.open .menu-toggle span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:560px;max-height:980px;color:#fff;overflow:hidden;background:var(--plum)}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s ease}
+.slides img.on{opacity:1}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,14,30,.55) 0%,rgba(30,14,30,.05) 30%,rgba(30,14,30,.25) 55%,rgba(30,14,30,.85) 100%)}
+.hero-text{position:absolute;z-index:2;left:0;right:0;bottom:0;padding-bottom:clamp(36px,7vh,80px)}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(3rem,10vw,7.6rem);line-height:.95;margin:0 0 18px;letter-spacing:.02em}
+.hero h1 small{display:block;font-size:.26em;letter-spacing:.42em;margin-bottom:.9em;opacity:.92;font-style:normal}
+.hero p{max-width:34em;font-size:clamp(1.05rem,2.2vw,1.25rem);margin:0 0 26px;color:#f6eef0}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;text-decoration:none;font-weight:600;font-size:1rem;padding:14px 26px;border-radius:999px;border:1px solid transparent;transition:background .2s,color .2s}
+.btn-rose{background:var(--rose);color:var(--ink)}
+.btn-rose:hover{background:#e7b7b1}
+.btn-line{border-color:rgba(255,255,255,.8);color:#fff}
+.btn-line:hover{background:rgba(255,255,255,.12)}
+.btn-plum{background:var(--plum);color:#fff}
+.btn-plum:hover{background:var(--plum-2)}
+.btn-ghost{border-color:var(--plum);color:var(--plum)}
+.btn-ghost:hover{background:var(--plum);color:#fff}
+.hero .wrap{animation:rise .6s ease-out both}
+@keyframes rise{from{transform:translateY(10px);opacity:.4}to{transform:none;opacity:1}}
+
+.facts{background:var(--plum);color:#fff}
+.facts .wrap{display:flex;flex-wrap:wrap;gap:10px 40px;padding-top:18px;padding-bottom:18px;font-size:.98rem}
+.facts a{text-decoration:none}
+.facts a:hover{text-decoration:underline}
+.facts strong{font-weight:600;color:var(--rose)}
+
+/* secties */
+section{padding:clamp(64px,10vw,120px) 0}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,5vw,3.5rem);line-height:1.05;margin:0 0 22px;color:var(--plum)}
+h3{font-family:var(--serif);font-weight:500;font-size:1.45rem;margin:0 0 8px;color:var(--plum)}
+.lead{font-size:1.2rem;line-height:1.6}
+p{margin:0 0 1em}
+
+.welkom .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,6vw,80px);align-items:center}
+.welkom figure{margin:0;position:relative}
+.welkom figure img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:220px 220px 6px 6px}
+.welkom .note{margin-top:26px;padding-left:18px;border-left:2px solid var(--rose);color:var(--muted)}
+
+/* menukaart */
+.menu{padding-top:clamp(64px,9vw,110px)}
+.carte{max-width:760px;margin:0 auto;background:var(--linen);border-radius:4px;padding:clamp(34px,6vw,64px) clamp(24px,6vw,72px);box-shadow:0 30px 60px -30px rgba(74,38,72,.45);text-align:center;position:relative}
+.carte::before{content:"";position:absolute;inset:12px;border:1px solid rgba(74,38,72,.22);pointer-events:none;border-radius:2px}
+.carte h2{margin-bottom:8px}
+.carte .sub{color:var(--muted);max-width:30em;margin:0 auto 34px}
+.price-main{display:flex;justify-content:center;align-items:baseline;gap:16px;font-family:var(--serif);margin:0 0 14px}
+.price-main span{font-size:1.7rem;color:var(--ink)}
+.price-main b{font-weight:400;font-size:2.6rem;color:var(--plum)}
+.gangen{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:26px 0 34px;border-top:1px solid rgba(74,38,72,.2);border-bottom:1px solid rgba(74,38,72,.2)}
+.gangen div{padding:16px 6px;font-size:.95rem;color:var(--muted)}
+.gangen div+div{border-left:1px solid rgba(74,38,72,.2)}
+.gangen em{display:block;font-family:var(--serif);font-style:italic;font-size:1.25rem;color:var(--plum)}
+.extra-title{font-family:var(--serif);font-style:italic;font-size:1.3rem;color:var(--plum);margin:0 0 10px}
+.extras{list-style:none;padding:0;margin:0 auto 30px;max-width:460px;text-align:left}
+.extras li{display:flex;align-items:baseline;gap:10px;padding:9px 0}
+.extras li::after{content:"";order:2;flex:1;border-bottom:1px dotted rgba(74,38,72,.45);transform:translateY(-4px)}
+.extras .n{order:1}
+.extras .p{order:3;font-family:var(--serif);font-size:1.15rem;color:var(--plum);white-space:nowrap}
+.extras small{color:var(--muted)}
+.wijn{max-width:32em;margin:0 auto;color:var(--ink)}
+.menu-foot{text-align:center;margin-top:36px}
+
+.gerechten{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:clamp(48px,7vw,80px)}
+.gerechten img{width:100%;height:100%;object-fit:cover;border-radius:4px}
+.gerechten img:nth-child(1){grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.gerechten img:nth-child(n+2){aspect-ratio:1}
+.gerechten img:nth-child(1){min-height:100%}
+@media (max-width:820px){
+  .gerechten{grid-template-columns:repeat(2,1fr)}
+  .gerechten img:nth-child(1){grid-column:span 2;grid-row:auto;aspect-ratio:4/3}
+}
+
+/* verhaal */
+.verhaal{background:var(--plum);color:#f3e9ee}
+.verhaal h2{color:#fff}
+.verhaal .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,80px);align-items:start}
+.verhaal figure{margin:0;position:sticky;top:96px}
+.verhaal figure img{border-radius:4px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.quote{font-family:var(--serif);font-style:italic;font-size:clamp(1.4rem,2.6vw,1.9rem);line-height:1.35;color:#fff;margin:30px 0;padding:0}
+.quote cite{display:block;font-family:var(--sans);font-style:normal;font-size:.95rem;margin-top:12px;color:var(--rose)}
+.bron{font-size:.95rem;color:#d9c6d2}
+details.artikel{margin-top:28px;border-top:1px solid rgba(255,255,255,.2)}
+details.artikel summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:600;color:#fff;display:flex;justify-content:space-between;align-items:center}
+details.artikel summary::-webkit-details-marker{display:none}
+details.artikel summary::after{content:"+";font-family:var(--serif);font-size:1.8rem;line-height:1;color:var(--rose);transition:transform .25s}
+details.artikel[open] summary::after{transform:rotate(45deg)}
+.artikel h3{color:#fff;font-size:1.3rem;margin-top:1.4em}
+.artikel p{color:#eaddE6}
+
+/* reserveren */
+.reserveren .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px);align-items:center}
+.res-card{background:var(--linen);padding:clamp(28px,4vw,44px);border-radius:4px;box-shadow:0 30px 60px -34px rgba(74,38,72,.5)}
+.res-card ul{padding-left:1.1em;margin:0 0 24px}
+.res-card li{margin-bottom:10px}
+.res-card .ctas{margin-top:8px}
+.klein{font-size:.9rem;color:var(--muted);margin-top:18px}
+.reserveren figure{margin:0}
+.reserveren figure img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px}
+
+/* vacatures */
+.werk{padding:0 0 clamp(64px,10vw,120px)}
+.werk .box{border-top:1px solid rgba(74,38,72,.25);padding-top:clamp(40px,6vw,64px);display:grid;grid-template-columns:1fr 1.3fr;gap:30px;align-items:start}
+.werk h2{font-size:clamp(1.9rem,4vw,2.6rem)}
+
+/* bezoek */
+.bezoek{background:var(--linen)}
+.bezoek .wrap{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:clamp(28px,4vw,56px)}
+.bezoek dl{margin:0}
+.bezoek dt{font-family:var(--serif);font-style:italic;color:var(--plum);font-size:1.15rem;margin-top:16px}
+.bezoek dt:first-child{margin-top:0}
+.bezoek dd{margin:2px 0 0}
+.bezoek a{text-decoration-color:var(--rose);text-underline-offset:3px}
+.deur{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px}
+.map{border-radius:4px;overflow:hidden;min-height:340px;height:100%;background:var(--wall-2)}
+.map iframe{border:0;width:100%;height:100%;min-height:340px;display:block}
+
+footer{background:var(--plum);color:#e6d7e1;padding:40px 0 80px;font-size:.95rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+footer .logo{font-size:1rem}
+footer a{color:#fff}
+
+.ribbon{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:60;background:rgba(43,31,43,.92);color:#fff;font-size:.8rem;padding:6px 14px;border-radius:999px;white-space:nowrap}
+
+@media (max-width:820px){
+  .welkom .wrap,.verhaal .wrap,.reserveren .wrap,.werk .box,.bezoek .wrap{grid-template-columns:1fr}
+  .welkom figure{order:-1;max-width:420px}
+  .verhaal figure{position:static;max-width:460px}
+  .reserveren figure{display:none}
+  .gangen{grid-template-columns:repeat(2,1fr)}
+  .gangen div:nth-child(3){border-left:0}
+  .gangen div:nth-child(n+3){border-top:1px solid rgba(74,38,72,.2)}
+  .deur{aspect-ratio:4/3}
+  .hero h1 small{letter-spacing:.18em;font-size:.24em}
+}
+@media (max-width:420px){
+  .logo{letter-spacing:.22em;font-size:1rem}
+  .btn{padding:13px 20px}
+  .ribbon{font-size:.72rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="#home">MEVROUW MEIJER</a>
+    <button class="menu-toggle" aria-label="Menu openen" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+    <nav class="nav" id="nav" aria-label="Hoofdmenu">
+      <a href="#menu">Menu</a>
+      <a href="#wie-wij-zijn">Wie wij zijn</a>
+      <a href="#bezoek">Openingstijden</a>
+      <a href="#vacatures">Vacatures</a>
+      <a class="btn-small" href="#reserveren">Reserveren</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home" aria-label="Welkom bij Mevrouw Meijer" style="padding:0">
+  <div class="slides" aria-hidden="true">
+    <img class="on" src="img/saus.webp" alt="">
+    <img src="img/oesters-champagne.jpg" alt="" loading="lazy">
+    <img src="img/zaal.webp" alt="" loading="lazy">
+    <img src="img/tafel-rose.jpg" alt="" loading="lazy">
+  </div>
+  <div class="hero-text">
+    <div class="wrap">
+      <h1><small>Restaurant · Rotterdam</small>Mevrouw<br>Meijer</h1>
+      <p>Lekker, eerlijk en seizoensgebonden eten en drinken, ongecompliceerd en met veel aandacht voor onze gasten. Woensdag tot en met zaterdag, vanaf 18:00.</p>
+      <div class="ctas">
+        <a class="btn btn-rose" href="#reserveren">Tafel reserveren</a>
+        <a class="btn btn-line" href="#menu">Bekijk het menu</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="facts">
+  <div class="wrap">
+    <span><strong>Open</strong> wo t/m za vanaf 18:00</span>
+    <a href="#bezoek">Gerard Scholtenstraat 37b, Rotterdam</a>
+    <a href="tel:+31104663367">010 466 33 67</a>
+  </div>
+</div>
+
+<section class="welkom paper" id="welkom">
+  <div class="wrap">
+    <div>
+      <h2>Welkom bij Mevrouw Meijer</h2>
+      <p class="lead">Bij Mevrouw Meijer draait alles om lekker, eerlijk en seizoensgebonden eten en drinken; ongecompliceerd en met veel aandacht voor onze gasten.</p>
+      <p>We serveren een wisselend menu van vier gangen. Er is keuze uit minstens twee opties per gang en natuurlijk kun je ook volledig vegetarisch eten. Het menu is naar wens uit te breiden met oesters, huisgemaakte charcuterie en/of kaas.</p>
+      <p>Daarbij voeren we een kleine, kenmerkende wijnkaart, met de mogelijkheid om per gang een bijpassende wijn te bestellen.</p>
+      <p class="note">Blauw bloemetjesbehang, brocante servies en landelijke tafels en stoelen: alsof je een Franse huiskamer binnenstapt, in het Oude Noorden.</p>
+    </div>
+    <figure>
+      <img src="img/behang.webp" alt="Gedekte tafel bij Mevrouw Meijer voor het bloemetjesbehang" loading="lazy">
+    </figure>
+  </div>
+</section>
+
+<section class="menu paper" id="menu" style="padding-top:0">
+  <div class="wrap">
+    <div class="carte">
+      <h2>Menu</h2>
+      <p class="sub">Een altijd wisselend, seizoensgebonden viergangenmenu, met per gang de keuze uit twee gerechten. We werken samen met verschillende boeren en leveranciers uit onze directe omgeving.</p>
+
+      <p class="price-main"><span>Viergangenmenu</span><b>62,-</b></p>
+      <div class="gangen" aria-label="Vier gangen, keuze uit twee per gang">
+        <div><em>Eerste</em>keuze uit twee</div>
+        <div><em>Tweede</em>keuze uit twee</div>
+        <div><em>Derde</em>keuze uit twee</div>
+        <div><em>Vierde</em>keuze uit twee</div>
+      </div>
+      <p>Volledig vegetarisch eten kan altijd. Een gerecht staat nooit langer dan twee of drie weken op de kaart, zo koken we met ingrediënten op het moment dat ze het lekkerst zijn.</p>
+
+      <p class="extra-title" style="margin-top:34px">Uit te breiden met</p>
+      <ul class="extras">
+        <li><span class="n">Oesters</span><span class="p">3,5</span></li>
+        <li><span class="n">Charcuterie <small>(klein 8,5)</small></span><span class="p">15,-</span></li>
+        <li><span class="n">Brood van Aap Noot Brood met boter</span><span class="p">6,5</span></li>
+        <li><span class="n">Plateau de fromage</span><span class="p">16,-</span></li>
+      </ul>
+
+      <p class="extra-title">Wijn</p>
+      <p class="wijn">Een kleine, kenmerkende wijnkaart. Bij elke gang kun je een bijpassende wijn bestellen.</p>
+    </div>
+
+    <div class="gerechten">
+      <img src="img/gerecht-1.webp" alt="Gerecht van Mevrouw Meijer met bladgroen en groene olie" loading="lazy">
+      <img src="img/gerecht-3.webp" alt="Hoofdgerecht van Mevrouw Meijer" loading="lazy">
+      <img src="img/charcuterie.webp" alt="Bord met charcuterie en ingelegde augurken" loading="lazy">
+      <img src="img/gerecht-5.jpg" alt="Groentegerecht met wortel" loading="lazy">
+      <img src="img/gerecht-2.webp" alt="Gerecht in een witte schaal" loading="lazy">
+      <img src="img/gerecht-4.webp" alt="Voorgerecht aan tafel" loading="lazy">
+      <img src="img/oesters-champagne.jpg" alt="Oesters en champagne aan tafel" loading="lazy">
+      <img src="img/zaal.webp" alt="De zaal van Mevrouw Meijer" loading="lazy">
+      <img src="img/tafel-rose.jpg" alt="Tafel met oesters, garnalen en wijn" loading="lazy">
+    </div>
+    <div class="menu-foot"><a class="btn btn-plum" href="#reserveren">Reserveer een tafel</a></div>
+  </div>
+</section>
+
+<section class="verhaal" id="wie-wij-zijn">
+  <div class="wrap">
+    <figure><img src="img/oesters-champagne.jpg" alt="Oesters en champagne aan tafel bij Mevrouw Meijer" loading="lazy"></figure>
+    <div>
+      <h2>Wie wij zijn</h2>
+      <p class="lead">Maria Brederode en haar echtgenoot Nils Wijnbergh zijn samen het gezicht van Mevrouw Meijer. Nils werkte er jarenlang en nam het restaurant in 2018 over van Richard Meijer; sinds kort is Maria mede-eigenaar.</p>
+      <p>Ze praten dag en nacht over eten. Krijgt Maria zin in een ingrediënt, dan gaat Nils ermee aan de slag, en zoekt zij er een bijpassende wijn bij. Bij de boer halen ze altijd een heel lam en koken daarmee tot het op is.</p>
+      <blockquote class="quote">“Wat je er altijd in moet stoppen? Tijd. Dat geldt voor vriendschappen en relaties, maar zeker ook voor eten.”<cite>Maria</cite></blockquote>
+      <p class="bron">Uit het stuk dat Marciëlle van der Kraan van de Buik van Rotterdam over ons schreef.</p>
+
+      <details class="artikel">
+        <summary>Lees het hele stuk</summary>
+        <h3>Van eerste kus tot mede-eigenaar: Maria en Nils bouwen samen verder aan Mevrouw Meijer</h3>
+        <p>Sinds enkele maanden vormen Maria Brederode en haar echtgenoot Nils Wijnbergh samen het gezicht van restaurant Mevrouw Meijer in het Oude Noorden. Tijdens een avond vol oesters, biologische groenten en huisgemaakte limoncello vertelt ze over hun liefde voor eten, voor elkaar en voor de zaak die inmiddels voelt als thuis.</p>
+        <h3>Welkom bij Mevrouw Meijer</h3>
+        <p>“Lusten jullie oesters?”, vraagt Maria Brederode enthousiast zodra we plaatsnemen aan een tafel met uitzicht op de openkeuken. Het blauwe bloemetjesbehang, het brocante servies en de landelijke tafels en stoelen wekken de indruk dat je net een Franse huiskamer bent binnengestapt. Bij Mevrouw Meijer aan de Gerard Scholtenstraat lijkt het drukke centrum van Rotterdam even ver weg.</p>
+        <h3>Nieuwe eigenaar</h3>
+        <p>Pas enkele maanden geleden werd de altijd vrolijke Maria officieel mede-eigenaar van Mevrouw Meijer. Samen met haar echtgenoot Nils Wijnbergh staat ze nu aan het roer van het restaurant, dat hij in 2018 van Richard Meijer overnam na er jarenlang gewerkt te hebben. “Wij praten dag en nacht over eten. Als ik ineens zin krijg in een bepaald ingrediënt, gaat Nils ermee aan de slag. Vaak ontstaat daar iets moois uit dat uiteindelijk op de kaart belandt. Vervolgens vind ik daar een mooie, bijpassende wijn bij. Zo vullen we elkaar een beetje aan.”</p>
+        <p>Ieder gerecht dat op de kaart staat, staat daar nooit langer dan twee of drie weken. “Dan kun je met ingrediënten werken op het moment dat ze echt het lekkerst zijn. Maar we wisselen ook af omdat we snel verveeld raken. We proefkoken niet, we doen het gewoon.”</p>
+        <h3>Bretonse oesters met champagne</h3>
+        <p>De Bretonse oesters worden geserveerd met vinaigrette, citroen en een klein flesje champagne, dat wordt uitgeschonken in sierlijke, brede glazen. De rosékleurige champagne bruist volop en heeft een frisse appelachtige smaak. Normaal gesproken zijn we geen uitgesproken champagnedrinkers, maar dit keer betrappen we onszelf erop dat het flesje veel te snel leeg is.</p>
+        <p>Al snel verschijnt een antipastibord op tafel met vettige coppa, rokerige nagelhout en een kruidige runderworst met pit. Toch is het de zelf ingelegde augurk in het midden van het bord die de meeste indruk maakt. De zachte textuur en subtiele anijstoets geven hem een verrassende diepgang. “Venkelzaad is Nils’ favoriet. Dus die smaak zal je hier vaker proeven.”</p>
+        <h3>Pink mayonaise</h3>
+        <p>Daarnaast is de ijspegelradijs met mayonaise van de loof en bleekselderij een succesnummer. De radijs heeft een subtiel smaakje, waardoor de bijzonder luchtige, romige mayonaise tot zijn recht komt. Zelfs toen de laatste radijs was verdwenen, gingen we nog een aantal keer terug voor een pink mayonaise.</p>
+        <p>Nils’ voorliefde voor anijs komt ook herkenbaar terug in de salade met verse ricotta, pistache en Thaise basilicum. Op het eerste gezicht oogt het gerecht eenvoudig, maar dankzij de kwaliteit van de ingrediënten weet het toch veel indruk te maken. “Groenten proberen we zoveel mogelijk in hun waarde te laten en niet onnodig te bewerken.”</p>
+        <h3>Van witte asperges tot lamsschouder</h3>
+        <p>Zo ook de witte asperges met hazelnoot en gerookte hollandaise, waar Maria “zelf zo’n zin in had”, die een fijne beet hebben. Bij het hoofdgerecht krijgen wij lamsschouder voorgeschoteld. De kaart vermeldt niet welk deel van het dier op je bord belandt. “Wij halen bij de boer altijd een heel lam en koken daarmee totdat het op is. Zo zorgen we ervoor dat ieder onderdeel van het dier wordt gebruikt.”</p>
+        <p>Maria hoopt dat gasten vooral proeven hoeveel aandacht er schuilgaat achter zowel de wijnkaart als de gerechten. “Wat je er altijd in moet stoppen? Tijd. Dat geldt voor vriendschappen en relaties, maar zeker ook voor eten.”</p>
+        <h3>Een liefdesverhaal dat begon bij Mevrouw Meijer</h3>
+        <p>Tijd is ook wat zij en Nils elkaar gunden. “Negen jaar geleden hadden we onze eerste date bij Mevrouw Meijer. We waren al jaren collega's, huisgenoten en vrienden, maar hadden nog niet door hoe verliefd we eigenlijk op elkaar waren. Na een heerlijke dag samen gingen we oesters eten bij Mevrouw Meijer, omdat Nils er jarenlang had gewerkt. En die avond hebben we voor het eerst gezoend.”</p>
+        <p>Dat zij inmiddels samen eigenaar zijn, voelt voor haar ook niet vreemd. “We hebben altijd samengewerkt. Ik kijk enorm tegen Nils op en we hebben hoge verwachtingen van elkaar. Daardoor word je echt gezien, in de dingen die goed gaan, maar ook in de fouten die je maakt. Dat iemand dat ziet en toch van je houdt, vind ik heel bijzonder.”</p>
+        <h3>Limoncello</h3>
+        <p>Als we uiteindelijk aanstalten maken om naar huis te gaan, steekt Nils daar een stokje voor. De laatste gasten van de avond krijgen namelijk steevast een glaasje zelfgemaakte limoncello van bergamotcitroenen van het huis. “Als ze gezellig zijn, tenminste”, voegt hij met een glimlach toe. Het lichtbittere afzakkertje drinkt weg als limonade.</p>
+        <p>De liefde tussen Maria en Nils is overal voelbaar, maar ook de liefde voor het vak. In de tijd die wordt gestoken in een wijnkaart, in een zorgvuldig gekozen ingrediënt en in een glaasje limoncello voor de laatste gasten die nog niet naar huis mogen. Of misschien gewoon nog niet naar huis willen.</p>
+        <p class="bron">Tekst: Marciëlle van der Kraan, de Buik van Rotterdam.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="reserveren paper" id="reserveren">
+  <div class="wrap">
+    <div class="res-card">
+      <h2>Reserveren</h2>
+      <p>Reserveren kan het makkelijkst online of via Google.</p>
+      <ul>
+        <li>Online reserveren voor dezelfde avond kan tot 17:00 uur. Daarna helpen we je graag verder aan de telefoon.</li>
+        <li>Met een groep vanaf 6 personen? Doe via het reserveringssysteem een groepsaanvraag, of stuur ons een mailtje.</li>
+      </ul>
+      <div class="ctas">
+        <a class="btn btn-plum" href="tel:+31104663367">Bel 010 466 33 67</a>
+        <a class="btn btn-ghost" href="mailto:kantoor@mevrouwmeijer.nl">Mail ons</a>
+      </div>
+      <p class="klein">In de echte site komt hier jullie eigen online reserveringsknop.</p>
+    </div>
+    <figure><img src="img/zaal.webp" alt="Gedekte tafels in de zaal van Mevrouw Meijer" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="werk paper" id="vacatures">
+  <div class="wrap">
+    <div class="box">
+      <h2>Werken bij Mevrouw Meijer?</h2>
+      <div>
+        <p>Op dit moment hebben we geen vacatures, maar je kunt natuurlijk altijd een open sollicitatie sturen. Je weet maar nooit.</p>
+        <a class="btn btn-ghost" href="mailto:kantoor@mevrouwmeijer.nl?subject=Open%20sollicitatie">Stuur een open sollicitatie</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bezoek" id="bezoek">
+  <div class="wrap">
+    <div>
+      <h2>Kom langs</h2>
+      <dl>
+        <dt>Openingstijden</dt>
+        <dd>Woensdag tot en met zaterdag<br>vanaf 18:00</dd>
+        <dt>Adres</dt>
+        <dd>Gerard Scholtenstraat 37b<br>3035 SC Rotterdam</dd>
+        <dt>Telefoon</dt>
+        <dd><a href="tel:+31104663367">010 466 33 67</a></dd>
+        <dt>E-mail</dt>
+        <dd><a href="mailto:kantoor@mevrouwmeijer.nl">kantoor@mevrouwmeijer.nl</a></dd>
+        <dt>Instagram</dt>
+        <dd><a href="https://www.instagram.com/mevrouwmeijer.rotterdam/" rel="noopener" target="_blank">@mevrouwmeijer.rotterdam</a></dd>
+      </dl>
+    </div>
+    <img class="deur" src="img/voordeur.webp" alt="Rode voordeur met lantaarn en klimop" loading="lazy">
+    <div class="map"><iframe title="Kaart met de locatie van Mevrouw Meijer, Gerard Scholtenstraat 37b in Rotterdam" loading="lazy" src="https://maps.google.com/maps?q=Gerard%20Scholtenstraat%2037b%2C%203035%20SC%20Rotterdam&amp;z=16&amp;output=embed"></iframe></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="logo">MEVROUW MEIJER</span>
+    <span>Gerard Scholtenstraat 37b, Rotterdam · <a href="tel:+31104663367">010 466 33 67</a></span>
+  </div>
+</footer>
+
+<div class="kw-strip" role="note">Voorbeeld door <b>Kievits Webdesign</b><span class="kw-sep">·</span><a href="https://wa.me/31634268481?text=Hoi%20Marco%2C%20ik%20heb%20de%20nieuwe%20website%20voor%20Mevrouw%20Meijer%20gezien." target="_blank" rel="noopener">Interesse? App Marco</a></div>
+<style>.kw-strip{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9999;background:#111;color:#fff;font:500 13px/1.3 system-ui,sans-serif;padding:9px 16px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.3);display:flex;gap:8px;align-items:center}
+.kw-strip b{color:#f0c66b;font-weight:600}.kw-strip a{color:#7ee2a8;font-weight:700;text-decoration:none}.kw-strip a:hover{text-decoration:underline}
+@media (max-width:420px){.kw-strip{font-size:12px;padding:8px 12px}}</style>
+
+<script>
+(function(){
+  var top=document.getElementById('top'),btn=document.querySelector('.menu-toggle'),nav=document.getElementById('nav');
+  function onScroll(){top.classList.toggle('solid',window.scrollY>40)}
+  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+  function setOpen(o){document.body.classList.toggle('open',o);btn.setAttribute('aria-expanded',o?'true':'false');btn.setAttribute('aria-label',o?'Menu sluiten':'Menu openen')}
+  btn.addEventListener('click',function(){setOpen(!document.body.classList.contains('open'))});
+  nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setOpen(false)})});
+  var imgs=document.querySelectorAll('.slides img'),i=0;
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&imgs.length>1){
+    setInterval(function(){imgs[i].classList.remove('on');i=(i+1)%imgs.length;imgs[i].classList.add('on')},5500);
+  }
+})();
+</script>
+<!-- counter --><script data-goatcounter="https://kievits.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><!-- /counter -->
+</body>
+</html>
