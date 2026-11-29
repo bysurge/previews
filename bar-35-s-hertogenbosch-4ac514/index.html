@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bar35, Burgers &amp; Bier in de Lepelstraat, 's-Hertogenbosch</title>
+<meta name="description" content="Bar35 in de Lepelstraat in Den Bosch: burgers van de Josper-grill, speciaalbier van de tap en homemade cocktails. Elke dag open vanaf 11:00.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%23f4efdf' stroke='%23e5513a' stroke-width='5'/%3E%3Ctext x='32' y='43' font-family='Arial Black,Arial' font-weight='900' font-size='26' text-anchor='middle' fill='%23e5513a'%3E35%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&family=Archivo:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --creme:#f4efdf;
+  --creme-d:#e9e1ca;
+  --koraal:#e5513a;
+  --koraal-d:#c8402b;
+  --teal:#1b7f8c;
+  --teal-d:#14626c;
+  --roet:#1d1a17;
+  --gloed:#2a1a12;
+  --disp:'Unbounded', 'Arial Black', sans-serif;
+  --sans:'Archivo', Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--creme);color:var(--roet);font:400 1.06rem/1.6 var(--sans);padding-bottom:34px}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--teal-d)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+h1,h2,h3{font-family:var(--disp);margin:0;line-height:.98;letter-spacing:-.02em}
+h2{font-size:clamp(2.3rem,6.2vw,4.4rem);font-weight:900}
+h3{font-size:1.25rem;font-weight:800}
+p{margin:0 0 1em}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+
+/* strepen: hun eigen diagonale koraal/teal lijnen */
+.strepen{position:absolute;pointer-events:none;width:260px;height:100%;top:0;right:-40px;background:
+  linear-gradient(115deg,transparent 40%,var(--koraal) 40%,var(--koraal) 46%,transparent 46%,transparent 52%,var(--teal) 52%,var(--teal) 58%,transparent 58%)}
+
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:50;background:var(--creme);border-bottom:3px solid var(--roet)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.merk{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--roet)}
+.merk .rond{width:44px;height:44px;border-radius:50%;border:3px solid var(--koraal);display:grid;place-items:center;font:900 .95rem/1 var(--disp);color:var(--koraal);transform:rotate(-12deg)}
+.merk b{font:900 1.15rem/1 var(--disp)}
+.merk small{display:block;font:500 .78rem var(--sans);color:var(--teal-d)}
+.nav{display:flex;align-items:center;gap:24px}
+.nav a{font:600 .92rem var(--disp);color:var(--roet);text-decoration:none}
+.nav a:hover{color:var(--koraal)}
+.nav .res{background:var(--koraal);color:#fff;padding:10px 18px;border-radius:999px}
+.nav .res:hover{background:var(--koraal-d);color:#fff}
+.menu-toggle{display:none;background:none;border:0;padding:10px;cursor:pointer}
+.menu-toggle span{display:block;width:26px;height:3px;background:var(--roet);margin:5px 0;transition:transform .25s,opacity .25s}
+@media (max-width:900px){
+  .menu-toggle{display:block}
+  .nav{position:fixed;top:64px;left:0;right:0;display:none;flex-direction:column;align-items:flex-start;gap:6px;background:var(--creme);padding:18px 24px 28px;border-bottom:3px solid var(--roet)}
+  .nav.open{display:flex}
+  .nav a{font-size:1.25rem;padding:6px 0}
+  .nav .res{margin-top:10px;padding:12px 22px}
+  .menu-toggle[aria-expanded=true] span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+  .menu-toggle[aria-expanded=true] span:nth-child(2){opacity:0}
+  .menu-toggle[aria-expanded=true] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+}
+
+/* hero */
+.hero{position:relative;min-height:100svh;padding-top:64px;background:var(--gloed);color:var(--creme);overflow:hidden;display:flex;align-items:flex-end}
+.hero img{position:absolute;inset:64px 0 0 0;width:100%;height:calc(100% - 64px);object-fit:cover;object-position:50% 40%}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(29,26,23,.1) 30%,rgba(29,26,23,.55) 62%,rgba(29,26,23,.92) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:64px}
+.hero h1{font-size:clamp(3.2rem,12vw,9.5rem);font-weight:900;line-height:.86;letter-spacing:-.035em}
+.hero h1 .amp{color:var(--koraal)}
+.hero .sub{font-size:clamp(1.1rem,2.2vw,1.4rem);max-width:34em;margin:22px 0 28px;color:#efe6cf}
+.hero .strepen{width:340px;right:-80px;top:64px;height:48%;opacity:.95;z-index:1}
+.knoppen{display:flex;flex-wrap:wrap;gap:12px}
+.knop{display:inline-block;font:700 1rem var(--disp);text-decoration:none;padding:15px 24px;border-radius:999px;background:var(--koraal);color:#fff;border:0;cursor:pointer}
+.knop:hover{background:var(--koraal-d)}
+.knop.licht{background:var(--creme);color:var(--roet)}
+.knop.licht:hover{background:#fff}
+.knop.teal{background:var(--teal)}
+.knop.teal:hover{background:var(--teal-d)}
+.open-nu{display:inline-flex;align-items:center;gap:10px;font-weight:500;margin-bottom:18px;color:#efe6cf}
+.open-nu::before{content:'';width:10px;height:10px;border-radius:50%;background:#7fd1a0}
+@media (prefers-reduced-motion:no-preference){
+  .hero img{animation:in 1.4s ease-out both}
+  @keyframes in{from{transform:scale(1.06)}to{transform:scale(1)}}
+}
+@media (max-width:700px){.hero .strepen{display:none}.hero .wrap{padding-bottom:40px}}
+
+/* intro */
+.intro{padding:90px 0;position:relative;overflow:hidden}
+.intro .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:60px;align-items:center}
+.intro h2{color:var(--roet)}
+.intro .lead{font-size:1.28rem;max-width:32em;margin-top:22px}
+.quote{background:var(--teal);color:var(--creme);padding:32px 30px;border-radius:6px;position:relative}
+.quote .sterren{color:#ffd37a;font-size:1.3rem;letter-spacing:4px;margin-bottom:10px}
+.quote p{font-size:1.12rem;font-style:italic}
+.quote cite{font-style:normal;font-weight:700}
+@media (max-width:860px){.intro .wrap{grid-template-columns:1fr;gap:34px}.intro{padding:64px 0}}
+
+/* josper */
+.josper{background:var(--roet);color:var(--creme);display:grid;grid-template-columns:1fr 1fr}
+.josper img{width:100%;height:100%;object-fit:cover;min-height:420px}
+.josper .in{padding:80px 56px;align-self:center;max-width:620px}
+.josper h2{color:var(--koraal)}
+.josper p{color:#e2d9c2;font-size:1.12rem;margin-top:20px}
+.feit{display:flex;gap:30px;margin-top:28px;flex-wrap:wrap}
+.feit div{font:900 2.4rem/1 var(--disp);color:var(--creme)}
+.feit small{display:block;font:500 .95rem var(--sans);color:#bfb49b;margin-top:6px}
+@media (max-width:860px){.josper{grid-template-columns:1fr}.josper img{min-height:0;aspect-ratio:4/3}.josper .in{padding:48px 20px 56px}}
+
+/* kaart */
+.kaart{padding:90px 0}
+.kaart .kop{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.kaart .kop p{max-width:28em;margin:0}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px;position:sticky;top:64px;z-index:5;background:var(--creme);padding:12px 0;border-bottom:3px solid var(--roet)}
+.tabs button{font:700 .95rem var(--disp);border:3px solid var(--roet);background:transparent;color:var(--roet);padding:9px 18px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--roet);color:var(--creme)}
+.paneel[hidden]{display:none}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px 60px}
+.blok{margin-bottom:24px}
+.blok h3{font-size:clamp(1.7rem,3.4vw,2.4rem);font-weight:900;margin-bottom:6px}
+.blok .noot{font-style:italic;color:var(--teal-d);margin:0 0 12px}
+.blok.koraal h3{color:var(--koraal)}
+.blok.teal h3{color:var(--teal)}
+.item{margin:0 0 13px}
+.item .r{display:flex;align-items:baseline;gap:8px;font-weight:500;font-size:1.05rem}
+.item .r::after{content:'';order:2;flex:1;border-bottom:2px dotted #b8ad92;transform:translateY(-4px)}
+.item .r span:first-child{order:1}
+.item .r span:last-child{order:3;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
+.item .d{font-size:.95rem;font-style:italic;color:#5a5246;line-height:1.4}
+.vega{color:var(--teal);font-style:normal;font-weight:700;font-size:.8rem;margin-left:4px}
+.extra{background:var(--creme-d);padding:22px 24px;border-radius:6px;margin-bottom:24px}
+.extra h4{font:800 1rem var(--disp);margin:0 0 10px}
+.extra ul{margin:0;padding-left:1.1em;columns:2;column-gap:24px}
+.extra p{margin:10px 0 0}
+.borden{display:flex;gap:18px;align-items:center;border:3px solid var(--koraal);border-radius:6px;padding:18px 22px;margin-top:10px;color:var(--koraal-d);font-weight:500}
+.borden b{font:900 1.3rem var(--disp);color:var(--koraal);white-space:nowrap}
+.voet{font-size:.95rem;color:#5a5246;margin-top:14px}
+@media (max-width:820px){.grid{grid-template-columns:1fr}.extra ul{columns:1}.tabs{top:64px}}
+
+/* bier */
+.bier{position:relative;background:var(--teal);color:var(--creme);overflow:hidden}
+.bier .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center;padding-top:90px;padding-bottom:90px}
+.bier img{border-radius:6px;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:60% 50%}
+.bier h2{color:var(--creme)}
+.bier p{font-size:1.15rem;margin-top:20px;color:#e2f0ef}
+@media (max-width:860px){.bier .wrap{grid-template-columns:1fr;gap:32px;padding-top:60px;padding-bottom:60px}.bier img{aspect-ratio:4/3}}
+
+/* reserveren + cadeaubon */
+.res-sec{padding:90px 0}
+.res-sec .wrap{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.vlak{border-radius:6px;padding:40px 36px;position:relative;overflow:hidden}
+.vlak.k{background:var(--koraal);color:#fff}
+.vlak.k h2{color:#fff}
+.vlak.c{background:var(--creme-d)}
+.vlak.c h2{color:var(--teal)}
+.vlak p{font-size:1.1rem;margin-top:18px;max-width:30em}
+.vlak .knoppen{margin-top:24px}
+@media (max-width:860px){.res-sec .wrap{grid-template-columns:1fr}.vlak{padding:32px 24px}}
+
+/* contact */
+.contact{background:var(--roet);color:var(--creme);padding:90px 0 70px}
+.contact .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:56px}
+.contact h2{color:var(--koraal)}
+.contact a{color:var(--creme)}
+.contact .adres{font-size:1.3rem;margin-top:22px}
+.uren{font:800 1.4rem/1.2 var(--disp);margin:26px 0 6px}
+.uren small{display:block;font:400 1rem var(--sans);color:#bfb49b;margin-top:8px}
+.kaartje{border-radius:6px;overflow:hidden;min-height:400px;background:#333}
+.kaartje iframe{width:100%;height:100%;min-height:400px;border:0;display:block}
+.nieuws{margin-top:34px;border-top:2px solid #3a342d;padding-top:26px}
+.nieuws h3{color:var(--creme);margin-bottom:12px}
+.nieuws form{display:flex;gap:10px;flex-wrap:wrap}
+.nieuws input{flex:1;min-width:200px;font:inherit;padding:13px 16px;border-radius:999px;border:2px solid #5b5247;background:#2a2622;color:var(--creme)}
+.nieuws .msg{margin:12px 0 0;color:#7fd1a0;min-height:1.4em}
+@media (max-width:860px){.contact .wrap{grid-template-columns:1fr;gap:36px}}
+
+footer{background:#13110f;color:#a89e88;padding:26px 0;font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.ribbon{position:fixed;left:0;right:0;bottom:0;z-index:100;height:34px;background:var(--roet);color:var(--creme);text-align:center;font:500 13px/34px var(--sans);border-top:2px solid var(--koraal)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="merk" href="#top"><span class="rond">35</span><span><b>Bar35</b><small>Burgers &amp; Bier</small></span></a>
+    <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+    <nav class="nav" id="nav">
+      <a href="#kaart">Menukaart</a>
+      <a href="#bier">Bier &amp; cocktails</a>
+      <a href="#cadeaubon">Cadeaubon</a>
+      <a href="#contact">Contact</a>
+      <a class="res" href="#reserveren">Reserveren</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <img src="img/003.jpg" alt="Vlammen in de Josper-grill van Bar35" width="1824" height="1280">
+  <div class="strepen" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="open-nu">Elke dag open vanaf 11:00, Lepelstraat 35</div>
+    <h1>Burgers <span class="amp">&amp;</span><br>Bier</h1>
+    <p class="sub">Zo simpel is het. Juicy burgers van de Josper-grill, een uitgebreid scala aan tapbieren en homemade cocktails. Wees welkom!</p>
+    <div class="knoppen">
+      <a class="knop" href="#reserveren">Reserveer een tafel</a>
+      <a class="knop licht" href="#kaart">Bekijk de menukaart</a>
+    </div>
+  </div>
+</section>
+
+<section class="intro">
+  <div class="wrap">
+    <div>
+      <h2>Het liefst blijf je de hele dag hangen</h2>
+      <p class="lead">Sinds 2014 is ons credo hetzelfde: burgers &amp; bier. Kom voor een dikke tosti of een #fitgirl/#fitboy-salade bij de lunch, blijf voor een burger met een speciaalbier, en sluit af met een cocktail. In ons sfeervolle straatje, midden in Den Bosch.</p>
+    </div>
+    <blockquote class="quote" style="margin:0">
+      <div class="sterren" aria-label="5 sterren">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p>Snelle service, vriendelijke bediening, een sfeervol straatje en ook voor vegetariërs genoeg keuze.</p>
+      <cite>Zo vatte een gast het samen in een 5-sterrenreview</cite>
+    </blockquote>
+  </div>
+</section>
+
+<section class="josper">
+  <img src="img/001.jpg" alt="De open keuken van Bar35 met de Josper-grill" width="1920" height="808" loading="lazy" style="object-position:70% 50%">
+  <div class="in">
+    <h2>Van de Josper-grill</h2>
+    <p>Onze burgers gaan op de Spaanse Josper: een houtskoolgrill die tot 400 graden heet wordt. Dat geeft elke burger die smokey flavour die je nergens anders zo proeft.</p>
+    <div class="feit">
+      <div>400°<small>in de Josper</small></div>
+      <div>2014<small>burgers &amp; bier sinds</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="kaart" id="kaart">
+  <div class="wrap">
+    <div class="kop">
+      <h2>Menukaart</h2>
+      <p>Burgers zijn ook vega te bestellen. Heb je een allergie? Dan horen we het graag.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Menukaart">
+      <button role="tab" id="t-diner" aria-selected="true" aria-controls="p-diner">Diner</button>
+      <button role="tab" id="t-lunch" aria-selected="false" aria-controls="p-lunch">Lunch</button>
+      <button role="tab" id="t-snacks" aria-selected="false" aria-controls="p-snacks">Snacks</button>
+      <button role="tab" id="t-drinks" aria-selected="false" aria-controls="p-drinks">Drinks</button>
+    </div>
+
+    <div class="paneel" role="tabpanel" id="p-diner" aria-labelledby="t-diner">
+      <div class="grid">
+        <div>
+          <div class="blok koraal"><h3>Burgers</h3><p class="noot">Ook vega te bestellen</p>
+            <div class="item"><div class="r"><span>Bar35</span><span>22,50</span></div><div class="d">Burgersaus, bacon, cheddar, augurk, jalapeño's, sla &amp; tomaat</div></div>
+            <div class="item"><div class="r"><span>Sambal Kip</span><span>23,00</span></div><div class="d">Sambalmayo, pulled chicken, cheddar, piri piri, tomatensalsa, sla &amp; augurk</div></div>
+            <div class="item"><div class="r"><span>Paris</span><span>23,00</span></div><div class="d">Truffelmayo, brie/blauwader/cheddar, uiencompote, tomaat &amp; sla</div></div>
+            <div class="item"><div class="r"><span>Carpaccio</span><span>23,00</span></div><div class="d">Pestomayo, bacon, parmezaan, rucola en pijnboompitten</div></div>
+            <div class="item"><div class="r"><span>Korean Chicken</span><span>23,00</span></div><div class="d">Gochujang saus, coleslaw, zoetzure komkommer, soja sesam mayo, bacon &amp; kimchi</div></div>
+            <div class="item"><div class="r"><span>Trippple Meat</span><span>24,50</span></div><div class="d">Beef patty, buikspek, pulled pork, ketchup, pickles &amp; sla</div></div>
+            <div class="item"><div class="r"><span>Classic USA</span><span>23,50</span></div><div class="d">Gebakken ei, cheddar, rode ui, pickels, gefrituurde uitjes, sla, tomaat, mosterd &amp; ketchup</div></div>
+            <div class="item"><div class="r"><span>Thunnini</span><span>24,50</span></div><div class="d">Wakame, soja sesam mayo, wasabi mayo, rode ui, wortel, sojabonen &amp; crispy chili olie</div></div>
+            <div class="item"><div class="r"><span>Dukes Burger</span><span>27,50</span></div><div class="d">2 beef patty's, jalapeño poppers, bacon, ketchup, cheddar, onion rings, gebakken ei, pickels, tomaat &amp; sla</div></div>
+            <div class="item"><div class="r"><span>Chef's Bun</span><span>dagprijs</span></div><div class="d">Elke maand (soms iets langer) een nieuwe burger, vraag ernaar bij ons personeel!</div></div>
+          </div>
+          <div class="blok teal"><h3>Smash Burgers</h3>
+            <div class="item"><div class="r"><span>Bacon &amp; Cheese</span><span>19,50</span></div><div class="d">Bacon, cheddar, augurk, ketchup, mosterd, rode ui &amp; sla</div></div>
+            <div class="item"><div class="r"><span>Che Guevara</span><span>19,50</span></div><div class="d">Salami, cheddar, guacamole, augurk, jalapeño's &amp; rucola</div></div>
+            <div class="item"><div class="r"><span>BBQ Smokehouse</span><span>19,50</span></div><div class="d">Pulled pork, cheddar, jalapeño's, augurk, BBQ saus &amp; coleslaw</div></div>
+          </div>
+          <div class="extra">
+            <h4>Topping toevoegen? +1,00</h4>
+            <ul><li>Gebakken ei</li><li>Bacon</li><li>Uienringen</li><li>Crispy chili olie</li><li>Jalapeño's</li><li>Cheddar, blauwader of brie</li><li>Jalapeño poppers</li><li>Guacamole</li></ul>
+            <p>Skinny burger: sla in plaats van een broodje. Grote honger? XL burger +4,50. Liever salade in plaats van friet? Kan gewoon. Gewone frietjes maar saai? Bestel ze loaded +3,50.</p>
+          </div>
+        </div>
+        <div>
+          <div class="blok"><h3>Loaded fries</h3>
+            <div class="item"><div class="r"><span>Chicken loaded fries</span><span>10,50</span></div><div class="d">Pulled chicken, cheddar, tomatensalsa, maïs, piri piri &amp; sambalmayo</div></div>
+            <div class="item"><div class="r"><span>Pork loaded fries</span><span>10,50</span></div><div class="d">Pulled pork, kool, bacon, cheddar, rode ui &amp; BBQ saus</div></div>
+            <div class="item"><div class="r"><span>Cheesy loaded fries</span><span>10,50</span></div><div class="d">Cheddar, halloumi, rode ui, komkommer, paprika &amp; wortel</div></div>
+          </div>
+          <div class="blok koraal"><h3>Pubfood</h3>
+            <div class="item"><div class="r"><span>Crispy chicken menu</span><span>21,50</span></div><div class="d">Boneless crispy chicken, friet &amp; side salad</div></div>
+            <div class="item"><div class="r"><span>Fish &amp; Chips</span><span>22,50</span></div><div class="d">Lekkerbek, remouladesaus, friet &amp; side salad</div></div>
+            <div class="item"><div class="r"><span>Kipsaté</span><span>22,50</span></div><div class="d">Atjar, kroepoek, pindasaus, gefrituurde uitjes, friet &amp; side salad</div></div>
+            <div class="item"><div class="r"><span>Spareribs</span><span>24,00</span></div><div class="d">Ribbetje, friet &amp; side salad</div></div>
+            <div class="item"><div class="r"><span>Mixed Grill</span><span>28,50</span></div><div class="d">Varken, rund en kip, seizoensgroente, aardappelwedges &amp; kruidenboter</div></div>
+          </div>
+          <div class="blok teal"><h3>Salades</h3>
+            <div class="item"><div class="r"><span>Caesar salade</span><span>15,00</span></div><div class="d">Sla, komkommer, rode ui, parmezaan, bacon, kippendij &amp; caesardressing</div></div>
+            <div class="item"><div class="r"><span>Burrata salade</span><span>16,00</span></div><div class="d">Sla, tomatenmix, komkommer, rode ui, pijnboompitten &amp; pesto</div></div>
+            <div class="item"><div class="r"><span>Halloumi salade</span><span>16,00</span></div><div class="d">Sla, tomatenmix, rode ui, balsamico, komkommer &amp; wortel</div></div>
+            <div class="item"><div class="r"><span>Rauwe tonijn salade</span><span>18,00</span></div><div class="d">Sla, tomatenmix, wakame, sojaboon, wasabi, soja, sesam, zoetzure komkommer, wortel &amp; rode ui</div></div>
+          </div>
+          <div class="blok"><h3>Desserts</h3>
+            <div class="item"><div class="r"><span>Milkshake</span><span>6,50</span></div><div class="d">Vraag naar de smaken</div></div>
+            <div class="item"><div class="r"><span>Sgroppino</span><span>9,00</span></div><div class="d">Citroen, prosecco en een vleugje wodka</div></div>
+            <div class="item"><div class="r"><span>Pornstar Martini Sgroppino</span><span>9,50</span></div><div class="d">Een Pornstar Martini meets de klassieke sgroppino</div></div>
+            <div class="item"><div class="r"><span>Bossche bol</span><span>6,50</span></div><div class="d">De echte van Jan de Groot!</div></div>
+            <div class="item"><div class="r"><span>Appeltaart</span><span>6,50</span></div><div class="d">Met slagroom? +0,50</div></div>
+            <div class="item"><div class="r"><span>Huisgemaakte cheesecake</span><span>7,50</span></div><div class="d">Vraag het personeel wat de huidige smaak is</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="borden"><b>Kijk op mij!</b><span>Kijk op de borden in de zaak voor de gerechten buiten de kaart om.</span></div>
+    </div>
+
+    <div class="paneel" role="tabpanel" id="p-lunch" aria-labelledby="t-lunch" hidden>
+      <div class="grid">
+        <div>
+          <div class="blok koraal"><h3>Broodjes</h3><p class="noot">Kies je brood: pita, pistolet turksbrood wit of bruin, of gesneden wit of bruin brood</p>
+            <div class="item"><div class="r"><span>Carpaccio</span><span>16,00</span></div><div class="d">Truffel- of pestomayo, bacon, parmezaan, pijnboompitten &amp; rucola</div></div>
+            <div class="item"><div class="r"><span>Tonijn</span><span>17,50</span></div><div class="d">Sla, tomaat, wakame, sojabonen, wasabi, soja, sesam, zoetzure komkommer, wortel &amp; rode ui</div></div>
+            <div class="item"><div class="r"><span>Serrano ham</span><span>16,00</span></div><div class="d">Gedroogde tomatentapenade, tomatenmix, pijnboompitten en rucola</div></div>
+          </div>
+          <div class="blok"><h3>Uit de pan</h3>
+            <div class="item"><div class="r"><span>Uitsmijter</span><span>13,00</span></div><div class="d">3 eieren op 2 plakjes brood met ham/kaas. Wil je bacon, witte ui of champignons? +2,00</div></div>
+            <div class="item"><div class="r"><span>12 uurtje</span><span>13,00</span></div><div class="d">Vraag ernaar bij ons personeel</div></div>
+          </div>
+          <div class="blok"><h3>Trek in iets anders?</h3>
+            <div class="item"><div class="r"><span>1 worstenbroodje</span><span>3,50</span></div></div>
+            <div class="item"><div class="r"><span>2 worstenbroodjes</span><span>6,00</span></div></div>
+            <div class="item"><div class="r"><span>Tomatensoep</span><span>6,50</span></div></div>
+            <div class="item"><div class="r"><span>Appeltaart</span><span>6,50</span></div></div>
+            <div class="item"><div class="r"><span>Bossche bol</span><span>6,50</span></div></div>
+            <div class="item"><div class="r"><span>Huisgemaakte cheesecake</span><span>7,50</span></div></div>
+          </div>
+        </div>
+        <div>
+          <div class="blok teal"><h3>Warme broodjes</h3>
+            <div class="item"><div class="r"><span>Kroketten <span class="vega">ook vega</span></span><span>14,00</span></div><div class="d">2 kroketten met mosterdmayo</div></div>
+            <div class="item"><div class="r"><span>Korean pita <span class="vega">ook vega</span></span><span>16,00</span></div><div class="d">Crispy chicken, kimchi, sesamzaad, wortel, bosui, bacon, zoetzure komkommer &amp; kimchimayo</div></div>
+            <div class="item"><div class="r"><span>Brie Bacon Honing</span><span>14,00</span></div><div class="d">Brie, bacon, honing &amp; rucola</div></div>
+            <div class="item"><div class="r"><span>Hete kip <span class="vega">ook vega</span></span><span>15,00</span></div><div class="d">Kip, paprika, gebakken ui, champignons, bosui &amp; hete saus</div></div>
+            <div class="item"><div class="r"><span>Cheese steak</span><span>15,50</span></div><div class="d">Steak, paprika, rode ui, chimichurri, cheddar en moksi mayo</div></div>
+            <div class="item"><div class="r"><span>Ham &amp; kaas</span><span>8,00</span></div><div class="d">Uit de oven of als pantosti</div></div>
+          </div>
+          <div class="extra">
+            <h4>Ook bij de lunch</h4>
+            <p style="margin:0">Burgers (Bar35, Sambal kip, Paris, Korean Chicken, Carpaccio en de Chef's Bun), de drie smash burgers en de salades staan ook op de lunchkaart, met dezelfde prijzen als bij het diner. Alleen de rauwe tonijn salade is bij de lunch 18,50.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="paneel" role="tabpanel" id="p-snacks" aria-labelledby="t-snacks" hidden>
+      <div class="grid">
+        <div class="blok koraal"><h3>Snacks &amp; snaai</h3>
+          <div class="item"><div class="r"><span>Brooood <span class="vega">vega</span></span><span>7,50</span></div><div class="d">Aioli, tomatentapenade, olijven</div></div>
+          <div class="item"><div class="r"><span>Turksbrood <span class="vega">vega</span></span><span>7,50</span></div><div class="d">Muhammara, crème fraîche, olijven</div></div>
+          <div class="item"><div class="r"><span>Nacho35</span><span>13,50</span></div><div class="d">Tortillachips, tomatensalsa, jalapeños, cheddar, gehakt, burgersaus. Ook vega te bestellen. Met pulled chicken? +2,50</div></div>
+          <div class="item"><div class="r"><span>Boneless crispy chicken</span><span>12,50</span></div><div class="d">7 stuks met piri piri en sambal mayo</div></div>
+          <div class="item"><div class="r"><span>Kaastengels <span class="vega">vega</span></span><span>10,00</span></div><div class="d">7 stuks met vlammen saus</div></div>
+          <div class="item"><div class="r"><span>Bitterballen</span><span>9,50</span></div><div class="d">7 stuks met mosterdmayo</div></div>
+          <div class="item"><div class="r"><span>Vlammetjes</span><span>10,50</span></div><div class="d">7 stuks met vlammen saus</div></div>
+          <div class="item"><div class="r"><span>Onion rings <span class="vega">vega</span></span><span>7,00</span></div><div class="d">9 stuks met aioli</div></div>
+          <div class="item"><div class="r"><span>Jalapeño poppers <span class="vega">vega</span></span><span>10,00</span></div><div class="d">7 stuks met piri piri saus</div></div>
+          <div class="item"><div class="r"><span>Gyoza's <span class="vega">vega</span></span><span>10,00</span></div><div class="d">6 stuks, wakame, yakitori, sesam mayo</div></div>
+          <div class="item"><div class="r"><span>Bittergarnituur</span><span>12,50</span></div><div class="d">12 stuks met mayo en curry</div></div>
+          <div class="item"><div class="r"><span>Cauli wings <span class="vega">vega</span></span><span>9,50</span></div><div class="d">Met muhammara</div></div>
+          <div class="item"><div class="r"><span>Halloumi fries <span class="vega">vega</span></span><span>9,50</span></div><div class="d">Met balsamico crème</div></div>
+          <div class="item"><div class="r"><span>Mini calamaris</span><span>9,50</span></div><div class="d">Met aioli</div></div>
+          <div class="item"><div class="r"><span>Puntzak friet <span class="vega">vega</span></span><span>5,50</span></div><div class="d">Met mayo</div></div>
+        </div>
+        <div class="blok teal"><h3>Ook lekker vooraf</h3>
+          <div class="item"><div class="r"><span>Yakitori kip</span><span>9,50</span></div><div class="d">Gefrituurde uitjes &amp; bosui</div></div>
+          <div class="item"><div class="r"><span>Burrata <span class="vega">vega</span></span><span>13,50</span></div><div class="d">Pesto, tomatenmix, scrocchi, rucola, pijnboompitten</div></div>
+          <div class="item"><div class="r"><span>Snaaiplank</span><span>18,50</span></div><div class="d">Brood met dip, olijven, gamba's, yakitori kip, salami mugano, serranoham, calamaris</div></div>
+          <div class="item"><div class="r"><span>Gegrilde tonijn</span><span>16,50</span></div><div class="d">Wakame, soja sesam mayo, sojabonen</div></div>
+          <div class="item"><div class="r"><span>Sticky buikspek</span><span>9,50</span></div><div class="d">Bosui, wortel, gefrituurde uitjes, gochujang saus</div></div>
+          <div class="item"><div class="r"><span>Gamba's</span><span>13,00</span></div><div class="d">Pil pil, brood</div></div>
+          <div class="item"><div class="r"><span>Carpaccio</span><span>15,00</span></div><div class="d">Rucola, pijnboompitten, parmezaanse kaas, pesto, truffel, bacon</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="paneel" role="tabpanel" id="p-drinks" aria-labelledby="t-drinks" hidden>
+      <div class="grid">
+        <div>
+          <div class="blok koraal"><h3>Tapbieren</h3><p class="noot">Onze wisseltap verandert steeds: kijk op de borden in de zaak.</p></div>
+          <div class="blok"><h3>Bieren van de fles</h3>
+            <div class="item"><div class="r"><span>Blauw Export, pils</span><span>4,20</span></div></div>
+            <div class="item"><div class="r"><span>Desperados, pils</span><span>5,60</span></div></div>
+            <p class="noot" style="margin-top:14px">Brouwerij 't IJ, Amsterdam</p>
+            <div class="item"><div class="r"><span>Blondie, blond 5,8%</span><span>5,70</span></div></div>
+            <div class="item"><div class="r"><span>Natte, dubbel 6,5%</span><span>6,00</span></div></div>
+            <div class="item"><div class="r"><span>Zatte, tripel 8,0%</span><span>6,10</span></div></div>
+            <div class="item"><div class="r"><span>IPA 6,5%</span><span>6,50</span></div></div>
+            <p class="noot" style="margin-top:14px">Brouwerij De Koningshoeven, Berkel-Enschot</p>
+            <div class="item"><div class="r"><span>La Trappe Blond 6,5%</span><span>5,20</span></div></div>
+            <div class="item"><div class="r"><span>La Trappe Dubbel 7,0%</span><span>5,20</span></div></div>
+            <div class="item"><div class="r"><span>La Trappe Tripel 8,0%</span><span>5,70</span></div></div>
+            <div class="item"><div class="r"><span>La Trappe Isid'or, amber 7,5%</span><span>5,90</span></div></div>
+            <div class="item"><div class="r"><span>Witte Trappist 5,5%</span><span>5,30</span></div></div>
+            <div class="item"><div class="r"><span>La Trappe Quadrupel 10%</span><span>6,40</span></div></div>
+            <p class="noot" style="margin-top:14px">Brouwerij Eeuwige Jeugd, Amsterdam</p>
+            <div class="item"><div class="r"><span>Lellebel, blond 5,7%</span><span>6,60</span></div></div>
+            <div class="item"><div class="r"><span>Gladjanus, IPA 5,2%</span><span>6,30</span></div></div>
+            <div class="item"><div class="r"><span>Bullebak, tripel 7,7%</span><span>6,60</span></div></div>
+            <p class="noot" style="margin-top:14px">Brouwerij Duvel Moortgat, Puurs (België)</p>
+            <div class="item"><div class="r"><span>Vedett Pilsner 5,2%</span><span>5,30</span></div></div>
+            <div class="item"><div class="r"><span>Vedett Extra White 4,7%</span><span>5,30</span></div></div>
+            <div class="item"><div class="r"><span>Vedett Extra IPA 5,5%</span><span>5,80</span></div></div>
+            <div class="item"><div class="r"><span>Duvel 8,5%</span><span>5,90</span></div></div>
+            <div class="item"><div class="r"><span>Duvel Tripel Hop 9,5%</span><span>7,30</span></div></div>
+            <div class="item"><div class="r"><span>La Chouffe 8,0%</span><span>6,30</span></div></div>
+            <div class="item"><div class="r"><span>De Koninck, amber 5,2%</span><span>5,10</span></div></div>
+            <div class="item"><div class="r"><span>De Koninck Tripel d'Anvers 8,0%</span><span>6,50</span></div></div>
+            <div class="item"><div class="r"><span>Liefmans Fruitesse 3,8%</span><span>4,80</span></div></div>
+            <p class="noot" style="margin-top:14px">Brouwerij Huyghe, Melle (België)</p>
+            <div class="item"><div class="r"><span>Delirium Tremens 8,5%</span><span>6,20</span></div></div>
+            <div class="item"><div class="r"><span>Delirium Red 8,0%</span><span>6,10</span></div></div>
+            <div class="item"><div class="r"><span>Delirium Nocturnum 8,5%</span><span>6,10</span></div></div>
+            <p class="noot" style="margin-top:14px">Alcoholvrij en -arm</p>
+            <div class="item"><div class="r"><span>Heineken 0,0</span><span>4,00</span></div></div>
+            <div class="item"><div class="r"><span>Amstel Radler 0,0 of 2%</span><span>4,00</span></div></div>
+            <div class="item"><div class="r"><span>Brouwerij 't IJ Vrijwit</span><span>5,90</span></div></div>
+            <div class="item"><div class="r"><span>Brouwerij 't IJ Free IPA</span><span>5,90</span></div></div>
+            <div class="item"><div class="r"><span>La Trappe Nillis 0,0%</span><span>5,40</span></div></div>
+            <div class="item"><div class="r"><span>La Trappe Epos 0,0%</span><span>5,10</span></div></div>
+            <div class="item"><div class="r"><span>De Eeuwige Jeugd Vrijer 0,4%</span><span>6,20</span></div></div>
+          </div>
+        </div>
+        <div>
+          <div class="blok teal"><h3>Cocktails</h3><p class="noot">Veel cocktails kunnen ook 0,0%</p>
+            <div class="item"><div class="r"><span>Gin Tonic</span><span>11,00</span></div><div class="d">Gordon's Pink Gin met aardbei, Damrak met sinaasappel en kruidnagel, Hendrick's met komkommer en zwarte peper, of Beefeater met citroen</div></div>
+            <div class="item"><div class="r"><span>Sour</span><span>10,00</span></div><div class="d">Whiskey, amaretto of lychee</div></div>
+            <div class="item"><div class="r"><span>Martini</span><span>11,00</span></div><div class="d">Pornstar, espresso of pandan espresso</div></div>
+            <div class="item"><div class="r"><span>Spritz</span><span>9,50</span></div><div class="d">Aperol, limoncello of Ibiza</div></div>
+            <div class="item"><div class="r"><span>Mojito</span><span>11,00</span></div></div>
+            <div class="item"><div class="r"><span>Berry Mojito</span><span>11,00</span></div></div>
+            <div class="item"><div class="r"><span>Dark &amp; Stormy</span><span>10,00</span></div></div>
+            <div class="item"><div class="r"><span>Moscow Mule</span><span>10,00</span></div></div>
+            <div class="item"><div class="r"><span>Mix</span><span>6,50</span></div></div>
+            <div class="item"><div class="r"><span>Sgroppino</span><span>9,00</span></div></div>
+            <div class="item"><div class="r"><span>Pornstar Sgroppino</span><span>9,50</span></div></div>
+          </div>
+          <div class="blok koraal"><h3>Wijn</h3><p class="noot">Per glas / per fles</p>
+            <div class="item"><div class="r"><span>Pinot Grigio</span><span>5,90 / 29,00</span></div></div>
+            <div class="item"><div class="r"><span>Verdejo</span><span>5,90 / 29,00</span></div></div>
+            <div class="item"><div class="r"><span>Chardonnay</span><span>6,50 / 32,00</span></div></div>
+            <div class="item"><div class="r"><span>Zoete witte wijn</span><span>5,20 / 25,50</span></div></div>
+            <div class="item"><div class="r"><span>Rosé Gamay</span><span>5,40 / 26,50</span></div></div>
+            <div class="item"><div class="r"><span>Rosé Provence</span><span>6,10 / 30,00</span></div></div>
+            <div class="item"><div class="r"><span>Cabernet Sauvignon</span><span>5,40 / 26,50</span></div></div>
+            <div class="item"><div class="r"><span>Primitivo Puglia</span><span>5,90 / 29,00</span></div></div>
+            <div class="item"><div class="r"><span>Crianza Rioja</span><span>6,40 / 31,50</span></div></div>
+            <div class="item"><div class="r"><span>Prosecco La Gioiosa, glas</span><span>7,00</span></div></div>
+            <div class="item"><div class="r"><span>Cava Sutra, fles</span><span>33,00</span></div></div>
+          </div>
+          <div class="blok"><h3>Hot drinks</h3>
+            <div class="item"><div class="r"><span>Koffie of espresso</span><span>3,00</span></div></div>
+            <div class="item"><div class="r"><span>Doppio</span><span>3,50</span></div></div>
+            <div class="item"><div class="r"><span>Cappuccino</span><span>4,00</span></div></div>
+            <div class="item"><div class="r"><span>Koffie verkeerd</span><span>4,00</span></div></div>
+            <div class="item"><div class="r"><span>Latte macchiato</span><span>4,50</span></div></div>
+            <div class="item"><div class="r"><span>Flat white</span><span>4,50</span></div></div>
+            <div class="item"><div class="r"><span>Thee</span><span>2,70</span></div></div>
+            <div class="item"><div class="r"><span>Verse munt- of gemberthee</span><span>4,00</span></div></div>
+            <div class="item"><div class="r"><span>Warme chocomel</span><span>4,00</span></div></div>
+            <div class="item"><div class="r"><span>Speciale koffie</span><span>6,70</span></div><div class="d">Italian, French, Irish of Spanish. Havermelk of slagroom +0,50</div></div>
+          </div>
+          <div class="blok teal"><h3>Cold drinks</h3>
+            <div class="item"><div class="r"><span>Coca-Cola of Coca-Cola Zero</span><span>3,70</span></div></div>
+            <div class="item"><div class="r"><span>Fuze Tea Sparkling of Green</span><span>3,70</span></div></div>
+            <div class="item"><div class="r"><span>Sprite Zero</span><span>3,70</span></div></div>
+            <div class="item"><div class="r"><span>Fanta Orange of Cassis</span><span>3,70</span></div></div>
+            <div class="item"><div class="r"><span>Royal Bliss Ginger Ale, Bitter Lemon, Tonic of Ginger Beer</span><span>3,70</span></div></div>
+            <div class="item"><div class="r"><span>Chaudfontaine blauw of rood</span><span>3,70</span></div></div>
+            <div class="item"><div class="r"><span>Chaudfontaine 0,75 l</span><span>6,70</span></div></div>
+            <div class="item"><div class="r"><span>Stëlz</span><span>5,50</span></div><div class="d">Passievrucht, raspberry, iced tea lemon of peach</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bier" id="bier">
+  <div class="strepen" aria-hidden="true" style="opacity:.25"></div>
+  <div class="wrap">
+    <img src="img/004.jpg" alt="Twee flesjes Blauw Export die proosten" width="1824" height="1280" loading="lazy">
+    <div>
+      <h2>Speciaalbier van de tap. Cocktails van het huis.</h2>
+      <p>Op de wisseltap staat steeds iets anders: kijk op de borden in de zaak wat er nu loopt. Daarnaast een flinke lijst flessen, van Brouwerij 't IJ en Eeuwige Jeugd tot La Trappe, Duvel en Delirium. Liever een cocktail? Die maken we zelf, en veel ervan kan ook 0,0%.</p>
+      <div class="knoppen" style="margin-top:26px"><a class="knop licht" href="#kaart" data-tab="t-drinks">Bekijk de drankkaart</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="res-sec">
+  <div class="wrap">
+    <div class="vlak k" id="reserveren">
+      <h2>Reserveren</h2>
+      <p>Reserveer je tafel online, of bel of mail ons. Met meer dan 6 personen? Bel of mail ons even. We houden altijd een paar tafels vrij voor spontane binnenkomers.</p>
+      <div class="knoppen">
+        <a class="knop licht" href="tel:+31737200877">Bel 073 720 0877</a>
+        <a class="knop teal" href="mailto:info@bar35.nl?subject=Reservering%20Bar35">Mail ons</a>
+      </div>
+    </div>
+    <div class="vlak c" id="cadeaubon">
+      <h2>Cadeaubon</h2>
+      <p>Iemand trakteren op burgers &amp; bier? Een Bar35-cadeaubon haal je gewoon bij ons aan de bar, te besteden bij Bar35.</p>
+      <div class="knoppen"><a class="knop" href="#contact">Kom langs in de Lepelstraat</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Lepelstraat 35</h2>
+      <p class="adres">5211 DP 's-Hertogenbosch</p>
+      <p><a href="tel:+31737200877">073 720 0877</a><br><a href="mailto:info@bar35.nl">info@bar35.nl</a></p>
+      <p class="uren">Maandag t/m zondag<br>vanaf 11:00<small>Zeven dagen per week open</small></p>
+      <div class="nieuws">
+        <h3>Mis niks</h3>
+        <p style="color:#bfb49b">Schrijf je in voor onze nieuwsbrief.</p>
+        <form id="nb"><label for="nb-mail" class="sr" style="position:absolute;left:-9999px">E-mailadres</label><input id="nb-mail" type="email" placeholder="Je e-mailadres" required><button class="knop" type="submit">Inschrijven</button></form>
+        <p class="msg" id="nb-msg" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="kaartje"><iframe title="Kaart: Lepelstraat 35, 's-Hertogenbosch" src="https://maps.google.com/maps?q=Lepelstraat%2035%2C%205211%20DP%20%27s-Hertogenbosch&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>Bar35, Burgers &amp; Bier. Lepelstraat 35, 's-Hertogenbosch.</div>
+    <div>Sinds 2014</div>
+  </div>
+</footer>
+<div class="kw-strip" role="note">Voorbeeld door <b>Kievits Webdesign</b><span class="kw-sep">·</span><a href="https://wa.me/31634268481?text=Hoi%20Marco%2C%20ik%20heb%20de%20nieuwe%20website%20voor%20Bar%2035%20gezien." target="_blank" rel="noopener">Interesse? App Marco</a></div>
+<style>.kw-strip{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9999;background:#111;color:#fff;font:500 13px/1.3 system-ui,sans-serif;padding:9px 16px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.3);display:flex;gap:8px;align-items:center}
+.kw-strip b{color:#f0c66b;font-weight:600}.kw-strip a{color:#7ee2a8;font-weight:700;text-decoration:none}.kw-strip a:hover{text-decoration:underline}
+@media (max-width:420px){.kw-strip{font-size:12px;padding:8px 12px}}</style>
+
+<script>
+(function(){
+  var t=document.querySelector('.menu-toggle'),n=document.getElementById('nav');
+  t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o)});
+  n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');t.setAttribute('aria-expanded','false')})});
+  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+  function kies(b){tabs.forEach(function(x){var on=x===b;x.setAttribute('aria-selected',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on})}
+  tabs.forEach(function(b){b.addEventListener('click',function(){kies(b)})});
+  document.querySelectorAll('[data-tab]').forEach(function(a){a.addEventListener('click',function(){kies(document.getElementById(a.dataset.tab))})});
+  document.getElementById('nb').addEventListener('submit',function(e){e.preventDefault();document.getElementById('nb-msg').textContent='Dit is een voorbeeld: er is niets verstuurd.'});
+})();
+</script>
+<!-- counter --><script data-goatcounter="https://kievits.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><!-- /counter -->
+</body>
+</html>
