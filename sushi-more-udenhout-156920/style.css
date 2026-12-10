@@ -1,0 +1,151 @@
+:root{
+  --sumi:#1c2331;      /* inktblauw */
+  --sumi-2:#262f40;
+  --washi:#f1ede5;     /* rijstpapier */
+  --rice:#faf8f3;
+  --maguro:#b3303a;    /* tonijnrood / lak */
+  --wasabi:#7f9450;
+  --ginger:#efc7bb;
+  --hinoki:#d9c3a0;    /* licht hout */
+  --text:#232a36;
+  --muted:#5f6674;
+  --serif:"Shippori Mincho", "Times New Roman", serif;
+  --sans:"Zen Kaku Gothic New", system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:var(--text);background:var(--rice);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.15;margin:0 0 .5em}
+h2{font-size:clamp(2rem,4.2vw,3rem)}
+h3{font-size:1.3rem}
+p{margin:0 0 1em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.sub{color:var(--muted);max-width:62ch;margin-bottom:2rem}
+.small{font-size:.92rem;color:var(--muted)}
+:focus-visible{outline:3px solid var(--maguro);outline-offset:3px}
+
+/* knoppen */
+.btn{display:inline-block;padding:.85em 1.4em;border-radius:3px;text-decoration:none;font-weight:700;letter-spacing:.01em;transition:background .2s,color .2s}
+.btn-red{background:var(--maguro);color:#fff}
+.btn-red:hover{background:#962530}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.7);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.btn-ink{background:var(--sumi);color:#fff}
+.btn-ink:hover{background:var(--sumi-2)}
+
+/* header */
+.top{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:14px 24px;background:rgba(28,35,49,.92);backdrop-filter:blur(6px);color:#fff}
+.brand{display:flex;align-items:center;gap:.6em;text-decoration:none}
+.brand-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--maguro);font-family:var(--serif);font-size:1.15rem;color:#fff}
+.brand-name{font-family:var(--serif);font-weight:800;font-size:1.3rem}
+.nav{display:flex;gap:1.5rem;align-items:center}
+.nav a{text-decoration:none;font-size:.95rem;opacity:.88}
+.nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.nav .nav-call{opacity:1;border:1.5px solid var(--hinoki);padding:.4em .9em;border-radius:3px;color:var(--hinoki)}
+.menu-toggle{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;position:relative}
+.menu-toggle span{position:absolute;left:10px;right:10px;height:2px;background:#fff;transition:transform .25s}
+.menu-toggle span:first-child{top:17px}.menu-toggle span:last-child{top:26px}
+.menu-toggle[aria-expanded=true] span:first-child{transform:translateY(4.5px) rotate(45deg)}
+.menu-toggle[aria-expanded=true] span:last-child{transform:translateY(-4.5px) rotate(-45deg)}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--sumi)}
+.hero-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s ease}
+.hero-slides img.on{opacity:1}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,35,49,.4) 0%,rgba(28,35,49,.2) 30%,rgba(28,35,49,.78) 62%,rgba(28,35,49,.95) 100%)}
+.hero-text{position:relative;padding:0 24px 12vh;max-width:1120px;margin:0 auto;width:100%}
+.hero-kicker{font-size:1.05rem;font-weight:700;color:var(--ginger);text-shadow:0 1px 8px rgba(0,0,0,.5);margin-bottom:.4rem}
+.hero h1{font-size:clamp(3.2rem,10vw,7.5rem);font-weight:800;letter-spacing:-.01em;margin-bottom:.25em}
+.hero-lead{font-size:clamp(1.05rem,1.6vw,1.25rem);max-width:36em;text-shadow:0 1px 10px rgba(0,0,0,.55)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin:1.6rem 0 1.2rem}
+.hero-open{font-size:.95rem;opacity:.85;border-left:3px solid var(--maguro);padding-left:.8em}
+
+/* concept */
+.concept{padding:110px 0 70px;background:var(--rice)}
+.concept-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center}
+.rules{list-style:none;padding:0;margin:2rem 0 0;display:grid;gap:.6rem}
+.rules li{padding:.75rem 1rem;background:var(--washi);border-left:4px solid var(--wasabi)}
+.concept-photos{margin:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:220px 220px;gap:12px}
+.concept-photos img{width:100%;height:100%;object-fit:cover;border-radius:4px}
+.concept-photos .p1{grid-row:span 2}
+.kaart-strip{margin-top:72px;padding-top:28px;border-top:1px solid #ddd5c6}
+.kaart-strip h3{font-size:1.1rem;color:var(--muted);font-family:var(--sans);font-weight:500}
+.kaart-strip ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px 28px}
+.kaart-strip li{font-family:var(--serif);font-size:1.45rem;font-weight:700}
+
+/* tarieven als houten menubordjes (fuda) */
+.tarieven{background:var(--sumi);color:#fff;padding:100px 0;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 90px)}
+.tarieven .sub{color:#c6cbd5}
+.fuda{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,1fr);gap:18px;align-items:start}
+.fuda li{position:relative;background:linear-gradient(180deg,#e7d5b5,#d6bf98);color:var(--sumi);border-radius:3px;padding:44px 12px 26px;min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.fuda li::before{content:"";position:absolute;top:14px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--sumi)}
+.fuda li::after{content:"";position:absolute;top:-28px;left:50%;width:1px;height:46px;background:rgba(255,255,255,.35)}
+.fuda-who{writing-mode:vertical-rl;font-family:var(--serif);font-weight:700;font-size:1.25rem;letter-spacing:.04em}
+.fuda-price{font-family:var(--serif);font-weight:800;font-size:1.6rem;color:var(--maguro);border-top:1px solid rgba(28,35,49,.25);padding-top:.5rem;width:100%}
+.fuda li.kid{background:linear-gradient(180deg,#f3e3d9,#e8cbbd)}
+.fuda li:nth-child(even){margin-top:26px}
+
+/* tijden */
+.tijden{padding:100px 0;background:var(--washi)}
+.tijden-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center}
+.big-hours{font-family:var(--serif);font-weight:800;font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.1;color:var(--sumi)}
+.reserve-card{background:var(--rice);padding:36px;border-top:6px solid var(--maguro);box-shadow:0 18px 40px rgba(28,35,49,.12)}
+.reserve-card .phone{display:block;font-family:var(--serif);font-weight:800;font-size:2.2rem;color:var(--maguro);text-decoration:none;margin:.2rem 0 1rem}
+
+/* afhalen */
+.afhalen{position:relative;min-height:440px;display:flex;align-items:center;overflow:hidden;color:#fff}
+.afhalen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.afhalen::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,35,49,.9),rgba(28,35,49,.55) 55%,rgba(28,35,49,.1));z-index:1}
+.afhalen-text{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:60px 24px;width:100%}
+.afhalen-text p{max-width:30em}
+
+/* vacatures */
+.vacatures{padding:100px 0}
+.jobs{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.job{background:var(--washi);padding:30px;border-radius:4px}
+.job-meta{color:var(--maguro);font-weight:700;font-size:.95rem}
+.apply{margin-top:1.6rem}
+
+/* contact */
+.contact{padding:100px 0;background:var(--sumi);color:#fff}
+.contact a{color:#fff}
+.contact .btn-ink{background:var(--maguro)}
+.contact .small{color:#c6cbd5}
+.contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:48px;align-items:start}
+address{font-style:normal;font-size:1.2rem;margin-bottom:1rem}
+.map iframe{width:100%;height:380px;border:0;border-radius:4px;filter:saturate(.8)}
+
+/* footer + ribbon */
+.foot{background:#141a25;color:#aab1bd;padding:28px 0 70px;font-size:.92rem}
+.foot-grid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.foot p{margin:0}
+.ribbon{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:50;background:rgba(28,35,49,.92);color:#fff;font-size:12px;padding:6px 14px;border-radius:20px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+
+/* telefoon */
+@media (max-width:900px){
+  .menu-toggle{display:block}
+  .nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--sumi);padding:8px 24px 20px;display:none}
+  .nav.open{display:flex}
+  .nav a{padding:.8em 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:1.05rem}
+  .nav .nav-call{margin-top:12px;text-align:center;border-bottom:1.5px solid var(--hinoki)}
+  .concept-grid,.tijden-grid,.contact-grid,.jobs{grid-template-columns:1fr}
+  .concept{padding-top:70px}
+  .concept-photos{grid-template-rows:160px 160px}
+  .fuda{grid-template-columns:1fr;gap:10px}
+  .fuda li,.fuda li:nth-child(even){min-height:0;margin:0;flex-direction:row;padding:18px 20px 18px 40px;text-align:left}
+  .fuda li::before{top:50%;left:20px;margin:-5px 0 0 -5px}
+  .fuda li::after{display:none}
+  .fuda-who{writing-mode:horizontal-tb;font-size:1.1rem}
+  .fuda-price{border:0;padding:0;width:auto;font-size:1.35rem;white-space:nowrap}
+  .tarieven,.tijden,.vacatures,.contact{padding:70px 0}
+  .map iframe{height:300px}
+  .hero-text{padding-bottom:13vh}
+  .hero-shade{background:linear-gradient(180deg,rgba(28,35,49,.45) 0%,rgba(28,35,49,.55) 30%,rgba(28,35,49,.88) 60%,rgba(28,35,49,.96) 100%)}
+  .hero-slides img{object-position:30% center}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero-slides img{transition:none}
+}
