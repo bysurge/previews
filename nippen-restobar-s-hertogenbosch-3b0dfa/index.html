@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="img/logo.png">
+<title>Nippen Restobar, 's-Hertogenbosch: lunch, borrel en diner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wall:#2B2824; --wall-2:#36312B; --brass:#C99A52; --brass-lt:#E2C08A;
+  --linen:#EFE9DF; --moss:#4A5642; --rose:#A44848; --ink:#24211D; --mute:#B4AA9B;
+  --serif:'Gloock',Georgia,serif; --sans:'Figtree',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:68px}
+body{margin:0;background:var(--wall);color:var(--linen);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;padding-bottom:34px}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:400;line-height:1.08;margin:0}
+h2{font-size:clamp(2.1rem,5.4vw,3.4rem)}
+.wrap{width:min(1140px,100% - 40px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:18px;padding:10px 20px;transition:background .3s}
+.top.solid{background:rgba(43,40,36,.97);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.logo{width:48px;height:48px;border-radius:50%;flex:none}
+.nav{display:flex;gap:26px;margin-left:auto}
+.nav a{text-decoration:none;font-weight:500;font-size:.96rem}
+.nav a:hover{color:var(--brass-lt)}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 24px;border-radius:4px;font:600 .98rem var(--sans);text-decoration:none;border:0;cursor:pointer}
+.btn-b{background:var(--brass);color:var(--ink)}
+.btn-b:hover{background:var(--brass-lt)}
+.btn-g{border:1px solid rgba(239,233,223,.55);color:var(--linen)}
+.btn-g:hover{border-color:var(--linen)}
+.top .btn{padding:9px 16px;font-size:.9rem}
+.menu-toggle{display:none;background:none;border:0;color:var(--linen);width:42px;height:42px;padding:9px;cursor:pointer}
+.menu-toggle span{display:block;height:2px;background:currentColor;margin:5px 0}
+@media (max-width:860px){
+  .nav{position:fixed;inset:68px 0 auto;background:var(--wall);flex-direction:column;gap:0;padding:4px 20px 18px;display:none;margin:0}
+  .nav.open{display:flex}
+  .nav a{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:1.05rem}
+  .menu-toggle{display:block}
+  .top .btn{margin-left:auto}
+}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%;animation:glow 2.4s ease-out both}
+@keyframes glow{from{filter:brightness(.55)}to{filter:none}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(30,27,24,.88) 0%,rgba(30,27,24,.55) 45%,rgba(30,27,24,0) 75%),linear-gradient(0deg,rgba(30,27,24,.75),rgba(30,27,24,0) 45%)}
+.hero-copy{position:relative;z-index:1;padding:0 0 9vh;width:100%}
+.hero-copy .wrap{max-width:1140px}
+.hero h1{font-size:clamp(3.2rem,8vw,6.6rem);letter-spacing:-.015em;max-width:9ch}
+.hero .sub{font-size:1.18rem;max-width:34ch;margin:20px 0 30px;color:#E6DED1}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:860px){
+  .hero{min-height:92svh}
+  .hero>img{object-position:62% 50%}
+  .hero::after{background:linear-gradient(0deg,rgba(30,27,24,.95) 0%,rgba(30,27,24,.6) 50%,rgba(30,27,24,.1) 80%)}
+  .hero-copy{padding-bottom:40px}
+  .hero h1{font-size:3.4rem}
+}
+
+/* tijden strip */
+.times{background:var(--moss);}
+.times .wrap{display:grid;grid-template-columns:repeat(3,1fr) 1.2fr;gap:0}
+.times div{padding:22px 22px 22px 0}
+.times div+div{padding-left:22px;border-left:1px solid rgba(239,233,223,.18)}
+.times b{display:block;font-family:var(--serif);font-weight:400;font-size:1.3rem}
+.times span{font-size:.94rem;color:#DCD6C8}
+.times .today b{color:var(--brass-lt)}
+@media (max-width:860px){.times .wrap{grid-template-columns:1fr 1fr}.times div{padding:16px 12px 16px 0}.times div+div{border-left:0;padding-left:0}.times div:nth-child(even){padding-left:14px;border-left:1px solid rgba(239,233,223,.18)}.times div:nth-child(n+3){border-top:1px solid rgba(239,233,223,.18)}}
+
+/* over */
+.over{background:var(--linen);color:var(--ink);padding:96px 0}
+.over-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:center}
+.over p{max-width:60ch}
+.over h2{margin-bottom:22px}
+.sign{font-family:var(--serif);font-size:1.5rem;margin-top:26px}
+.sign small{display:block;font:500 .95rem var(--sans);color:#6E6458;margin-top:4px}
+.over figure{margin:0}
+.over figure img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:3px}
+@media (max-width:860px){.over{padding:64px 0}.over-grid{grid-template-columns:1fr;gap:36px}.over figure img{aspect-ratio:4/3}}
+
+/* kaarten */
+.kaarten{padding:96px 0}
+.k-head{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:end;margin-bottom:34px}
+.k-head p{margin:10px 0 0;color:var(--mute);max-width:50ch}
+.tabs{display:flex;gap:4px;border-bottom:1px solid rgba(239,233,223,.18);overflow-x:auto;max-width:100%}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;color:var(--mute);font:600 1rem var(--sans);padding:12px 16px;cursor:pointer;white-space:nowrap;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--linen);border-color:var(--brass)}
+.panel[hidden]{display:none}
+.p-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 30px;align-items:baseline;margin:6px 0 20px;color:var(--mute);font-size:.95rem}
+.p-meta strong{font-family:var(--serif);font-weight:400;font-size:1.5rem;color:var(--brass-lt)}
+.p-meta a{color:var(--brass-lt)}
+.dl{list-style:none;margin:0;padding:0}
+.dl+.dl{margin-top:8px;padding-top:8px;border-top:1px solid rgba(201,154,82,.35)}
+.d{display:flex;gap:22px;justify-content:space-between;align-items:baseline;padding:16px 0;border-bottom:1px solid rgba(239,233,223,.08)}
+.d-head{font-family:var(--serif);font-size:1.45rem;margin-right:12px}
+.d-ing{color:#DCD4C6;font-size:.98rem}
+.d-ing i{display:inline-block;width:1px;height:.9em;background:var(--brass);margin:0 10px;vertical-align:-1px;opacity:.8}
+.cold{display:inline-block;margin-left:10px;font-size:.78rem;color:var(--brass-lt);border:1px solid rgba(201,154,82,.5);border-radius:3px;padding:0 6px;white-space:nowrap}
+.d-p{font-family:var(--serif);font-size:1.3rem;color:var(--brass-lt);white-space:nowrap;font-variant-numeric:tabular-nums}
+.cols{display:grid;grid-template-columns:1.35fr 1fr;gap:56px}
+.cols h3{font-size:1.7rem;margin:6px 0 4px;color:var(--brass-lt)}
+.note{color:var(--mute);font-size:.9rem;margin:22px 0 0}
+.drank{columns:3 300px;column-gap:48px}
+.dk{break-inside:avoid;margin:0 0 34px}
+.dk h4{font-size:1.5rem;color:var(--brass-lt);display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(201,154,82,.4);padding-bottom:8px;margin-bottom:6px}
+.dk h4 small{font:500 .8rem var(--sans);color:var(--mute)}
+.dk ul{list-style:none;margin:0;padding:0}
+.dk li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;font-size:.97rem}
+.dk li b{font-weight:600}
+.dk li span{display:block;color:var(--mute);font-size:.86rem;line-height:1.4}
+.dk li em{font-style:normal;white-space:nowrap;font-variant-numeric:tabular-nums}
+.nipper{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;padding:20px 0}
+.nipper img{border-radius:3px;aspect-ratio:3/2;object-fit:cover;width:100%}
+.nipper p{color:#DCD4C6;max-width:46ch}
+@media (max-width:860px){
+  .kaarten{padding:64px 0}
+  .cols,.nipper{grid-template-columns:1fr;gap:28px}
+  .d{flex-direction:row;gap:14px;padding:14px 0}
+  .d-head{display:block;font-size:1.3rem;margin:0 0 2px}
+  .cold{margin:6px 0 0}
+}
+
+/* reserveren */
+.res{background:var(--wall-2);padding:92px 0}
+.res-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.res p{max-width:50ch;color:#E0D8CA}
+.rules{list-style:none;padding:0;margin:24px 0 0}
+.rules li{padding:12px 0;border-top:1px solid rgba(239,233,223,.12);display:flex;justify-content:space-between;gap:20px}
+.rules li span:last-child{color:var(--brass-lt);text-align:right}
+form{background:var(--linen);color:var(--ink);padding:32px;border-radius:4px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form label{display:grid;gap:6px;font-size:.88rem;font-weight:600}
+form .full{grid-column:1/-1}
+input,select{font:inherit;border:1px solid #CFC5B5;background:#fff;border-radius:3px;padding:11px 12px;width:100%;color:var(--ink)}
+form .btn{grid-column:1/-1}
+.formmsg{grid-column:1/-1;margin:0;padding:12px 14px;background:#E5DACA;border-left:3px solid var(--brass);font-size:.95rem}
+@media (max-width:860px){.res{padding:64px 0}.res-grid{grid-template-columns:1fr;gap:30px}form{grid-template-columns:1fr;padding:22px}}
+
+/* vacatures */
+.jobs{background:var(--linen);color:var(--ink);padding:84px 0}
+.jobs-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
+.job{border-top:2px solid var(--ink);padding:18px 0 26px}
+.job h3{font-size:1.6rem;margin-bottom:6px}
+.job p{margin:0;max-width:58ch}
+.jobs a{color:var(--moss);font-weight:600}
+@media (max-width:860px){.jobs{padding:60px 0}.jobs-grid{grid-template-columns:1fr;gap:20px}}
+
+/* contact */
+.contact{padding:84px 0 56px}
+.c-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:50px}
+address{font-style:normal;line-height:1.8;margin-top:20px}
+.contact a{color:var(--brass-lt)}
+.map{border:0;width:100%;min-height:340px;height:100%;border-radius:4px;filter:grayscale(.3) sepia(.15)}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:56px;padding-top:22px;border-top:1px solid rgba(239,233,223,.12);color:var(--mute);font-size:.9rem}
+@media (max-width:860px){.c-grid{grid-template-columns:1fr}.map{min-height:280px}}
+
+.ribbon{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#14120F;color:#fff;text-align:center;font:500 .8rem var(--sans);padding:8px 10px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <a href="#top" aria-label="Nippen Restobar, naar boven"><img class="logo" src="img/logo.png" alt="Logo Nippen Restobar"></a>
+  <nav class="nav" id="nav" aria-label="Hoofdmenu">
+    <a href="#over">Over Nippen</a>
+    <a href="#kaarten">Kaarten</a>
+    <a href="#reserveren">Reserveren</a>
+    <a href="#vacatures">Vacatures</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="btn btn-b" href="#reserveren">Reserveer</a>
+  <button class="menu-toggle" aria-expanded="false" aria-controls="nav" aria-label="Menu openen"><span></span><span></span><span></span></button>
+</header>
+
+<main>
+<section class="hero">
+  <img src="img/interieur.jpg" alt="Gedekte tafels bij kaarslicht in Nippen" fetchpriority="high">
+  <div class="hero-copy">
+    <div class="wrap">
+      <h1>Nippen Restobar</h1>
+      <p class="sub">Bar en restaurant in één, hartje Den Bosch. Voor lunch, borrel of diner, met een glas wijn of een cocktail erbij.</p>
+      <div class="cta">
+        <a class="btn btn-b" href="#reserveren">Reserveer een tafel</a>
+        <a class="btn btn-g" href="#kaarten">Bekijk de kaarten</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="times" aria-label="Openingstijden">
+  <div class="wrap">
+    <div data-days="1"><b>Maandag</b><span>Gesloten</span></div>
+    <div data-days="2,3,4"><b>Di t/m do</b><span>Borrel en diner vanaf 16:00</span></div>
+    <div data-days="5,6,0"><b>Vr t/m zo</b><span>Lunch, borrel en diner vanaf 11:00</span></div>
+    <div><b>Vr en za diner</b><span>Alleen walk-ins: geen plek? Begin met een borrel aan de bar.</span></div>
+  </div>
+</section>
+
+<section class="over" id="over">
+  <div class="wrap over-grid">
+    <div>
+      <h2>Wat leuk dat je even binnen Nipt</h2>
+      <p>Hartje centrum, midden in het bourgondische leven van 's-Hertogenbosch. Nippen is een restobar: een mix van bar en restaurant, waar je welkom bent voor lunch, borrel of diner.</p>
+      <p>In de open keuken koken onze chefs gerechten die uitblinken in eenvoud, met de Nippen-twist van een verrassende combinatie of een origineel ingrediënt. De kaart wisselt regelmatig, zodat je steeds iets nieuws proeft. Veel wijnen schenken we per glas, passend bij wat er uit de keuken komt.</p>
+      <p>Het hart van Nippen is de bar. Hier proost je met een cocktail, praat je bij met vrienden en zit je comfortabel voor een hapje. Of je nu komt voor een lunch, een uitgebreid diner of gewoon een goed glas wijn: je bent altijd welkom.</p>
+      <p class="sign">Tot Nippen!<small>Bram, Anouk en team Nippen</small></p>
+    </div>
+    <figure><img src="img/tartaar.jpg" alt="Gerecht uit de keuken van Nippen" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="kaarten" id="kaarten">
+  <div class="wrap">
+    <div class="k-head">
+      <div>
+        <h2>De kaarten</h2>
+        <p>Gerechten met een twist, een kaart die regelmatig wisselt en veel wijnen per glas. Allergenen? Vraag het ons.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Kaarten">
+        <button role="tab" id="t-diner" aria-controls="p-diner" aria-selected="true">Diner</button>
+        <button role="tab" id="t-lunch" aria-controls="p-lunch" aria-selected="false">Lunch</button>
+        <button role="tab" id="t-drank" aria-controls="p-drank" aria-selected="false">Drank</button>
+        <button role="tab" id="t-nipper" aria-controls="p-nipper" aria-selected="false">Nipperskaart</button>
+      </div>
+    </div>
+
+    <div class="panel" id="p-diner" role="tabpanel" aria-labelledby="t-diner">
+      <div class="p-meta"><strong>Vanaf 17:00</strong><span>Wisselende kaart, stand 14 december. <a href="https://nippen.nl/wp-content/uploads/2026/12/diner-kaart-14-12-2026.pdf" target="_blank" rel="noopener">Dinerkaart als pdf</a></span></div>
+      <div class="cols">
+        <div>
+<ul class="dl"><li class="d"><div class="d-main"><span class="d-head">Zalmhaas</span><span class="d-ing">Citroendressing<i aria-hidden="true"></i>Dillecrème<i aria-hidden="true"></i>Sjalot</span><span class="cold">koud geserveerd</span></div><span class="d-p">18</span></li><li class="d"><div class="d-main"><span class="d-head">Heilbot</span><span class="d-ing">Mousseline<i aria-hidden="true"></i>Beurre blanc<i aria-hidden="true"></i>Tartaar van heilbot</span></div><span class="d-p">22</span></li><li class="d"><div class="d-main"><span class="d-head">Makreel</span><span class="d-ing">Romesco<i aria-hidden="true"></i>Amandel<i aria-hidden="true"></i>Paprika<i aria-hidden="true"></i>Gerookte olijfolie</span></div><span class="d-p">20</span></li></ul>
+<ul class="dl"><li class="d"><div class="d-main"><span class="d-head">Kalfsentrecote</span><span class="d-ing">Choronsaus<i aria-hidden="true"></i>Dragon<i aria-hidden="true"></i>Savooiekool</span></div><span class="d-p">22</span></li><li class="d"><div class="d-main"><span class="d-head">Boeuf bourguignon</span><span class="d-ing">Wortel<i aria-hidden="true"></i>Sjalot<i aria-hidden="true"></i>Knolselderij<i aria-hidden="true"></i>Champignon</span></div><span class="d-p">20</span></li><li class="d"><div class="d-main"><span class="d-head">Paté de campagne</span><span class="d-ing">Cornichon<i aria-hidden="true"></i>Druivenmostmosterd<i aria-hidden="true"></i>Appelstroop<i aria-hidden="true"></i>Desem</span><span class="cold">koud geserveerd</span></div><span class="d-p">19</span></li></ul>
+<ul class="dl"><li class="d"><div class="d-main"><span class="d-head">Aubergine</span><span class="d-ing">Ricotta<i aria-hidden="true"></i>Munt<i aria-hidden="true"></i>Knoflook<i aria-hidden="true"></i>Salsa verde<i aria-hidden="true"></i>Parmezaan</span></div><span class="d-p">18</span></li><li class="d"><div class="d-main"><span class="d-head">Risotto</span><span class="d-ing">Saffraan<i aria-hidden="true"></i>Pijnboompit<i aria-hidden="true"></i>Ui<i aria-hidden="true"></i>Stracciatella<i aria-hidden="true"></i>Pied de mouton</span></div><span class="d-p">20</span></li></ul>
+<ul class="dl"><li class="d"><div class="d-main"><span class="d-head">Aardpeer</span><span class="d-ing">Karamel<i aria-hidden="true"></i>Boekweit<i aria-hidden="true"></i>Koffie<i aria-hidden="true"></i>Beurre noisette</span></div><span class="d-p">17</span></li></ul>
+        </div>
+        <div>
+          <h3>Zoet en kaas</h3>
+<ul class="dl"><li class="d"><div class="d-main"><span class="d-head">Pinda</span><span class="d-ing">Karamel<i aria-hidden="true"></i>Ganache<i aria-hidden="true"></i>Italiaans schuim</span></div><span class="d-p">11</span></li><li class="d"><div class="d-main"><span class="d-head">Plateau de fromage</span><span class="d-ing">Vijgenbrood<i aria-hidden="true"></i>Confiture</span></div><span class="d-p">17</span></li><li class="d"><div class="d-main"><span class="d-head">Nippen soft serve</span><span class="d-ing">Vanille<i aria-hidden="true"></i>Olijfolie<i aria-hidden="true"></i>Maldon<i aria-hidden="true"></i>Ribbelchips</span></div><span class="d-p">10</span></li><li class="d"><div class="d-main"><span class="d-head">Nippen soft serve</span><span class="d-ing">Kaneel<i aria-hidden="true"></i>Stoofpeer</span></div><span class="d-p">12</span></li><li class="d"><div class="d-main"><span class="d-head">Madeleine</span><span class="d-ing">6 stuks</span></div><span class="d-p">8</span></li><li class="d"><div class="d-main"><span class="d-head">Affogato</span></div><span class="d-p">4,5</span></li><li class="d"><div class="d-main"><span class="d-head">Wijnspijs</span><span class="d-ing">Glas Ratafia</span></div><span class="d-p">9</span></li></ul>
+        </div>
+      </div>
+      <p class="note">Allergenen informatie? Vraag het ons!</p>
+    </div>
+
+    <div class="panel" id="p-lunch" role="tabpanel" aria-labelledby="t-lunch" hidden>
+      <div class="p-meta"><strong>11:00 tot 16:00</strong><span>Vrijdag tot en met zondag. <a href="https://nippen.nl/wp-content/uploads/2026/11/Lunchkaart-17-11-26-website.pdf" target="_blank" rel="noopener">Lunchkaart als pdf</a></span></div>
+<ul class="dl"><li class="d"><div class="d-main"><span class="d-head">Brioche</span><span class="d-ing">Eggs benedict<i aria-hidden="true"></i>Zalm<i aria-hidden="true"></i>Spinazie<i aria-hidden="true"></i>Gepocheerd ei<i aria-hidden="true"></i>Hollandaise</span></div><span class="d-p">16</span></li><li class="d"><div class="d-main"><span class="d-head">Brioche</span><span class="d-ing">Rivierkreeft<i aria-hidden="true"></i>Little gem<i aria-hidden="true"></i>Cocktailsaus</span></div><span class="d-p">17</span></li><li class="d"><div class="d-main"><span class="d-head">Brioche</span><span class="d-ing">Tonijn<i aria-hidden="true"></i>Avocado<i aria-hidden="true"></i>Limoen<i aria-hidden="true"></i>Gepofte rijst<i aria-hidden="true"></i>Miso mayo</span></div><span class="d-p">17</span></li><li class="d"><div class="d-main"><span class="d-head">Pinsa</span><span class="d-ing">Kipsalade<i aria-hidden="true"></i>Jalapeño<i aria-hidden="true"></i>Avocado<i aria-hidden="true"></i>Sjalot</span></div><span class="d-p">17</span></li><li class="d"><div class="d-main"><span class="d-head">Desem</span><span class="d-ing">Prosciutto<i aria-hidden="true"></i>Hüttenkäse<i aria-hidden="true"></i>Nduja<i aria-hidden="true"></i>Rucola</span></div><span class="d-p">16</span></li><li class="d"><div class="d-main"><span class="d-head">Pinsa</span><span class="d-ing">Coppa di Parma<i aria-hidden="true"></i>Aubergine<i aria-hidden="true"></i>Aioli<i aria-hidden="true"></i>Oregano<i aria-hidden="true"></i>Parmezaan</span></div><span class="d-p">18</span></li><li class="d"><div class="d-main"><span class="d-head">Brioche</span><span class="d-ing">Zuurvlees<i aria-hidden="true"></i>Zuurkool<i aria-hidden="true"></i>Crème korianderzaad</span></div><span class="d-p">18</span></li><li class="d"><div class="d-main"><span class="d-head">Brioche</span><span class="d-ing">Roerei<i aria-hidden="true"></i>Avocado<i aria-hidden="true"></i>Mayo<i aria-hidden="true"></i>Honing-tijmcrumble</span></div><span class="d-p">16</span></li><li class="d"><div class="d-main"><span class="d-head">Desem</span><span class="d-ing">Paddenstoel<i aria-hidden="true"></i>Zwarte knoflook<i aria-hidden="true"></i>Belper Knolle</span></div><span class="d-p">17</span></li><li class="d"><div class="d-main"><span class="d-head">Salade</span><span class="d-ing">Burrata<i aria-hidden="true"></i>Rode biet<i aria-hidden="true"></i>Macadamia<i aria-hidden="true"></i>Balsamico<i aria-hidden="true"></i>Zuurdesem</span></div><span class="d-p">17</span></li></ul>
+      <p class="note">Allergenen informatie? Vraag het ons!</p>
+    </div>
+
+    <div class="panel" id="p-drank" role="tabpanel" aria-labelledby="t-drank" hidden>
+      <div class="p-meta"><strong>Aan de bar</strong><span>Meer wijnen per fles? Vraag het even, we helpen je graag. <a href="https://nippen.nl/wp-content/uploads/2026/11/DRankkaart-17-11-nippen.pdf" target="_blank" rel="noopener">Drankkaart als pdf</a></span></div>
+      <div class="drank">
+<div class="dk"><h4>Koffie</h4><ul><li><div><b>Koffie</b></div><em>3,5</em></li><li><div><b>Espresso</b></div><em>3,5</em></li><li><div><b>Doppio</b></div><em>4,5</em></li><li><div><b>Espresso macchiato</b></div><em>3,5</em></li><li><div><b>Cortado</b></div><em>3,6</em></li><li><div><b>Cappuccino</b></div><em>3,8</em></li><li><div><b>Flat white</b></div><em>4,8</em></li><li><div><b>Latte</b></div><em>4,5</em></li><li><div><b>Latte macchiato</b></div><em>4,5</em></li><li><div><b>Chai latte</b></div><em>4,5</em></li><li><div><b>Iced caramel latte</b></div><em>5,5</em></li><li><div><b>Iced chai latte</b></div><em>5</em></li><li><div><b>Karamelsiroop</b></div><em>0,7</em></li></ul></div>
+<div class="dk"><h4>Thee</h4><ul><li><div><b>Thee</b><span>diverse smaken</span></div><em>3</em></li><li><div><b>Verse gemberthee</b></div><em>3,8</em></li><li><div><b>Verse muntthee</b></div><em>3,8</em></li><li><div><b>Sinaasappel-kaneelthee</b></div><em>3,8</em></li></ul></div>
+<div class="dk"><h4>Special coffee</h4><ul><li><div><b>French coffee</b><span>Grand Marnier, vers geslagen room</span></div><em>8,7</em></li><li><div><b>Irish coffee</b><span>Irish whiskey, vers geslagen room</span></div><em>8,7</em></li><li><div><b>Italian coffee</b><span>Amaretto, vers geslagen room</span></div><em>8,7</em></li><li><div><b>Spanish coffee</b><span>Licor 43, vers geslagen room</span></div><em>8,7</em></li><li><div><b>Mexican coffee</b><span>Kahlúa, vers geslagen room</span></div><em>8,7</em></li></ul></div>
+<div class="dk"><h4>Cocktails</h4><ul><li><div><b>Cosmopolitan</b><span>Vodka, Cointreau, limoen, cranberry</span></div><em>10</em></li><li><div><b>Spicy margarita</b><span>Tecan blanco, limoen, jalapeño, ananas, komkommer</span></div><em>12</em></li><li><div><b>Negroni</b><span>Vermouth, gin, Campari</span></div><em>12</em></li><li><div><b>Fig sour</b><span>Gin, vijg, citroen</span></div><em>12</em></li><li><div><b>Espresso martini</b><span>Vodka, Kahlúa, espresso</span></div><em>13</em></li><li><div><b>Amaretto sour</b><span>Amaretto, bitters, limoen, citroen</span></div><em>10</em></li><li><div><b>Mexican mule</b><span>Tecan reposado, munt, limoen, gingerbeer</span></div><em>12</em></li></ul></div>
+<div class="dk"><h4>Spritz</h4><ul><li><div><b>Aperol spritz</b></div><em>8,5</em></li><li><div><b>Limoncello spritz</b></div><em>8,5</em></li></ul></div>
+<div class="dk"><h4>Gin tonic</h4><ul><li><div><b>Tanqueray Ten</b><span>Elderflower tonic, grapefruit, jeneverbes</span></div><em>14</em></li><li><div><b>Bobby's Gin</b><span>Kaneeltonic, sinaasappel</span></div><em>12</em></li><li><div><b>Roku Gin</b><span>Indian tonic, citrus, gember</span></div><em>12</em></li><li><div><b>Gin Mare</b><span>Mediterranean tonic, citroen, rozemarijn</span></div><em>14</em></li></ul></div>
+<div class="dk"><h4>Witte wijn<small>glas / fles</small></h4><ul><li><div><b>Lesehof Edition N12</b><span>Grüner Veltliner, Niederösterreich, Oostenrijk. Rijpe appel, citrus, subtiel kruidig</span></div><em>6 / 35</em></li><li><div><b>Villa Wolf</b><span>Pinot Gris, Pfalz, Duitsland. Perzik, peer, rond, fris</span></div><em>7,5 / 38</em></li><li><div><b>Borea Gavi</b><span>Cortese, Piëmonte, Italië. Kruisbessen, licht romig, brioche, witte bloemen</span></div><em>9 / 45</em></li><li><div><b>Riesling Reserve Goldberg, Weingut Jung</b><span>Riesling, Rheinhessen, Duitsland. Vol, aromatisch, exotisch fruit, lychee, perzik, toast, vanille</span></div><em>9 / 45</em></li><li><div><b>Les Vignes</b><span>Viognier, Pays d'Oc, Frankrijk. Nectarine, abrikoos, eikenhout</span></div><em>7,5 / 38</em></li></ul></div>
+<div class="dk"><h4>Rosé<small>glas / fles</small></h4><ul><li><div><b>Le Rosé</b><span>Grenache, Cinsault, Tibouren, Provence, Frankrijk. Jong rood fruit, floraal</span></div><em>6,5 / 35</em></li></ul></div>
+<div class="dk"><h4>Rode wijn<small>glas / fles</small></h4><ul><li><div><b>Sol &amp; Rive</b><span>Grenache, Marselan, Coteaux du Pont du Gard, Frankrijk. Sappige kersen, cassis, lichte body</span></div><em>6,5 / 35</em></li><li><div><b>Vranec Aristokrat 2015, Popova Kula</b><span>Vranec, Demir Kapija, Noord-Macedonië. Stevig, zacht, donker fruit, blauwe bessen, lichte houtrijping</span></div><em>7 / 37</em></li><li><div><b>Melnik 55 Reserve, Logodaj</b><span>Early Melnik, Struma-vallei, Bulgarije. Rijk, krachtig, zwarte kersen, bramen, leer, geroosterd</span></div><em>10 / 48</em></li><li><div><b>Seicaselle Salice Salentino, Tagaro</b><span>Negroamaro, Puglia, Italië. Soepel, fruitig, zondoorstoofd fruit, bessen, karamel, vanille</span></div><em>9 / 45</em></li></ul></div>
+<div class="dk"><h4>Bubbels<small>glas / fles</small></h4><ul><li><div><b>Selecta Cava Brut</b><span>Xarel-lo, Macabeo en Parellada, Spanje. Droog, fijne mousse, wit fruit</span></div><em>8 / 42</em></li></ul></div>
+<div class="dk"><h4>Dessertwijn</h4><ul><li><div><b>Málaga Virgin</b><span>Pedro Ximénez, Spanje</span></div><em>9</em></li><li><div><b>Auslese Cuvée Kracher</b><span>Chardonnay en Welschriesling, Oostenrijk</span></div><em>9</em></li><li><div><b>Quinta do Noval</b><span>Tawny port, Porto</span></div><em>9</em></li><li><div><b>Quinta das Sequeirinhas</b><span>White reserve port, Porto</span></div><em>10</em></li></ul></div>
+<div class="dk"><h4>Bier</h4><ul><li><div><b>Hertog Jan</b><span>van de tap</span></div><em>3,7</em></li><li><div><b>'t IJwit</b><span>van de tap</span></div><em>5,8</em></li><li><div><b>Tripel Karmeliet</b><span>van de tap</span></div><em>6</em></li><li><div><b>Wisseltap</b><span>vraag even wat we tappen</span></div><em>6</em></li><li><div><b>La Chouffe</b><span>per fles</span></div><em>5,5</em></li></ul></div>
+<div class="dk"><h4>Sterke drank</h4><ul><li><div><b>Karoli limoncello</b></div><em>8</em></li><li><div><b>Jim Beam bourbon whiskey</b></div><em>6,5</em></li><li><div><b>Oban single malt Scotch whisky</b></div><em>9</em></li><li><div><b>Ron Zacapa rum</b></div><em>9</em></li><li><div><b>Leyrat cognac</b></div><em>7</em></li><li><div><b>Grappa</b></div><em>6</em></li><li><div><b>Berta di Mombaruzzo amaretto</b></div><em>9</em></li><li><div><b>Tecan blanco tequila</b></div><em>8</em></li><li><div><b>Tecan reposado tequila</b></div><em>8</em></li></ul></div>
+<div class="dk"><h4>Alcoholvrij</h4><ul><li><div><b>Gin tonic 0.0</b><span>Elderflower tonic, grapefruit, sinaasappel</span></div><em>9,5</em></li><li><div><b>Cava 0.0</b></div><em>7,5</em></li><li><div><b>Amaretto sour 0.0</b><span>Amaretto 0.0, citrus</span></div><em>10</em></li><li><div><b>Elderflower tonic</b></div><em>5,5</em></li><li><div><b>Grapefruit soda</b></div><em>5,5</em></li><li><div><b>Oriental yuzu tonic</b></div><em>5,5</em></li><li><div><b>Rose lemonade</b></div><em>5,5</em></li><li><div><b>Clementine tonic</b></div><em>5,5</em></li><li><div><b>Hertog Jan 0.0</b></div><em>3,5</em></li><li><div><b>'t IJ Vrijwit 0.5</b></div><em>5,3</em></li><li><div><b>Leffe Blond 0.0</b></div><em>5,3</em></li></ul></div>
+<div class="dk"><h4>Fris</h4><ul><li><div><b>Cola, cola zero</b></div><em>3,5</em></li><li><div><b>Fanta</b></div><em>3,5</em></li><li><div><b>Bitter lemon, tonic</b></div><em>3,5</em></li><li><div><b>Ice tea, ice tea green, Rivella</b></div><em>3,75</em></li><li><div><b>Ginger ale, ginger beer</b></div><em>4,5</em></li><li><div><b>Acqua Panna</b><span>klein / groot</span></div><em>3,75 / 7,5</em></li><li><div><b>San Pellegrino</b><span>klein / groot</span></div><em>3,75 / 7,5</em></li></ul></div>
+      </div>
+    </div>
+
+    <div class="panel" id="p-nipper" role="tabpanel" aria-labelledby="t-nipper" hidden>
+      <div class="nipper">
+        <div>
+          <h3 style="font-size:2rem;margin-bottom:12px">Nipperskaart</h3>
+          <p>Kleine gerechten om je lunch, borrel of diner mee te beginnen. De actuele nipperskaart staat in een pdf.</p>
+          <a class="btn btn-b" href="https://nippen.nl/wp-content/uploads/2026/11/NIPPERSKAART-17-11.pdf" target="_blank" rel="noopener">Bekijk de nipperskaart (pdf)</a>
+        </div>
+        <img src="img/interieur.jpg" alt="Tafels bij kaarslicht in Nippen" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="res" id="reserveren">
+  <div class="wrap res-grid">
+    <div>
+      <h2>Reserveren</h2>
+      <p>Reserveer je tafel online voor dinsdag, woensdag, donderdag of zondag. Op vrijdag en zaterdag is het diner walk-ins only: loop gezellig binnen, en is er even geen plek, begin dan met een borrel aan de bar.</p>
+      <ul class="rules">
+        <li><span>Dinsdag, woensdag, donderdag</span><span>reserveren vanaf 16:00</span></li>
+        <li><span>Vrijdag en zaterdag</span><span>diner: walk-ins only</span></li>
+        <li><span>Zondag</span><span>reserveren</span></li>
+        <li><span>Maandag</span><span>gesloten</span></li>
+      </ul>
+    </div>
+    <form id="resform" novalidate>
+      <label>Datum<input type="date" name="datum" id="datum"></label>
+      <label>Tijd<select name="tijd"><option>17:00</option><option>17:30</option><option selected>18:00</option><option>18:30</option><option>19:00</option><option>19:30</option><option>20:00</option><option>20:30</option></select></label>
+      <label>Personen<select name="personen"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+      <label>Naam<input type="text" name="naam" autocomplete="off"></label>
+      <label class="full">E-mail of telefoon<input type="text" name="contact" autocomplete="off"></label>
+      <button class="btn btn-b" type="submit">Tafel aanvragen</button>
+    </form>
+  </div>
+</section>
+
+<section class="jobs" id="vacatures">
+  <div class="wrap jobs-grid">
+    <div>
+      <h2>Kom bij team Nippen</h2>
+      <p>Stuur een e-mail met je cv en contactgegevens naar <a href="mailto:info@nippen.nl">info@nippen.nl</a>, dan hoor je snel van ons. Meer informatie over de functies vind je op <a href="https://www.instagram.com/nippenrestobar/" target="_blank" rel="noopener">Instagram</a>.</p>
+    </div>
+    <div>
+      <div class="job"><h3>Bedrijfsleider</h3><p>Ben jij de energieke alleskunner die het horecaspel snapt, moeiteloos schakelt tussen gasten ontvangen, het team aansturen en zelf meewerken op de vloer? Vierdaagse werkweek, eigen inbreng, contract van ongeveer 38 uur.</p></div>
+      <div class="job"><h3>Leerling kok</h3><p>Als leerling kok bij Nippen krijg je de kans om veel te leren en jezelf te ontwikkelen.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap c-grid">
+    <div>
+      <h2>Kruisstraat 25</h2>
+      <address>
+        Nippen Restobar<br>Kruisstraat 25<br>5211 DT 's-Hertogenbosch<br><br>
+        <a href="tel:+31736120388">073 612 03 88</a><br>
+        <a href="mailto:info@nippen.nl">info@nippen.nl</a><br>
+        <a href="https://www.instagram.com/nippenrestobar/" target="_blank" rel="noopener">@nippenrestobar</a>
+      </address>
+      <p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Kruisstraat%2025%2C%205211%20DT%20%27s-Hertogenbosch" target="_blank" rel="noopener">Plan je route</a></p>
+    </div>
+    <iframe class="map" title="Kaart met de locatie van Nippen, Kruisstraat 25 in 's-Hertogenbosch" loading="lazy" src="https://maps.google.com/maps?q=Kruisstraat%2025%2C%205211%20DT%20%27s-Hertogenbosch&amp;z=16&amp;output=embed"></iframe>
+  </div>
+  <div class="wrap foot">
+    <span>© Nippen Restobar</span>
+    <span><a href="https://www.instagram.com/nippenrestobar/" target="_blank" rel="noopener">Instagram</a> &nbsp; <a href="https://www.facebook.com/Nippen-Restobar-253943311968500/" target="_blank" rel="noopener">Facebook</a></span>
+  </div>
+</section>
+</main>
+
+<div class="kw-strip" role="note">Voorbeeld door <b>Kievits Webdesign</b><span class="kw-sep">·</span><a href="https://wa.me/31634268481?text=Hoi%20Marco%2C%20ik%20heb%20de%20nieuwe%20website%20voor%20Nippen%20Restobar%20gezien." target="_blank" rel="noopener">Interesse? App Marco</a></div>
+<style>.kw-strip{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9999;background:#111;color:#fff;font:500 13px/1.3 system-ui,sans-serif;padding:9px 16px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.3);display:flex;gap:8px;align-items:center}
+.kw-strip b{color:#f0c66b;font-weight:600}.kw-strip a{color:#7ee2a8;font-weight:700;text-decoration:none}.kw-strip a:hover{text-decoration:underline}
+@media (max-width:420px){.kw-strip{font-size:12px;padding:8px 12px}}</style>
+
+<script>
+(function(){
+  var top=document.getElementById('top'),nav=document.getElementById('nav'),tog=document.querySelector('.menu-toggle');
+  function onScroll(){top.classList.toggle('solid',scrollY>40||nav.classList.contains('open'))}
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  tog.addEventListener('click',function(){var o=nav.classList.toggle('open');tog.setAttribute('aria-expanded',o);tog.setAttribute('aria-label',o?'Menu sluiten':'Menu openen');onScroll()});
+  nav.addEventListener('click',function(e){if(e.target.tagName==='A'){nav.classList.remove('open');tog.setAttribute('aria-expanded','false');onScroll()}});
+
+  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+  tabs.forEach(function(b){b.addEventListener('click',function(){tabs.forEach(function(x){var on=x===b;x.setAttribute('aria-selected',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on})})});
+
+  var d=String(new Date().getDay());
+  document.querySelectorAll('.times [data-days]').forEach(function(e){if(e.dataset.days.split(',').indexOf(d)>-1){e.classList.add('today');e.querySelector('b').textContent='Vandaag'}});
+
+  document.getElementById('resform').addEventListener('submit',function(e){
+    e.preventDefault();var f=e.target,m=f.querySelector('.formmsg'),v=document.getElementById('datum').value,txt='Dit is een voorbeeld: er is niets verstuurd.';
+    if(v){var day=new Date(v+'T12:00').getDay();if(day===1)txt='Op maandag zijn we gesloten. (Dit is een voorbeeld: er is niets verstuurd.)';else if(day===5||day===6)txt='Op vrijdag en zaterdag is het diner walk-ins only: loop gezellig binnen. (Dit is een voorbeeld: er is niets verstuurd.)'}
+    if(!m){m=document.createElement('p');m.className='formmsg';f.appendChild(m)}m.textContent=txt});
+})();
+</script>
+<!-- counter --><script data-goatcounter="https://kievits.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><!-- /counter -->
+</body>
+</html>
