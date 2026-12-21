@@ -25,10 +25,10 @@ window.SITE = {
   voetTekst: "Sem Rossen Dakwerken uit Cuijk is gespecialiseerd in platte daken: nieuwe daken, renovatie, onderhoud en reparatie.",
 
   hero: {
-    regels: ["Uw platte dak,", "strak en waterdicht."],
+    regels: ["Vakwerk op", "uw platte dak."],
     tekst: "Sem Rossen Dakwerken is gespecialiseerd in platte daken. Voor een nieuw dak, renovatie, onderhoud of een lekkage, bij uw woning of bedrijfspand.",
-    foto: "img/hero.jpg", fotoPos: "50% 37%", fotoPosMobiel: "72% 40%",
-    fotoAlt: "Dakdekker van Sem Rossen Dakwerken brandt een rol bitumen op een plat dak",
+    foto: "img/branden.jpg", fotoPos: "56% 45%", fotoPosMobiel: "50% 40%",
+    fotoAlt: "Dakdekker van Sem Rossen Dakwerken aan het werk met de brander",
     donker: true,
     punten: ["Specialist in platte daken", "Woning en bedrijfspand", "Vrijblijvende offerte"]
   },
@@ -134,7 +134,7 @@ window.SITE = {
       "Sem Rossen Dakwerken is gespecialiseerd in platte daken. We werken met hoogwaardige materialen die passen bij uw dak, van een kleine aanbouw tot een groot bedrijfsdak.",
       "Waar we ons mee onderscheiden, is de afwerking. Een dakrand, een hoek of een lichtkoepel moet niet alleen waterdicht zijn, maar er ook strak uitzien."
     ],
-    foto: "img/branden.jpg", fotoPos: "45% 40%", fotoAlt: "Dakdekker aan het werk met de brander op een plat dak",
+    foto: "img/hero.jpg", fotoPos: "75% 40%", fotoAlt: "Dakdekker brandt een rol bitumen op een plat dak",
     knop: "Stuur Sem een bericht"
   },
 
