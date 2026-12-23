@@ -10,10 +10,10 @@ window.SITE = {
   navCta: "Offerte aanvragen", ctaTekst: "Offerte aanvragen", waTekst: "WhatsApp", waContact: "Stuur een foto van uw dak",
   voetTekst: "Jesta Dak- en Zinkwerken: dakrenovatie, isolatie, goten en zinkwerk in Maastricht en omstreken.",
 
-  hero: {
+  hero: { donker: true,
     regels: ["Vakwerk voor", "dak en goot."],
     tekst: "Jesta is uw partner voor dakwerk, zinkwerk en onderhoud in Maastricht en omstreken. Snel ter plaatse en netjes afgewerkt.",
-    foto: "img/hero.jpg", fotoPos: "10% 40%", fotoPosMobiel: "14% 40%", fotoAlt: "Het team van Jesta bij de bedrijfsbus in het Limburgse heuvelland",
+    foto: "img/hero.jpg", fotoPos: "10% 14%", fotoPosMobiel: "14% 40%", fotoAlt: "Het team van Jesta bij de bedrijfsbus in het Limburgse heuvelland",
     punten: ["24 uur service", "Platte en hellende daken", "Vrijblijvende offerte"]
   },
   marquee: ["Dakrenovatie", "Platte daken", "Hellende daken", "Dakisolatie", "Zinkwerk", "Dakgoten", "Dakkapellen", "Schoorsteenvegen"],

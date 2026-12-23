@@ -22,7 +22,7 @@ window.SITE = {
   waContact: "Stuur een foto van uw dak",
   voetTekst: "Uw Zeeuwse dakdekker voor bitumen dakbedekking, dakreparaties en dakrenovaties.",
 
-  hero: {
+  hero: { donker: true,
     regels: ["Uw Zeeuwse", "dakdekker."],
     tekst: "Een nieuw plat dak, een renovatie of een lekkage die snel verholpen moet worden. Walter Krijger Dakwerken regelt het, in heel Zeeland en omstreken.",
     foto: "img/hero.jpg", fotoPos: "50% 0%", fotoPosMobiel: "50% 4%",

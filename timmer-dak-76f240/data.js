@@ -10,7 +10,7 @@ window.SITE = {
   navCta: "Offerte aanvragen", ctaTekst: "Offerte aanvragen", waTekst: "App Michel", waContact: "Stuur Michel een foto van uw dak",
   voetTekst: "Twents familiebedrijf, sinds 2001 gespecialiseerd in hellende daken: renovatie, isolatie, lekkages en nieuwbouw.",
 
-  hero: {
+  hero: { donker: true,
     regels: ["No nonsense,", "gewoon een", "goed dak."],
     tekst: "Timmer Dakwerken is al sinds 2001 de specialist in hellende daken. Een Twents familiebedrijf, voor renovatie en nieuwbouw.",
     foto: "img/hero.jpg", fotoPos: "50% 50%", fotoPosMobiel: "52% 40%", fotoAlt: "Twee dakdekkers van Timmer Dakwerken leggen dakpannen",

@@ -18,11 +18,11 @@ window.SITE = {
   waContact: "Stuur een foto van uw dak",
   voetTekst: "Dakrenovatie, reparatie en onderhoud in Noord-Brabant en Limburg. Sinds 2015.",
 
-  hero: {
+  hero: { donker: true,
     regels: ["Van lekkage", "tot een compleet", "nieuw dak."],
     tekst: "PK Dakwerken vernieuwt en repareert pannendaken, platte daken, schoorstenen en dakgoten in Noord-Brabant en Limburg.",
-    foto: "img/hero.jpg", fotoPos: "50% 45%", fotoPosMobiel: "50% 30%",
-    fotoAlt: "Pannendak waarop nieuwe oranje dakpannen worden gelegd",
+    foto: "img/top.jpg", fotoMobiel: "img/hero.jpg", fotoPos: "50% 40%", fotoPosMobiel: "50% 30%",
+    fotoAlt: "Dakrenovatie met nieuwe panlatten",
     punten: ["Sinds 2015", "Gratis dakinspectie", "Particulier en zakelijk"]
   },
 

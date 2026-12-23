@@ -9,10 +9,10 @@ window.SITE = {
   navCta: "Offerte", ctaTekst: "Vraag een offerte aan", waTekst: "Stuur een appje", waContact: "Stuur een foto van uw dak",
   voetTekst: "Dakwerken Schouten uit Heerhugowaard: dakpannen, platte daken en schoorstenen in heel Noord-Holland.",
 
-  hero: {
+  hero: { donker: true,
     regels: ["Uw dak is in", "goede handen."],
     tekst: "Dakwerken Schouten uit Heerhugowaard vernieuwt, repareert en onderhoudt daken in heel Noord-Holland. Van dakpannen en bitumen tot de schoorsteen.",
-    foto: "img/hero.jpg", fotoPos: "60% 50%", fotoPosMobiel: "68% 50%",
+    foto: "img/man.jpg", fotoMobiel: "img/hero.jpg", fotoPos: "50% 30%", fotoPosMobiel: "68% 50%",
     fotoAlt: "Dakdekker van Dakwerken Schouten legt nieuwe dakpannen",
     punten: ["Meer dan 30 jaar ervaring", "VCA-gecertificeerd", "Heel Noord-Holland"]
   },

@@ -26,7 +26,7 @@ window.SITE = {
   waContact: "Stuur een foto van uw dak",
   voetTekst: "Platte daken, pannendaken, zinkwerk, loodwerk en dakonderhoud in de regio Eindhoven.",
 
-  hero: {
+  hero: { donker: true,
     regels: ["Betrouwbaar", "dakwerk."],
     tekst: "Gespecialiseerd in platte daken, pannendaken, zinkwerk en loodwerk. In Waalre, Eindhoven, Nuenen en omgeving.",
     foto: "img/hero.jpg", fotoPos: "42% 50%", fotoPosMobiel: "50% 40%",

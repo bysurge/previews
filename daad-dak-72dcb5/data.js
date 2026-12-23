@@ -8,7 +8,7 @@ window.SITE = {
   google: { score: "5,0", aantal: "15" },
   navCta: "Offerte aanvragen", ctaTekst: "Vraag advies aan", waTekst: "Stuur een appje", waContact: "Stuur een foto van uw dak",
   voetTekst: "Daad Dakspecialisten uit Hoensbroek. Al drie generaties lang dakdekkers in Limburg.",
-  hero: {
+  hero: { donker: true,
     regels: ["Drie generaties", "op het dak."],
     tekst: "Daad Dakspecialisten uit Hoensbroek legt en vernieuwt platte daken, pannendaken en zinken daken in heel Limburg.",
     foto: "img/hero.jpg", fotoPos: "50% 40%", fotoPosMobiel: "50% 25%", fotoAlt: "Dakdekker van Daad aan het werk op een schoorsteen",

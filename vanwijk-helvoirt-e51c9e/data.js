@@ -20,7 +20,7 @@ window.SITE = {
   waContact: "Stuur een foto van uw dak",
   voetTekst: "Platte daken, pannendaken en timmerwerk vanuit Helvoirt. Sinds 2015.",
 
-  hero: {
+  hero: { donker: true,
     regels: ["Uw dak dicht,", "het timmerwerk", "strak."],
     tekst: "Van Wijk uit Helvoirt legt en onderhoudt platte daken en pannendaken, en doet ook het timmerwerk.",
     foto: "img/hero.jpg", fotoPos: "35% 50%", fotoPosMobiel: "30% 40%",

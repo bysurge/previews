@@ -18,7 +18,7 @@ window.SITE = {
   waContact: "Stuur een foto van uw dak",
   voetTekst: "Dakonderhoud, dakreparatie en schoorstenen in Noord-Brabant. De juiste man op de juiste plaats.",
 
-  hero: {
+  hero: { donker: true,
     regels: ["Uw dak weer", "als nieuw."],
     tekst: "Jack Kunkels reinigt, coat en herstelt pannendaken in heel Brabant. Met eerlijk advies, ook als iets niet hoeft.",
     foto: "img/hero.jpg", fotoPos: "12% 50%", fotoPosMobiel: "16% 50%",

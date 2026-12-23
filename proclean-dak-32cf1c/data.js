@@ -10,10 +10,10 @@ window.SITE = {
   navCta: "Gratis inspectie", ctaTekst: "Gratis dakinspectie", waTekst: "WhatsApp", waContact: "Stuur een foto van uw dak",
   voetTekst: "Pro Clean Dakwerken uit Maastricht: platte en hellende daken, dakkapellen, goten en schoorstenen. Voor particulieren en bedrijven.",
 
-  hero: {
+  hero: { donker: true,
     regels: ["Uw dak,", "van A tot Z", "geregeld."],
     tekst: "Van een lekkage tot een compleet nieuw dak. Pro Clean Dakwerken werkt voor particulieren en bedrijven, van Maastricht tot Roermond.",
-    foto: "img/hero.jpg", fotoPos: "0% 76%", fotoPosMobiel: "0% 74%", fotoAlt: "Dakdekker van Pro Clean Dakwerken op de steiger bij een dak in aanbouw",
+    foto: "img/hero.jpg", fotoMobiel: "img/top-m.jpg", fotoPos: "0% 76%", fotoPosMobiel: "0% 74%", fotoAlt: "Dakdekker van Pro Clean Dakwerken op de steiger bij een dak in aanbouw",
     punten: ["Gratis dakinspectie", "Minimaal 10 jaar garantie", "Spoedservice 24/7"]
   },
   marquee: ["Dakrenovatie", "Hellende daken", "Platte daken", "Dakkapellen", "Dakramen", "Dakgoten", "Schoorstenen", "Dakonderhoud"],

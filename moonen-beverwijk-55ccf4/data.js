@@ -8,10 +8,10 @@ window.SITE = {
   google: { score: "5,0", aantal: "16" },
   navCta: "Gratis offerte", ctaTekst: "Gratis offerte aanvragen", waTekst: "Stuur een appje", waContact: "Stuur een foto van uw dak",
   voetTekst: "Dakdekkersbedrijf Moonen uit IJmuiden, voor al uw dak- en zinkwerk. Altijd zonder voorrijkosten.",
-  hero: {
+  hero: { donker: true,
     regels: ["Strak dakwerk", "uit IJmuiden."],
     tekst: "Lekkage, stormschade of toe aan een nieuw dak? Dakdekkersbedrijf Moonen komt langs, laat met foto's zien wat er nodig is en maakt het in orde.",
-    foto: "img/hero.jpg", fotoPos: "50% 30%", fotoPosMobiel: "50% 22%", fotoAlt: "Twee dakdekkers van Moonen werken aan een schoorsteen op een pannendak",
+    foto: "img/hero.jpg", fotoPos: "50% 20%", fotoPosMobiel: "50% 22%", fotoAlt: "Twee dakdekkers van Moonen werken aan een schoorsteen op een pannendak",
     punten: ["Geen voorrijkosten", "10 jaar vakmanschap", "Garantie op het werk"]
   },
   marquee: ["Bitumen daken", "Pannendaken", "Zinkwerk", "Loodwerk", "Dakgoten", "Nokvorsten", "Lekkages", "Stormschade"],

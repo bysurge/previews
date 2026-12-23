@@ -10,10 +10,10 @@ window.SITE = {
   google: { score: "4,8", aantal: "42" },
   ctaTekst: "Gratis dakinspectie", navCta: "Offerte",
   voetTekst: "Familiebedrijf in dakwerk. Platte daken, pannendaken, nokvorsten en schoorstenen in Utrecht en omgeving.",
-  hero: {
+  hero: { donker: true,
     regels: ["Vader en zoons", "op uw dak."],
     tekst: "Een familiebedrijf met meer dan 25 jaar ervaring. Voor lekkages, reparaties en complete dakrenovaties in Utrecht en omgeving.",
-    foto: "img/hero.jpg", fotoPos: "50% 35%", fotoPosMobiel: "50% 28%", fotoAlt: "Dakdekker van Van Empel schroeft panlatten vast op blauwe dakfolie",
+    foto: "img/hero.jpg", fotoPos: "50% 30%", fotoPosMobiel: "50% 28%", fotoAlt: "Dakdekker van Van Empel schroeft panlatten vast op blauwe dakfolie",
     punten: ["Meer dan 25 jaar ervaring", "Gratis dakinspectie", "Eén aanspreekpunt"]
   },
   marquee: ["Dakrenovatie", "Daklekkage", "Pannendaken", "Bitumen", "Nokvorsten", "Schoorstenen", "Dakinspectie", "Dakreparatie"],

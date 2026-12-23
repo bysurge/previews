@@ -10,7 +10,7 @@ window.SITE = {
   google: { score: "5,0", aantal: "45" },
   ctaTekst: "Vraag een offerte aan", navCta: "Offerte",
   voetTekst: "Specialist in platte daken. Van een lekkende aanbouw tot het complete dak van een bedrijfspand.",
-  hero: {
+  hero: { donker: true,
     regels: ["Platte daken,", "strak en", "waterdicht."],
     tekst: "Van een lekkende aanbouw tot het dak van een bedrijfspand. We komen gratis kijken en binnen 24 uur heeft u een offerte.",
     foto: "img/hero.jpg", fotoPos: "50% 10%", fotoPosMobiel: "40% 10%",

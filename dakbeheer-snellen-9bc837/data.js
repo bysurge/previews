@@ -23,7 +23,7 @@ window.SITE = {
   ctaTekst: "Gratis offerte",
   voetTekst: "Dakdekker uit Breda voor platte daken, pannendaken, dakgoten, isolatie en onderhoud.",
 
-  hero: {
+  hero: { donker: true,
     badge: "Uw vaste dakdekker uit de regio",
     regels: ["Uw probleem,", "ons", "specialisme."],
     tekst: "Dakbeheer Snellen uit Breda repareert, vernieuwt en onderhoudt daken. Plat of met pannen, en de dakgoot nemen we meteen mee.",

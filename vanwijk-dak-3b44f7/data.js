@@ -20,10 +20,10 @@ window.SITE = {
   waContact: "Stuur een foto van uw dak",
   voetTekst: "Dakbedekking, dakrenovatie en onderhoud in Groningen, Drenthe en Friesland. Met 10 jaar garantie.",
 
-  hero: {
+  hero: { donker: true,
     regels: ["Een dak dat", "jaren meegaat."],
     tekst: "Van nieuwe dakbedekking tot het verhelpen van een lekkage. Ik kom eerst gratis kijken en u hoort eerlijk wat er nodig is.",
-    foto: "img/hero.jpg", fotoPos: "50% 50%", fotoPosMobiel: "50% 0%",
+    foto: "img/hero.jpg", fotoPos: "50% 0%", fotoPosMobiel: "50% 0%",
     fotoAlt: "Van Wijk brandt een nieuwe rol bitumen op een plat dak",
     punten: ["10 jaar garantie", "Gratis dakinspectie", "VCA-gecertificeerd"]
   },

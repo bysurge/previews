@@ -7,7 +7,7 @@ window.SITE = {
   adres: ["Gangboord 16", "9733 GB Groningen"], kvk: "57777918",
   navCta: "Vrijblijvende offerte", ctaTekst: "Vrijblijvende offerte", waTekst: "Stuur een appje", waContact: "Stuur een foto van uw dak",
   voetTekst: "Uw specialist op het gebied van dak en gevel, uit Groningen.",
-  hero: {
+  hero: { donker: true,
     badge: "Dakdekker sinds 1998",
     regels: ["Vakwerk op", "elk dak."],
     tekst: "Clements Daktechniek uit Groningen repareert, vervangt en renoveert daken. Plat dak, pannendak of groendak: we denken graag met u mee.",

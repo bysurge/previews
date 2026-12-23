@@ -8,7 +8,7 @@ window.SITE = {
   google: { score: "5,0", aantal: "19" },
   navCta: "Gratis dakinspectie", ctaTekst: "Gratis dakinspectie", waTekst: "Stuur een appje", waContact: "Stuur een foto van uw dak",
   voetTekst: "AZ Dakwerken uit Alkmaar. Voor al uw dakwerken van A tot Z.",
-  hero: {
+  hero: { donker: true,
     regels: ["Uw dak,", "van A tot Z."],
     tekst: "AZ Dakwerken uit Alkmaar onderhoudt, repareert, isoleert en vernieuwt uw dak. We beginnen met een gratis dakinspectie.",
     foto: "img/hero.jpg", fotoPos: "22% 40%", fotoPosMobiel: "25% 40%", fotoAlt: "Drie dakdekkers van AZ Dakwerken vernieuwen een pannendak",

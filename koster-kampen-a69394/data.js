@@ -12,7 +12,7 @@ window.SITE = {
   email: "info@kosterdakenzink.nl",
   navCta: "Offerte aanvragen", ctaTekst: "Offerte aanvragen", waTekst: "App Michel", waContact: "Stuur een foto van uw dak",
   voetTekst: "Dakdekker uit Kampen voor kunststof daken, shingledaken, bitumen en lood-, koper- en zinkwerk. Met 10 jaar garantie.",
-  hero: {
+  hero: { donker: true,
     regels: ["De dakdekker", "uit Kampen."],
     tekst: "Michel Koster legt en repareert daken en maakt zinkwerk op maat. Met meer dan 15 jaar ervaring en 10 jaar garantie op het werk.",
     foto: "img/hero.jpg", fotoPos: "62% 50%", fotoPosMobiel: "60% 45%",

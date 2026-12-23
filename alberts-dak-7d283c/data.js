@@ -14,7 +14,7 @@ window.SITE = {
   hero: {
     regels: ["Alsof het ons", "eigen dak is."],
     tekst: "Willem en Jos Alberts, vader en zoon, maken, renoveren en onderhouden daken vanuit Emmen.",
-    foto: "img/hero.jpg", fotoPos: "57% 50%", fotoPosMobiel: "56% 50%",
+    foto: "img/hero.jpg", fotoPos: "57% 15%", fotoPosMobiel: "56% 50%",
     fotoAlt: "Dakdekker van Alberts Dakservice brandt de dakrand dicht", donker: true,
     punten: ["Minimaal 10 jaar garantie", "Gratis dakinspectie", "VCA gecertificeerd"]
   },

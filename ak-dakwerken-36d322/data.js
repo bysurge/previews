@@ -18,7 +18,7 @@ window.SITE = {
   waTekst: "Stuur een appje", waContact: "Stuur een foto van uw dak",
   voetTekst: "A&K Dakwerken uit Soest: pannendaken, bitumen daken, lood en zink. Voor particulieren en bedrijven.",
 
-  hero: {
+  hero: { donker: true,
     regels: ["Een nieuw dak,", "netjes gelegd."],
     tekst: "A&K Dakwerken renoveert, isoleert en onderhoudt daken. Pannendaken, platte daken en al het lood- en zinkwerk dat erbij hoort.",
     foto: "img/hero.jpg", fotoPos: "52% 50%", fotoPosMobiel: "55% 40%",

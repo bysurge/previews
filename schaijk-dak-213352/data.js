@@ -13,8 +13,8 @@ window.SITE = {
   hero: {
     regels: ["Sterk in daken.", "Strak in gevels."],
     tekst: "Van Schaijk Dak & Gevel verzorgt dakbedekking en gevelbeplating voor woningen en bedrijfspanden in Noord-Brabant.",
-    foto: "img/hero.jpg", fotoPos: "50% 70%", fotoPosMobiel: "50% 68%",
-    fotoAlt: "Vakman van Van Schaijk Dak & Gevel bij de bedrijfsbus", donker: true,
+    foto: "img/top.jpg", fotoPos: "50% 0%", fotoPosMobiel: "14% 50%",
+    fotoAlt: "Dakdekkers van Van Schaijk aan het werk op een plat dak", donker: true,
     punten: ["Woning en bedrijfspand", "Eén aanspreekpunt", "Vrijblijvende offerte"]
   },
   marquee: ["Bitumen dakbedekking", "EPDM", "PVC", "Gevelbeplating", "Dakbeplating", "Sandwichpanelen", "Damwand", "Zetwerk", "Aluminium composiet", "Dakonderhoud"],

@@ -9,7 +9,7 @@ window.SITE = {
   google: { score: "4,7", aantal: "23" },
   navCta: "Offerte aanvragen", ctaTekst: "Offerte aanvragen", waTekst: "Stuur een appje", waContact: "Stuur een foto van je dak",
   voetTekst: "Garant Dakbedekkingen uit Veghel: nieuwe dakbedekking, onderhoud en lekkageservice, 24 uur per dag.",
-  hero: {
+  hero: { donker: true,
     regels: ["Daar staan", "wij Garant", "voor."],
     tekst: "Nieuwe dakbedekking voor je woning, schuur of bedrijfspand. Met standaard 10 jaar garantie op elk nieuw dak.",
     foto: "img/hero.jpg", fotoPos: "64% 50%", fotoPosMobiel: "60% 60%", fotoAlt: "Bussen van Garant Dakbedekkingen",

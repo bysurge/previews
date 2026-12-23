@@ -17,7 +17,7 @@ window.SITE = {
   waTekst: "Stuur een appje", waContact: "Stuur een foto van uw dak",
   voetTekst: "Dakdekker en zinkwerker in Steenbergen, voor heel West-Brabant.",
 
-  hero: {
+  hero: { donker: true,
     regels: ["Dak en zink,", "vakkundig", "gedaan."],
     tekst: "Een nieuw dak, een lekkage of een zinken goot. Krijnen uit Steenbergen helpt u in heel West-Brabant.",
     foto: "img/hero.jpg", fotoPos: "50% 12%", fotoPosMobiel: "50% 14%",

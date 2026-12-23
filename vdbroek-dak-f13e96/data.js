@@ -15,10 +15,10 @@ window.SITE = {
   adres: ["Vliedbergweg 22", "5251 RP Vlijmen"],
   google: { score: "4,9", aantal: "22" },
   voetTekst: "Platte daken, pannendaken, lekkages en onderhoud in Vlijmen, Den Bosch, Waalwijk en omgeving. Sinds 2011.",
-  hero: {
+  hero: { donker: true,
     regels: ["Uw dak,", "vakkundig", "vernieuwd."],
     tekst: "Tony van den Broek vernieuwt, repareert en onderhoudt daken in Vlijmen, Den Bosch, Waalwijk en omgeving. Met 10 jaar garantie op het werk.",
-    foto: "img/hero.jpg", fotoPos: "56% 40%", fotoPosMobiel: "56% 22%",
+    foto: "img/hero.jpg", fotoPos: "56% 14%", fotoPosMobiel: "56% 22%",
     fotoAlt: "Dakdekker van Dakservice van den Broek brandt een nieuwe baan dakbedekking op een plat dak",
     punten: ["10 jaar garantie", "Gratis dakinspectie", "Sinds 2011"]
   },

@@ -22,7 +22,7 @@ window.SITE = {
   google: { score: "5,0", aantal: "21" },
   voetTekst: "Dakdekkers uit Maarssen voor dakrenovatie, nieuwe pannen, isolatie, zink- en loodwerk en lekkages.",
 
-  hero: {
+  hero: { donker: true,
     regels: ["Een nieuw dak,", "van goot", "tot nok."],
     tekst: "Dakcentrale Midden Nederland uit Maarssen vernieuwt, isoleert en repareert pannendaken. Met een vast team van specialisten.",
     foto: "img/hero.jpg", fotoPos: "0% 15%", fotoPosMobiel: "0% 8%",

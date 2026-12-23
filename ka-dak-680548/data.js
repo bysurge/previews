@@ -24,7 +24,7 @@ window.SITE = {
   waContact: "Stuur een foto van uw dak",
   voetTekst: "Dakdekker in Tilburg en omgeving. Voor nieuwe dakbedekking, renovatie, reparatie en onderhoud van platte en hellende daken.",
 
-  hero: {
+  hero: { donker: true,
     regels: ["De beste zorg", "voor uw dak."],
     tekst: "Uw dakdekker in Tilburg en omgeving. Voor aanleg, renovatie, onderhoud en reparatie van platte en hellende daken.",
     foto: "img/hero.jpg", fotoPos: "80% 0%", fotoPosMobiel: "75% 0%",

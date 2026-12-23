@@ -16,7 +16,7 @@ window.SITE = {
   waTekst: "Stuur een appje", waContact: "Stuur een foto van uw dak",
   voetTekst: "Solide Dakbeheer uit Bussum: platte daken, dakpannen, schoorstenen en lood- en zinkwerk.",
 
-  hero: {
+  hero: { donker: true,
     regels: ["Een solide", "dak boven", "uw hoofd."],
     tekst: "Solide Dakbeheer repareert en vernieuwt platte en schuine daken. We komen gratis kijken en vertellen u wat er nodig is.",
     foto: "img/hero.jpg", fotoPos: "100% 50%", fotoPosMobiel: "60% 50%",

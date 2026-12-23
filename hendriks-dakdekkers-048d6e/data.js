@@ -9,11 +9,11 @@ window.SITE = {
   navCta: "Gratis inspectie", ctaTekst: "Gratis dakinspectie", waTekst: "Stuur een appje", waContact: "Stuur een foto van uw dak",
   voetTekst: "Hendriks Dakdekkers uit Rotterdam: pannendaken, platte daken, dakkapellen en 24/7 spoedservice.",
 
-  hero: {
+  hero: { donker: true,
     regels: ["Dakdekkers", "uit Rotterdam,", "sinds 1962."],
     tekst: "Van een lekkage tot een compleet nieuw dak. Hendriks Dakdekkers komt eerst gratis kijken en vertelt u eerlijk waar u aan toe bent.",
-    foto: "img/hero.jpg", fotoPos: "40% 50%", fotoPosMobiel: "45% 50%",
-    fotoAlt: "Twee dakdekkers van Hendriks vervangen dakpannen",
+    foto: "img/top.jpg", fotoPos: "50% 40%", fotoPosMobiel: "45% 50%",
+    fotoAlt: "Dakrenovatie met dakkapellen in de steigers",
     punten: ["10 jaar garantie", "Gratis dakinspectie", "Binnen 24 uur een offerte"]
   },
 

@@ -18,7 +18,7 @@ window.SITE = {
   waContact: "Stuur een foto van uw dak",
   voetTekst: "Pannendaken, platte daken, isolatie en zinkwerk in Utrecht en Noord-Brabant.",
 
-  hero: {
+  hero: { donker: true,
     regels: ["Samen maken", "we uw dak", "weer dicht."],
     tekst: "Met een eigen ploeg vernieuwen, repareren en onderhouden we platte daken en pannendaken in Utrecht en Noord-Brabant.",
     foto: "img/hero.jpg", fotoPos: "90% 50%", fotoPosMobiel: "75% 40%",

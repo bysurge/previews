@@ -13,7 +13,7 @@ window.SITE = {
     badge: "Sinds 1995 in Leiderdorp",
     regels: ["Puur", "dakmanschap."],
     tekst: "Al sinds 1995 werken we aan platte en hellende daken in Leiden, Leiderdorp en omgeving. Van nieuwe dakbedekking tot zinkwerk, voor particulieren en bedrijven.",
-    foto: "img/hero.jpg", fotoPos: "36% 40%", fotoPosMobiel: "40% 20%", fotoAlt: "Dakdekker van HW Dak werkt aan een zinken goot", donker: true,
+    foto: "img/hero.jpg", fotoPos: "36% 5%", fotoPosMobiel: "40% 20%", fotoAlt: "Dakdekker van HW Dak werkt aan een zinken goot", donker: true,
     punten: ["Platte en hellende daken", "Zinkwerk in eigen hand", "Gecertificeerd voor Kedge-valbeveiliging"]
   },
   marquee: ["Bitumen", "EPDM", "PVC", "Pannendaken", "Dakshingles", "Zinkwerk", "Dakisolatie", "Dakramen"],

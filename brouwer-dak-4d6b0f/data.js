@@ -23,10 +23,10 @@ window.SITE = {
   waContact: "Stuur een foto van uw dak",
   voetTekst: "Familiebedrijf uit Wateringen. Platte daken, pannendaken, leien, zink, koper en lood in het Westland en omstreken.",
 
-  hero: {
+  hero: { donker: true,
     regels: ["Voor een", "betrouwbaar dak."],
     tekst: "Al ruim 60 jaar vertrouwen mensen in het Westland hun dak toe aan onze familie. Van bitumen en pannen tot leien en zinkwerk.",
-    foto: "img/hero.jpg", fotoPos: "4% 60%", fotoPosMobiel: "8% 70%",
+    foto: "img/hero.jpg", fotoPos: "4% 45%", fotoPosMobiel: "8% 70%",
     fotoAlt: "Zwarte bussen van Brouwer Dakdekkers voor het bedrijfspand",
     punten: ["Sinds 1963", "10 jaar garantie", "Geen voorrijkosten"]
   },

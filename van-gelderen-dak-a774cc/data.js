@@ -16,10 +16,10 @@ window.SITE = {
   waTekst: "Stuur een appje", waContact: "Stuur een foto van uw dak",
   voetTekst: "Van Gelderen Bouw & Dakservice uit Leeuwarden: dakrenovatie, dakreparatie, isolatie en nieuwbouw.",
 
-  hero: {
+  hero: { donker: true,
     regels: ["Afspraak is", "afspraak. Ook", "op het dak."],
     tekst: "Van Gelderen uit Leeuwarden repareert, vernieuwt en isoleert daken. Met eerlijk advies en een duidelijke offerte vooraf.",
-    foto: "img/hero.jpg", fotoPos: "46% 60%", fotoMobiel: "img/hero-m.jpg", fotoPosMobiel: "50% 50%",
+    foto: "img/bezig.jpg", fotoPos: "50% 60%", fotoMobiel: "img/hero-m.jpg", fotoPosMobiel: "50% 50%",
     fotoAlt: "Van Gelderen brandt nieuwe dakbedekking op een aanbouw",
     badge: "Dakdekker in Leeuwarden",
     punten: ["Sinds 2018", "Eerlijk advies", "Reparatie met garantie"]

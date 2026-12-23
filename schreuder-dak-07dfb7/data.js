@@ -22,7 +22,7 @@ window.SITE = {
   waContact: "Stuur een foto van uw dak",
   voetTekst: "Bitumen en EPDM dakbedekking voor platte en licht hellende daken in Zwolle.",
 
-  hero: {
+  hero: { donker: true,
     regels: ["Een plat dak", "dat dicht blijft."],
     tekst: "Ed Schreuder uit Zwolle legt, repareert en onderhoudt platte en licht hellende daken, met bitumen en EPDM.",
     foto: "img/hero.jpg", fotoPos: "60% 40%", fotoPosMobiel: "50% 40%",

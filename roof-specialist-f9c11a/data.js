@@ -8,7 +8,7 @@ window.SITE = {
   google: { score: "4,6", aantal: "29" },
   navCta: "Gratis inspectie", ctaTekst: "Gratis dakinspectie", waTekst: "Stuur een appje", waContact: "24/7 bereikbaar via WhatsApp",
   voetTekst: "Dakdekkers voor platte daken, pannendaken, nokrenovatie en spoedreparaties.",
-  hero: {
+  hero: { donker: true,
     regels: ["Vakmanschap", "tot in de nok."],
     tekst: "Roof Specialist vernieuwt en repareert platte daken en pannendaken. We komen eerst gratis en vrijblijvend bij u kijken.",
     foto: "img/hero.jpg", fotoPos: "20% 40%", fotoPosMobiel: "20% 40%",

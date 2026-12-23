@@ -9,10 +9,10 @@ window.SITE = {
   google: { score: "4,5", aantal: "25" },
   navCta: "Offerte aanvragen", ctaTekst: "Gratis offerte aanvragen", waTekst: "App Mikey", waContact: "Stuur een foto van uw dak",
   voetTekst: "Miro Dakwerken uit Den Helder: dakrenovatie, lekkages en onderhoud in Den Helder, op Texel en omgeving.",
-  hero: {
+  hero: { donker: true,
     regels: ["Een dak dat", "tegen de", "wind kan."],
     tekst: "Miro Dakwerken renoveert, repareert en onderhoudt daken in Den Helder en op Texel. Al sinds 2013.",
-    foto: "img/hero.jpg", fotoPos: "56% 45%", fotoPosMobiel: "56% 35%", fotoAlt: "Dakdekker van Miro Dakwerken brandt een rol bitumen op een plat dak",
+    foto: "img/hero.jpg", fotoPos: "56% 20%", fotoPosMobiel: "56% 35%", fotoAlt: "Dakdekker van Miro Dakwerken brandt een rol bitumen op een plat dak",
     punten: ["Meer dan 500 daken geholpen", "VCA-gecertificeerd", "Gratis offerte"]
   },
   marquee: ["Bitumen daken", "Kunststof daken", "Pannendaken", "Lekkages", "Stormschade", "Lood- en zinkwerk", "Dakgoten", "Dakisolatie", "Sedumdaken", "Solartubes", "Dakinspectie"],

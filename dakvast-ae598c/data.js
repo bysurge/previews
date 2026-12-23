@@ -19,7 +19,7 @@ window.SITE = {
   waContact: "Stuur een foto van uw dak",
   voetTekst: "Familiebedrijf uit Haarlem voor pannendaken, schoorstenen en dakbedekking. Zeker van je dak.",
 
-  hero: {
+  hero: { donker: true,
     regels: ["Zeker van", "uw dak."],
     tekst: "Dakvast is een familiebedrijf uit Haarlem. We vernieuwen pannendaken, verwijderen schoorstenen en vinden lekkages.",
     foto: "img/hero.jpg", fotoPos: "50% 60%", fotoPosMobiel: "50% 60%",

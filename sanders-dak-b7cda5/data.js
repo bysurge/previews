@@ -30,6 +30,11 @@ window.SITE = {
       { naam: "Dakonderhoud", tekst: "Eenmalig of met vaste regelmaat, net wat u wilt." }
     ]
   },
+  voorNa: {
+    titel: "Een kilgoot, helemaal vernieuwd", tekst: "Eerst nieuw hout, daarna een nieuwe laag. Schuif en zie het verschil.",
+    items: [{ naam: "Kilgoot", voor: "img/kil.jpg", na: "img/kil-na.jpg" }]
+  },
+
   galerij: {
     vorm: "recht", kicker: "Projecten", titel: "Ons werk in beeld", tekst: "Foto's van echte klussen, van plat dak tot zinken goot.",
     items: [

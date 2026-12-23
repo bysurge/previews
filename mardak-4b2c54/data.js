@@ -9,7 +9,7 @@ window.SITE = {
   google: { score: "5,0", aantal: "23" },
   navCta: "Gratis offerte", ctaTekst: "Gratis offerte aanvragen", waTekst: "Stuur een appje", waContact: "Stuur een foto van uw dak",
   voetTekst: "Mardak Renovatie uit Assen vernieuwt, repareert en isoleert daken.",
-  hero: {
+  hero: { donker: true,
     regels: ["Uw dak weer", "als nieuw."],
     tekst: "Mardak Renovatie uit Assen vernieuwt complete pannendaken. Nieuwe folie, nieuwe latten, nieuwe pannen, en strak afgewerkt tot aan de nok.",
     foto: "img/hero.jpg", fotoPos: "13% 50%", fotoPosMobiel: "14% 60%",

@@ -26,7 +26,7 @@
 
   const logoImg = (extra = '') => `<img src="${S.logoKlein || S.logo}" alt="" class="${S.logoVorm || ''} ${extra}">`;
   const brand = (extra) => `${logoImg(extra)}${S.logoMetNaam === false ? '' : `<span>${e(S.kortNaam || S.naam)}</span>`}`;
-  const nav = [V && ['#voor-na', 'Voor en na'], ['#diensten', 'Diensten'], GA && ['#werk', GA.navNaam || 'Projecten'], GU && ['#garantie', GU.navNaam || 'Garantie'], O && ['#over', O.navNaam || 'Over ons'], ['#contact', 'Contact']].filter(Boolean);
+  const nav = [V && ['#voor-na', 'Tijdens en na'], ['#diensten', 'Diensten'], GA && ['#werk', GA.navNaam || 'Projecten'], GU && ['#garantie', GU.navNaam || 'Garantie'], O && ['#over', O.navNaam || 'Over ons'], ['#contact', 'Contact']].filter(Boolean);
   const ctaKnoppen = (light) => `<a class="btn ${light ? 'btn-light' : 'btn-ink'}" href="#contact">${e(S.ctaTekst || 'Vraag een offerte aan')}</a>${wa ? `<a class="btn ${light ? 'btn-ghost' : 'btn-line'}" href="${wa}" target="_blank" rel="noopener">${I.wa} ${e(S.waTekst || 'WhatsApp')}</a>` : `<a class="btn ${light ? 'btn-ghost' : 'btn-line'}" href="${tel}">${I.tel} ${e(S.telefoon)}</a>`}`;
   const words = t => t.split(/\s+/).map(w => `<span class="w">${e(w)} </span>`).join('');
   const rating = S.google ? `<div class="rating"><span class="g">${I.g}</span>${stars}<span><b>${e(S.google.score)}</b> uit ${e(S.google.aantal)} Google-${S.google.aantal == 1 ? "review" : "reviews"}</span></div>` : (H.badge ? `<div class="rating"><span class="g" style="color:var(--brand)">${I.vink}</span><span>${e(H.badge)}</span></div>` : '');
@@ -78,15 +78,15 @@ ${S.keurmerken ? `<section class="trust"><div class="wrap trust-in"><p class="ki
 
 ${V ? `<section class="ba" id="voor-na"><div class="wrap ba-grid">
   <div>
-    <p class="kicker">Voor en na</p><h2>${e(V.titel)}</h2><p class="lede" style="margin-top:18px">${e(V.tekst)}</p>
+    <p class="kicker">Tijdens en na</p><h2>${e(V.titel)}</h2><p class="lede" style="margin-top:18px">${e(V.tekst)}</p>
     <div class="tabs" role="tablist">${V.items.map((x, i) => `<button class="tab" role="tab" aria-selected="${i === 0}" data-i="${i}">${e(x.naam)}</button>`).join('')}</div>
     ${V.paar ? `<div class="pair"><figure><img src="${V.paar.voor}" alt="Voor" loading="lazy"><figcaption>Voor</figcaption></figure><figure><img src="${V.paar.na}" alt="Na" loading="lazy"><figcaption>Na</figcaption></figure><p>${e(V.paar.tekst)}</p></div>` : ''}
   </div>
   <div class="slider" id="slider">
     <img class="before" src="${V.items[0].voor}" alt="${e(V.items[0].naam)}, voor">
     <img class="after" src="${V.items[0].na}" alt="${e(V.items[0].naam)}, na">
-    <span class="lbl l">Voor</span><span class="lbl r">Na</span><span class="bar"></span><span class="knob">${I.greep}</span>
-    <input type="range" min="0" max="100" value="50" aria-label="Schuif tussen voor en na">
+    <span class="lbl l">Tijdens</span><span class="lbl r">Na</span><span class="bar"></span><span class="knob">${I.greep}</span>
+    <input type="range" min="0" max="100" value="50" aria-label="Schuif tussen tijdens en na">
   </div>
 </div></section>` : ''}
 

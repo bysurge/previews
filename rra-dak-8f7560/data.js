@@ -8,7 +8,7 @@ window.SITE = {
   google: { score: "5,0", aantal: "35" },
   navCta: "Offerte", ctaTekst: "Vraag een offerte aan", waTekst: "Stuur een appje", waContact: "Stuur een foto van uw dak",
   voetTekst: "Dakdekker voor platte en hellende daken in regio Eindhoven, Noord-Limburg en Belgisch Limburg.",
-  hero: {
+  hero: { donker: true,
     regels: ["Uw dak is", "onze zorg."],
     tekst: "RRA Daktotaal vernieuwt en repareert daken in regio Eindhoven, Noord-Limburg en Belgisch Limburg. Met eerlijk advies: alleen wat echt nodig is.",
     foto: "img/hero.jpg", fotoPos: "50% 0%", fotoPosMobiel: "50% 0%",

@@ -25,11 +25,11 @@ window.SITE = {
   waContact: "Stuur een foto van uw dak",
   voetTekst: "Onderhoudsbedrijf van Esch uit Den Bosch: platte daken, nokvorsten en schoorstenen, en ook schilder- en stucwerk.",
 
-  hero: {
+  hero: { donker: true,
     regels: ["Uw dak weer", "in orde."],
     tekst: "Onderhoudsbedrijf van Esch uit Den Bosch repareert, vernieuwt en onderhoudt daken. Van bitumen dakbedekking tot nokvorsten en schoorsteen.",
-    foto: "img/rollen.jpg", fotoPos: "50% 35%", fotoPosMobiel: "50% 40%",
-    fotoAlt: "Dakdekker van Van Esch legt nieuwe dakbedekking",
+    foto: "img/top.jpg", fotoMobiel: "img/rollen.jpg", fotoPos: "50% 40%", fotoPosMobiel: "50% 40%",
+    fotoAlt: "Plat dak met nieuwe bitumen dakbedekking",
     punten: ["Ruim 34 jaar actief", "Gratis dakcontrole", "Vrijblijvende offerte"]
   },
 

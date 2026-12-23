@@ -7,10 +7,10 @@ window.SITE = {
   email: "info@hreinders.nl", adres: ["Ketelhuis 20d", "7005 CA Doetinchem"],
   navCta: "Offerte aanvragen", ctaTekst: "Vraag een offerte aan", waTekst: "Stuur een appje", waContact: "Stuur een foto van uw dak",
   voetTekst: "Dakdekkersbedrijf H. Reinders uit Doetinchem. Platte daken, pannendaken, isolatie en zinkwerk.",
-  hero: {
+  hero: { donker: true,
     regels: ["Een goed dak,", "vakwerk uit", "Doetinchem."],
     tekst: "Lekkage, een nieuw pannendak of zinkwerk op maat. H. Reinders heeft meer dan 35 jaar ervaring op platte en hellende daken.",
-    foto: "img/hero.jpg", fotoPos: "36% 50%", fotoPosMobiel: "30% 0%", fotoAlt: "Dakdekker van H. Reinders werkt aan een zinken goot",
+    foto: "img/hero.jpg", fotoPos: "36% 0%", fotoPosMobiel: "30% 0%", fotoAlt: "Dakdekker van H. Reinders werkt aan een zinken goot",
     punten: ["35+ jaar ervaring", "10 jaar garantie op nieuwe daken", "Vrijblijvende offerte"]
   },
   marquee: ["Platte daken", "Pannendaken", "Daklekkages", "Dakisolatie", "Zinkwerk", "Dakrenovatie", "Dakinspectie", "Nieuwbouw"],

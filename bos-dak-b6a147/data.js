@@ -19,10 +19,10 @@ window.SITE = {
   waContact: "Stuur een foto van uw dak",
   voetTekst: "Specialist in platte en licht hellende daken in Groningen. Dakbedekking, reparatie, renovatie en isolatie.",
 
-  hero: {
+  hero: { donker: true,
     regels: ["Vakwerk voor", "uw platte dak."],
     tekst: "Bos Dakwerken uit Groningen legt, repareert en vernieuwt platte en licht hellende daken. Met meer dan 25 jaar ervaring.",
-    foto: "img/hero.jpg", fotoPos: "50% 42%", fotoPosMobiel: "50% 30%",
+    foto: "img/hero.jpg", fotoPos: "50% 24%", fotoPosMobiel: "50% 30%",
     fotoAlt: "Dakdekker van Bos Dakwerken brandt een nieuwe baan bitumen op het dak",
     punten: ["25 jaar ervaring", "Gediplomeerd dakspecialist", "Vrijblijvende offerte"]
   },

@@ -24,10 +24,10 @@ window.SITE = {
   waContact: "Stuur een foto van uw dak",
   voetTekst: "Dakwerk en isolatie in Haarlem, Heemstede en omgeving. Met 10 jaar garantie.",
 
-  hero: {
+  hero: { donker: true,
     regels: ["Uw dak dicht,", "uw huis warm."],
     tekst: "DAKIS repareert, vernieuwt en isoleert daken in Haarlem en omgeving. Platte daken, pannendaken en al het zink- en loodwerk.",
-    foto: "img/hero.jpg", fotoPos: "60% 40%", fotoPosMobiel: "60% 42%",
+    foto: "img/hero.jpg", fotoPos: "60% 24%", fotoPosMobiel: "60% 42%",
     fotoAlt: "Dakdekker in shirt van DAKIS aan het werk op een plat dak",
     punten: ["10 jaar garantie", "24/7 bereikbaar bij spoed", "Offerte zonder verborgen kosten"]
   },

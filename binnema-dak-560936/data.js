@@ -22,11 +22,11 @@ window.SITE = {
   google: { score: "4,8", aantal: "20" },
   voetTekst: "Familiebedrijf uit Wolvega voor platte daken: nieuwe dakbedekking, renovatie, isolatie, onderhoud en lekkages.",
 
-  hero: {
+  hero: { donker: true,
     regels: ["Dakdekkers,", "van vader", "op zoon."],
     tekst: "Binnema Dakwerk uit Wolvega legt, isoleert en onderhoudt platte daken. Voor huizen en bedrijven, nieuw of toe aan een opknapbeurt.",
-    foto: "img/hero.jpg", fotoPos: "50% 22%", fotoPosMobiel: "50% 24%",
-    fotoAlt: "Dakdekker van Binnema Dakwerk brandt bitumen vast op een plat dak",
+    foto: "img/top.jpg", fotoMobiel: "img/hero.jpg", fotoPos: "50% 45%", fotoPosMobiel: "50% 24%",
+    fotoAlt: "Bitumen dakbedekking wordt gebrand",
     punten: ["10 jaar garantie op een nieuw dak", "24/7 bij spoed", "Vrijblijvende offerte"]
   },
 

@@ -17,7 +17,7 @@ window.SITE = {
   waContact: "Stuur Peter een foto van uw dak",
   voetTekst: "Pannendaken, platte daken en zink-, lood- en koperwerk in Pijnacker en omgeving.",
 
-  hero: {
+  hero: { donker: true,
     regels: ["Goed dakwerk.", "Persoonlijk", "geregeld."],
     tekst: "Peter ter Hark is uw dakdekker in Pijnacker en omgeving. Voor pannendaken, platte daken en vakkundig zinkwerk, ook als het om een kleine klus gaat.",
     foto: "img/hero.jpg", fotoPos: "45% 20%", fotoPosMobiel: "50% 0%",
@@ -60,6 +60,11 @@ window.SITE = {
       { naam: "Natuurleien", tekst: "Leggen, onderhouden en repareren van daken met natuurleien." },
       { naam: "Dakkapellen", tekst: "Plaatsen, renoveren of bekleden met zink." }
     ]
+  },
+
+  voorNa: {
+    titel: "Van steiger naar strak dak", tekst: "Dezelfde woning, tijdens en na de renovatie. Schuif en zie het verschil.",
+    items: [{ naam: "Dakrenovatie", voor: "img/schuif-tijdens.jpg", na: "img/schuif-na.jpg" }]
   },
 
   galerij: {

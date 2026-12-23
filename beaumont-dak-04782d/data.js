@@ -8,7 +8,7 @@ window.SITE = {
   google: { score: "4,9", aantal: "15" },
   navCta: "Offerte aanvragen", ctaTekst: "Vraag een offerte aan", waTekst: "Stuur een appje", waContact: "Stuur een foto van uw dak",
   voetTekst: "Kevin Beaumont uit Echt plaatst, repareert en vernieuwt daken, dakramen en zinkwerk.",
-  hero: {
+  hero: { donker: true,
     regels: ["Kevin zorgt", "voor uw dak."],
     tekst: "Beaumont Dak- en Bouwwerken uit Echt plaatst, repareert en vernieuwt daken, dakramen en zink- en koperwerk.",
     foto: "img/hero.jpg", fotoPos: "36% 50%", fotoPosMobiel: "30% 50%", fotoAlt: "Kevin Beaumont voor zijn bedrijfsbus",

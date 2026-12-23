@@ -8,7 +8,7 @@ window.SITE = {
   google: { score: "5,0", aantal: "18" },
   navCta: "Offerte op maat", ctaTekst: "Vraag een offerte aan", waTekst: "Stuur een appje", waContact: "Stuur een foto van je dak",
   voetTekst: "Strakke afspraken, strakke daken. Platte daken in heel Noord-Holland.",
-  hero: {
+  hero: { donker: true,
     regels: ["Strakke", "afspraken,", "strakke daken."],
     tekst: "Lekkage, renovatie of isolatie: Strak Dakwerken maakt jouw platte dak weer strak. Voor huiseigenaren, aannemers en vve's in Noord-Holland.",
     foto: "img/hero.jpg", fotoPos: "40% 50%", fotoPosMobiel: "50% 40%", fotoAlt: "Rollen dakbedekking op een plat dak tijdens het werk",

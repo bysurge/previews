@@ -16,7 +16,7 @@ window.SITE = {
   waContact: "Stuur een foto van uw dak",
   voetTekst: "Een dak vol zekerheid. Dakrenovatie, zinkwerk, lekdetectie en onderhoud in Noord-Holland.",
 
-  hero: {
+  hero: { donker: true,
     regels: ["Een dak vol", "zekerheid."],
     tekst: "Widu Dak uit Heemskerk renoveert, repareert en onderhoudt daken in Beverwijk, Heemskerk, de Broekpolder en de rest van Noord-Holland.",
     foto: "img/hero.jpg", fotoPos: "50% 30%", fotoPosMobiel: "50% 40%",

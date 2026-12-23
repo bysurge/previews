@@ -12,7 +12,7 @@ window.SITE = {
   navCta: "Offerte aanvragen", ctaTekst: "Offerte aanvragen", waTekst: "Stuur een appje", waContact: "Stuur een foto van uw dak",
   voetTekst: "Dakdekkersbedrijf Breedt uit Bergen op Zoom: dakpannen, platte daken, zinkwerk, lood en leien.",
 
-  hero: {
+  hero: { donker: true,
     regels: ["Vakwerk op", "ieder dak."],
     tekst: "Van een nieuw pannendak tot het loodwerk op een monument in de binnenstad. Dakdekkersbedrijf Breedt doet het, in Bergen op Zoom en omgeving.",
     foto: "img/hero.jpg", fotoPos: "50% 52%", fotoPosMobiel: "50% 50%",

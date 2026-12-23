@@ -18,7 +18,7 @@ window.SITE = {
   waTekst: "Stuur een appje", waContact: "Stuur een foto van uw dak",
   voetTekst: "Zink-, lood- en koperwerk, hellende daken en platte daken in de regio Helmond en Eindhoven.",
 
-  hero: {
+  hero: { donker: true,
     regels: ["Zink, pannen", "en platte", "daken."],
     tekst: "Zeegers werkt sinds 1994 aan daken in de regio Helmond en Eindhoven. Geen opdracht te groot, geen reparatie te klein.",
     foto: "img/hero.jpg", fotoPos: "50% 62%", fotoMobiel: "img/hero-m.jpg", fotoPosMobiel: "50% 40%",

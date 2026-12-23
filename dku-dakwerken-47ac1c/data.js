@@ -19,7 +19,7 @@ window.SITE = {
   waContact: "Stuur een foto van uw dak",
   voetTekst: "Dakbedekking voor particulieren, bedrijven en instellingen. Sinds 2011 vanuit Nieuw-Buinen.",
 
-  hero: {
+  hero: { donker: true,
     regels: ["Een dak waar", "u op bouwt."],
     tekst: "Dennis Kuipers en zijn team vernieuwen, isoleren en onderhouden platte daken. Voor particulieren, bedrijven en instellingen.",
     foto: "img/bus.jpg", fotoPos: "50% 50%",

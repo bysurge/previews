@@ -10,7 +10,7 @@ window.SITE = {
   navCta: "Offerte", ctaTekst: "Vraag een offerte aan", waTekst: "Stuur een appje", waContact: "Stuur een foto van uw dak",
   voetTekst: "JDR Dakbedekking uit Uden: aanleg, renovatie, reparatie en inspectie van platte daken.",
 
-  hero: {
+  hero: { donker: true,
     regels: ["Een plat dak", "met liefde", "gelegd."],
     tekst: "JDR Dakbedekking uit Uden legt, vernieuwt en repareert platte daken. Voor huizen en bedrijven, met dezelfde zorg als voor ons eigen dak.",
     foto: "img/hero.jpg", fotoPos: "45% 60%", fotoPosMobiel: "45% 62%",
