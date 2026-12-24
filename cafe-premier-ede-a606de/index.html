@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Café Premier Ede | Eten, drinken, dansen aan het Museumplein</title>
+<meta name="description" content="Café Premier aan het Museumplein in Ede, sinds 1993. Borrelen, lunchen, speciaalbier, wijn, cocktails en feesten op de bovenverdieping.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nacht:#221623; --pruim:#33213a; --gevel:#3b3a42; --steen:#56545d;
+  --lamp:#f2b544; --roos:#d9566f; --wit:#f6efe6; --zacht:#cfc4c9;
+  --disp:"Big Shoulders Display",Impact,sans-serif; --body:"Manrope",system-ui,sans-serif;
+  --gut:clamp(20px,5vw,64px); --max:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--nacht);color:var(--wit);font:400 17px/1.65 var(--body);-webkit-font-smoothing:antialiased;padding-bottom:40px}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+h2{font:800 clamp(44px,7vw,84px)/.92 var(--disp);letter-spacing:.5px;margin-bottom:22px}
+h3{font:800 28px/1.05 var(--disp);letter-spacing:.4px}
+p+p{margin-top:14px}
+.lead{font-size:19px;color:var(--zacht);max-width:60ch}
+
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px var(--gut);transition:background .3s}
+.top.vast{background:rgba(34,22,35,.94);backdrop-filter:blur(8px)}
+.merk{font:900 30px/1 var(--disp);letter-spacing:1px;text-decoration:none}
+.merk small{display:block;font:500 11px/1.3 var(--body);letter-spacing:.3px;color:var(--lamp)}
+.nav{display:flex;gap:26px;align-items:center}
+.nav a{text-decoration:none;font-weight:500;font-size:15px}
+.nav a:hover{color:var(--lamp)}
+.knop{display:inline-flex;align-items:center;gap:8px;background:var(--lamp);color:var(--nacht);font:700 16px/1 var(--body);padding:15px 22px;border-radius:999px;text-decoration:none;border:0;cursor:pointer}
+.knop:hover{background:#ffc75e}
+.knop.rand{background:transparent;color:var(--wit);box-shadow:inset 0 0 0 2px rgba(246,239,230,.7)}
+.knop.rand:hover{background:rgba(246,239,230,.12)}
+.nav .knop{padding:11px 18px;font-size:14px}
+.menu-knop{display:none;width:46px;height:46px;border:0;border-radius:50%;background:var(--lamp);cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:5px}
+.menu-knop span{display:block;width:20px;height:2.5px;background:var(--nacht);border-radius:2px}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 55%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(34,22,35,.55) 0%,rgba(34,22,35,.1) 35%,rgba(34,22,35,.85) 78%,var(--nacht) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-top:110px;padding-bottom:clamp(48px,9vh,96px)}
+.woorden{font:900 clamp(78px,min(17vw,21vh),190px)/.8 var(--disp);text-transform:uppercase;letter-spacing:1px}
+.woorden span{display:block}
+.woorden span:nth-child(2){color:var(--lamp);padding-left:.55em}
+.woorden span:nth-child(3){padding-left:1.1em}
+.hero-tekst{display:flex;flex-wrap:wrap;gap:22px 40px;align-items:end;justify-content:space-between;margin-top:34px}
+.hero-tekst p{font-size:19px;max-width:34ch}
+.hero-tekst strong{color:var(--lamp)}
+.knoppen{display:flex;flex-wrap:wrap;gap:12px}
+@media (prefers-reduced-motion:no-preference){
+  .woorden span{opacity:0;transform:translateY(.25em);animation:op .7s cubic-bezier(.2,.7,.2,1) forwards}
+  .woorden span:nth-child(2){animation-delay:.35s}
+  .woorden span:nth-child(3){animation-delay:.7s}
+  @keyframes op{to{opacity:1;transform:none}}
+}
+
+/* vandaag balk */
+.vandaag{background:var(--lamp);color:var(--nacht)}
+.vandaag .wrap{display:flex;flex-wrap:wrap;gap:8px 34px;justify-content:space-between;padding-top:16px;padding-bottom:16px;font-weight:700}
+.vandaag a{text-decoration:none}
+
+section{padding:clamp(72px,11vw,130px) 0}
+
+/* wie */
+.wie .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(32px,6vw,80px);align-items:center}
+.wie figure{position:relative}
+.wie figure img{border-radius:18px;aspect-ratio:1/1;object-fit:cover;width:100%}
+.wie figcaption{margin-top:12px;color:var(--zacht);font-size:14px}
+.jaartal{position:absolute;right:-18px;top:-30px;font:900 110px/1 var(--disp);color:var(--roos);transform:rotate(-6deg)}
+
+/* drinken */
+.drinken{background:var(--pruim)}
+.drinken .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,6vw,80px);align-items:start}
+.glas-lijst{list-style:none;display:grid;gap:0}
+.glas-lijst li{display:flex;justify-content:space-between;gap:20px;padding:18px 0;border-bottom:1px solid rgba(246,239,230,.14)}
+.glas-lijst li:first-child{border-top:1px solid rgba(246,239,230,.14)}
+.glas-lijst b{font:800 26px/1.1 var(--disp);letter-spacing:.4px}
+.glas-lijst span{color:var(--zacht);text-align:right;font-size:15px}
+.terras{margin-top:34px;padding:24px 26px;border-radius:16px;background:var(--gevel)}
+.terras h3{color:var(--lamp);margin-bottom:6px}
+
+/* vaste momenten */
+.momenten-rij{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+.moment{padding:30px 28px 32px;border-radius:20px;background:var(--gevel);position:relative;overflow:hidden}
+.moment .wanneer{font:800 20px/1 var(--disp);color:var(--lamp);letter-spacing:.5px}
+.moment h3{font-size:38px;margin:12px 0 10px}
+.moment p{color:var(--zacht);font-size:16px}
+.moment.groot{background:var(--roos);color:var(--nacht)}
+.moment.groot .wanneer{color:var(--nacht)}
+.moment.groot p{color:#3a1621}
+
+/* lunch */
+.lunch{background:var(--wit);color:var(--nacht)}
+.lunch .lead{color:#5c4d58}
+.lunch-kop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
+.seizoen{display:inline-block;background:var(--nacht);color:var(--lamp);font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px;margin-bottom:16px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:34px 0 26px}
+.tab{font:700 15px/1 var(--body);padding:12px 18px;border-radius:999px;border:2px solid var(--nacht);background:transparent;color:var(--nacht);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--nacht);color:var(--wit)}
+.paneel{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+.paneel[hidden]{display:none}
+.gerecht{display:flex;align-items:baseline;gap:10px;padding:14px 0;border-bottom:1px dashed #c9bcc2}
+.gerecht b{font-weight:700}
+.gerecht i{flex:1;border-bottom:2px dotted #c9bcc2;transform:translateY(-4px);min-width:16px}
+.gerecht .prijs{font:800 22px/1 var(--disp);letter-spacing:.4px}
+.gerecht small{display:block;font-size:14px;color:#6d5f69;font-weight:400}
+.lunch-noot{margin-top:28px;font-size:15px;color:#5c4d58;max-width:70ch}
+
+/* feesten */
+.feest{position:relative;overflow:hidden}
+.feest .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px);align-items:center}
+.feest-fotos{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
+.feest-fotos img{border-radius:18px;width:100%;height:100%;object-fit:cover;aspect-ratio:3/4}
+.feest-fotos img:first-child{aspect-ratio:4/5;margin-top:40px}
+.gelegenheden{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 28px}
+.gelegenheden span{padding:8px 14px;border-radius:999px;background:var(--pruim);font-size:15px}
+.dennis{display:flex;gap:16px;align-items:center;margin-top:26px;padding:20px 22px;border-radius:16px;background:var(--gevel)}
+.dennis b{font:800 24px/1 var(--disp);display:block;letter-spacing:.4px}
+
+/* uit het cafe */
+.historie{background:var(--pruim)}
+.tijdlijn{list-style:none;margin-top:36px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px 22px}
+.tijdlijn li{border-top:3px solid var(--lamp);padding-top:14px}
+.tijdlijn .j{font:800 18px/1 var(--disp);color:var(--lamp);letter-spacing:.6px}
+.tijdlijn b{display:block;font:800 25px/1.05 var(--disp);margin:8px 0 6px;letter-spacing:.3px}
+.tijdlijn p{font-size:15px;color:var(--zacht)}
+
+/* werken + nieuwsbrief */
+.duo .wrap{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.blok{padding:clamp(28px,4vw,44px);border-radius:22px;background:var(--gevel)}
+.blok.licht{background:var(--lamp);color:var(--nacht)}
+.blok h2{font-size:clamp(40px,5vw,60px)}
+form.brief{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
+form.brief input{flex:1 1 220px;padding:15px 18px;border-radius:999px;border:2px solid var(--nacht);font:500 16px var(--body);background:#fff7e6}
+form.brief .knop{background:var(--nacht);color:var(--wit)}
+.melding{margin-top:12px;font-weight:700;min-height:1.6em}
+
+/* contact */
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,64px)}
+.uren{list-style:none;margin:6px 0 18px}
+.uren li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(246,239,230,.14);font-size:18px}
+.uren li.nu{color:var(--lamp);font-weight:700}
+.uren-noot{font-size:15px;color:var(--zacht)}
+.gegevens{margin-top:30px;display:grid;gap:6px;font-size:18px}
+.gegevens a{text-decoration:none;font-weight:700}
+.gegevens a:hover{color:var(--lamp)}
+.kaart{border-radius:20px;overflow:hidden;min-height:420px;background:var(--gevel)}
+.kaart iframe{width:100%;height:100%;min-height:420px;border:0;filter:grayscale(.3) contrast(1.05)}
+
+footer{padding:40px 0 30px;border-top:1px solid rgba(246,239,230,.12);color:var(--zacht);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.ribbon{position:fixed;inset:auto 0 0;z-index:90;background:var(--lamp);color:var(--nacht);text-align:center;font:700 13px/1 var(--body);padding:11px 12px}
+
+@media (max-width:980px){
+  .nav{position:fixed;inset:70px 0 auto;flex-direction:column;align-items:stretch;gap:0;background:var(--nacht);padding:6px var(--gut) 20px;transform:translateY(-130%);visibility:hidden;transition:transform .25s,visibility .25s}
+  .nav a{padding:14px 0;font-size:19px;border-bottom:1px solid rgba(246,239,230,.12)}
+  .nav .knop{margin-top:14px;justify-content:center;padding:15px;border:0}
+  body.open .nav{transform:none;visibility:visible}
+  body.open .top{background:var(--nacht)}
+  .menu-knop{display:inline-flex}
+  .wie .wrap,.drinken .wrap,.feest .wrap,.duo .wrap,.contact .wrap{grid-template-columns:1fr}
+  .momenten-rij{grid-template-columns:1fr}
+  .tijdlijn{grid-template-columns:1fr 1fr}
+  .paneel{grid-template-columns:1fr}
+  .jaartal{right:4px;top:-40px;font-size:84px}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .woorden span:nth-child(2){padding-left:.35em}
+  .woorden span:nth-child(3){padding-left:.7em}
+  .tijdlijn{grid-template-columns:1fr}
+  .hero-tekst p{font-size:17px}
+  .glas-lijst li{flex-direction:column;gap:2px}
+  .glas-lijst span{text-align:left}
+  .feest-fotos img:first-child{margin-top:24px}
+  .vandaag .wrap{font-size:15px}
+}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <a class="merk" href="#start">PREMIER<small>Café aan het Museumplein</small></a>
+  <nav class="nav" id="nav" aria-label="Hoofdmenu">
+    <a href="#wie">Over ons</a>
+    <a href="#drinken">Drinken</a>
+    <a href="#momenten">Vaste avonden</a>
+    <a href="#lunch">Lunch</a>
+    <a href="#feesten">Feesten</a>
+    <a href="#werken">Werken</a>
+    <a href="#contact">Contact</a>
+    <a class="knop" href="tel:+31318614513">Bel 0318 614 513</a>
+  </nav>
+  <button class="menu-knop" id="menuKnop" aria-label="Menu openen" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+</header>
+
+<main id="start">
+  <section class="hero" style="padding:0">
+    <img src="img/glazen.jpg" alt="Glazen op een tafel in warm avondlicht">
+    <div class="wrap">
+      <h1 class="woorden" aria-label="Eten, drinken, dansen"><span>Eten</span><span>Drinken</span><span>Dansen</span></h1>
+      <div class="hero-tekst">
+        <p><strong>Café Premier</strong> aan het Museumplein in Ede. Sinds 1993 de plek voor een borrel, een lunch op het terras en de feestjes die uitlopen.</p>
+        <div class="knoppen">
+          <a class="knop" href="#feesten">Iets te vieren?</a>
+          <a class="knop rand" href="#contact">Openingstijden</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="vandaag">
+    <div class="wrap">
+      <span id="vandaagTekst">Elke dag open, ma t/m do vanaf 15:00</span>
+      <span>Vrijdagmiddagborrel van 16:00 tot 20:00</span>
+      <a href="https://maps.google.com/?q=Nieuwe+Stationsstraat+19,+6711+AG+Ede">Nieuwe Stationsstraat 19, Ede</a>
+    </div>
+  </div>
+
+  <section class="wie" id="wie">
+    <div class="wrap">
+      <figure>
+        <span class="jaartal" aria-hidden="true">1993</span>
+        <img src="img/eric-dennis.jpg" alt="Eric en Dennis met een glas voor Café Premier">
+        <figcaption>Eric en Dennis voor de zaak</figcaption>
+      </figure>
+      <div>
+        <h2>Eric &amp; Dennis</h2>
+        <p class="lead">Eric begon Café Premier in 1993. Dennis kwam er op zijn zestiende bij als keukenjongen, en veertien jaar later werd hij mede-eigenaar. Samen leiden ze nu de Premier.</p>
+        <p>We zitten aan het Museumplein, het beste terrasplein van Ede, direct achter de winkelstraat. In een ongedwongen sfeer geniet je hier van een lekkere lunch of borrel je met familie, vrienden of collega's. Voor ieder wat wils, van jong tot oud. Je bent van harte welkom.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="drinken" id="drinken">
+    <div class="wrap">
+      <div>
+        <h2>Drankje doen</h2>
+        <p class="lead">Elk moment is er één om te proosten. Café Premier staat bekend om de gezellige sfeer, goede wijnen, cocktails en verschillende biersoorten van de tap.</p>
+        <div class="terras">
+          <h3>Terras, ook als het koud is</h3>
+          <p>Bij mooi weer zit je op ons ruime, zonnige terras aan het plein. Op koelere dagen zit je warm binnen in het café, of toch buiten: ons terras is verwarmd.</p>
+        </div>
+      </div>
+      <ul class="glas-lijst">
+        <li><b>Van de tap</b><span>verschillende biersoorten</span></li>
+        <li><b>Speciaalbier</b><span>voor de liefhebber</span></li>
+        <li><b>Wijnen</b><span>voor bij elke borrel</span></li>
+        <li><b>Cocktails</b><span>op donderdag extra in de spotlight</span></li>
+        <li><b>Alcoholvrij</b><span>ruime keus alcoholvrije wijnen en bier</span></li>
+        <li><b>Koffie</b><span>voor wie even binnenloopt</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="momenten" id="momenten">
+    <div class="wrap">
+      <h2>Vaste avonden</h2>
+      <p class="lead">Er staat altijd wel iets op de planning: van borrelavonden tot themafeesten en livemuziek op het Museumplein.</p>
+      <div class="momenten-rij">
+        <article class="moment groot">
+          <span class="wanneer">Elke vrijdag, 16:00 tot 20:00</span>
+          <h3>Vrijdagmiddag&shy;borrel</h3>
+          <p>De werkweek zit erop. Het begin van het weekend vier je aan de bar of op het terras.</p>
+        </article>
+        <article class="moment">
+          <span class="wanneer">Elke donderdag</span>
+          <h3>Cocktail Donderdag</h3>
+          <p>Op donderdag draait het om cocktails, voor € 8,50 per stuk.</p>
+        </article>
+        <article class="moment">
+          <span class="wanneer">Door het jaar heen</span>
+          <h3>Livemuziek en themafeesten</h3>
+          <p>Blues op het Museumplein, Oktoberfest, Halloween, Koningsdag en de Zomerfeesten met de andere zaken aan het plein.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="lunch" id="lunch">
+    <div class="wrap">
+      <div class="lunch-kop">
+        <div>
+          <span class="seizoen">Zomerlunchkaart, woensdag t/m zondag 12:00 tot 16:00</span>
+          <h2>Lunchen bij Premier</h2>
+          <p class="lead">Even bijkomen na het winkelen, een zakelijke afspraak of gewoon een ontspannen middag op het plein. Dit stond er afgelopen zomer op de kaart.</p>
+        </div>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Lunchkaart">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="p-brood" id="t-brood">Broodjes en croques</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-salade" id="t-salade" tabindex="-1">Salades en pinsa</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-erbij" id="t-erbij" tabindex="-1">Erbij en smoothies</button>
+      </div>
+
+      <div class="paneel" role="tabpanel" id="p-brood" aria-labelledby="t-brood">
+        <div>
+          <div class="gerecht"><b>Soep van de dag<small>met brood</small></b><i></i><span class="prijs">dagprijs</span></div>
+          <div class="gerecht"><b>Broodje kroketten<small>ook vega, wit of meergranen</small></b><i></i><span class="prijs">10,50</span></div>
+          <div class="gerecht"><b>Broodje Iberico ribs fingers</b><i></i><span class="prijs">15,50</span></div>
+          <div class="gerecht"><b>Broodje zalm</b><i></i><span class="prijs">15,50</span></div>
+        </div>
+        <div>
+          <div class="gerecht"><b>Broodje vitello</b><i></i><span class="prijs">13,50</span></div>
+          <div class="gerecht"><b>Croque monsieur ham &amp; kaas</b><i></i><span class="prijs">9,00</span></div>
+          <div class="gerecht"><b>Croque monsieur pulled chicken</b><i></i><span class="prijs">10,50</span></div>
+          <div class="gerecht"><b>Croque monsieur caprese</b><i></i><span class="prijs">9,50</span></div>
+        </div>
+      </div>
+
+      <div class="paneel" role="tabpanel" id="p-salade" aria-labelledby="t-salade" hidden>
+        <div>
+          <div class="gerecht"><b>Salade gerookte ribeye<small>met brood</small></b><i></i><span class="prijs">16,50</span></div>
+          <div class="gerecht"><b>Salade tonijn (carpaccio)<small>met brood</small></b><i></i><span class="prijs">16,50</span></div>
+          <div class="gerecht"><b>Salade burrata<small>met brood</small></b><i></i><span class="prijs">16,50</span></div>
+        </div>
+        <div>
+          <div class="gerecht"><b>Pinsa gerookte ribeye</b><i></i><span class="prijs">15,90</span></div>
+          <div class="gerecht"><b>Pinsa burrata</b><i></i><span class="prijs">15,90</span></div>
+        </div>
+      </div>
+
+      <div class="paneel" role="tabpanel" id="p-erbij" aria-labelledby="t-erbij" hidden>
+        <div>
+          <div class="gerecht"><b>Korean fried chicken<small>7 stuks</small></b><i></i><span class="prijs">11,50</span></div>
+          <div class="gerecht"><b>Crunchy sushi roll</b><i></i><span class="prijs">12,50</span></div>
+        </div>
+        <div>
+          <div class="gerecht"><b>Smoothie mango</b><i></i><span class="prijs">5,80</span></div>
+          <div class="gerecht"><b>Smoothie aardbei</b><i></i><span class="prijs">5,80</span></div>
+        </div>
+      </div>
+
+      <p class="lunch-noot">Prijzen in euro's, van de zomerlunchkaart 2026 (april tot september). Vraag aan de bar naar de lunch van dit moment. Allergieën? Onze medewerkers vertellen je graag wat erin zit.</p>
+    </div>
+  </section>
+
+  <section class="feest" id="feesten">
+    <div class="wrap">
+      <div>
+        <h2>Feestjes vier je bij Premier</h2>
+        <p class="lead">Jarig, geslaagd of een jubileum? Nodig al je vrienden en familie uit. Wij verzorgen je feest, inclusief de catering.</p>
+        <div class="gelegenheden" aria-label="Gelegenheden">
+          <span>Verjaardag</span><span>Jubileum</span><span>Geslaagd</span><span>Werkborrel</span><span>Bedrijfsborrel</span><span>Jaarafsluiting</span>
+        </div>
+        <p>Van een besloten feest op onze bovenverdieping tot een gezellige bedrijfsborrel: ons is niets te gek. Vertel wat je wilt vieren en met hoeveel mensen, dan maken we er samen een mooie gelegenheid van.</p>
+        <div class="dennis">
+          <div>
+            <b>Bel Dennis</b>
+            Over borrel- en feestarrangementen denkt hij graag met je mee: <a href="tel:+31627872573"><strong>06 27 87 25 73</strong></a>
+          </div>
+        </div>
+        <div class="knoppen" style="margin-top:22px">
+          <a class="knop" href="mailto:info@cafepremier.nl?subject=Feest%20of%20borrel%20bij%20Premier">Stuur ons een berichtje</a>
+        </div>
+      </div>
+      <div class="feest-fotos">
+        <img src="img/feest.jpg" alt="Gasten proosten en lachen tijdens een feest" loading="lazy" style="object-position:62% 50%">
+        <img src="img/dansen.jpg" alt="Mensen dansen bij een dj" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="historie" id="nieuws">
+    <div class="wrap">
+      <h2>Uit het café</h2>
+      <p class="lead">Een greep uit wat er de afgelopen tijd bij Premier en op het Museumplein gebeurde.</p>
+      <ul class="tijdlijn">
+        <li><span class="j">2026</span><b>Sunday Blues</b><p>Een zondagmiddag livemuziek met Mike &amp; The Mellotones.</p></li>
+        <li><span class="j">2026</span><b>Winter Blues</b><p>Gratis blues op verschillende plekken aan het Museumplein, ook bij Premier.</p></li>
+        <li><span class="j">2025</span><b>Halloween</b><p>Spinnenwebben, skeletten, pompoenen en een dj die er een spookpaleis van maakte.</p></li>
+        <li><span class="j">2025</span><b>Oktoberfest</b><p>Twee dagen Duitse gezelligheid in hartje Ede.</p></li>
+        <li><span class="j">2025</span><b>H!Tster the game</b><p>Ruim 60 aanmeldingen voor een middag muziekquiz.</p></li>
+        <li><span class="j">2024</span><b>Zomerfeesten</b><p>Drie dagen strandzand op het plein, samen met de andere horeca.</p></li>
+        <li><span class="j">2024</span><b>EK voetbal</b><p>Alle wedstrijden van het Nederlands elftal samen kijken.</p></li>
+        <li><span class="j">2024</span><b>Koningsdag</b><p>Samen met andere horecaondernemers een extra feestje gebouwd.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="duo" id="werken">
+    <div class="wrap">
+      <div class="blok">
+        <h2>Kom bij ons werken</h2>
+        <p>We werken met een jong team van enthousiaste collega's en zijn doorlopend op zoek naar horecatoppers. Lijkt het je leuk? Bel of kom langs en vraag naar Dennis, hij vertelt je graag meer over de openstaande vacatures.</p>
+        <div class="knoppen" style="margin-top:22px"><a class="knop" href="tel:+31318614513">Bel 0318 614 513</a></div>
+      </div>
+      <div class="blok licht">
+        <h2>Nieuwsbrief</h2>
+        <p>Nieuws, aanbiedingen en meer: schrijf je in en ontvang af en toe een leuke aanbieding.</p>
+        <form class="brief" id="briefForm">
+          <label class="sr" for="mail" style="position:absolute;left:-9999px">E-mailadres</label>
+          <input id="mail" type="email" placeholder="jouw@e-mailadres.nl" required>
+          <button class="knop" type="submit">Inschrijven</button>
+        </form>
+        <p class="melding" id="melding" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div>
+        <h2>Openingstijden</h2>
+        <ul class="uren" id="uren">
+          <li data-d="1"><span>Maandag</span><span>vanaf 15:00</span></li>
+          <li data-d="2"><span>Dinsdag</span><span>vanaf 15:00</span></li>
+          <li data-d="3"><span>Woensdag</span><span>vanaf 15:00</span></li>
+          <li data-d="4"><span>Donderdag</span><span>vanaf 15:00</span></li>
+          <li data-d="5"><span>Vrijdag</span><span>vanaf 14:00</span></li>
+          <li data-d="6"><span>Zaterdag</span><span>vanaf 13:00</span></li>
+          <li data-d="0"><span>Zondag</span><span>vanaf 13:00</span></li>
+        </ul>
+        <p class="uren-noot">Openingstijden van de winterperiode. In het lunchseizoen serveren we woensdag t/m zondag lunch van 12:00 tot 16:00.</p>
+        <div class="gegevens">
+          <span>Nieuwe Stationsstraat 19, 6711 AG Ede (Museumplein)</span>
+          <a href="tel:+31318614513">0318 614 513</a>
+          <a href="mailto:info@cafepremier.nl">info@cafepremier.nl</a>
+        </div>
+      </div>
+      <div class="kaart">
+        <iframe title="Kaart: Nieuwe Stationsstraat 19, Ede" src="https://maps.google.com/maps?q=Nieuwe%20Stationsstraat%2019%2C%206711%20AG%20Ede&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Café Premier, Nieuwe Stationsstraat 19, Ede</span>
+    <span>Sinds 1993 aan het Museumplein</span>
+  </div>
+</footer>
+
+<div class="kw-strip" role="note">Voorbeeld door <b>Kievits Webdesign</b><span class="kw-sep">·</span><a href="https://wa.me/31634268481?text=Hoi%20Marco%2C%20ik%20heb%20de%20nieuwe%20website%20voor%20Caf%C3%A9%20Premier%20gezien." target="_blank" rel="noopener">Interesse? App Marco</a></div>
+<style>.kw-strip{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9999;background:#111;color:#fff;font:500 13px/1.3 system-ui,sans-serif;padding:9px 16px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.3);display:flex;gap:8px;align-items:center}
+.kw-strip b{color:#f0c66b;font-weight:600}.kw-strip a{color:#7ee2a8;font-weight:700;text-decoration:none}.kw-strip a:hover{text-decoration:underline}
+@media (max-width:420px){.kw-strip{font-size:12px;padding:8px 12px}}</style>
+
+<script>
+(function(){
+  var top=document.getElementById('top');
+  function s(){top.classList.toggle('vast',window.scrollY>40)}
+  s();window.addEventListener('scroll',s,{passive:true});
+
+  var mk=document.getElementById('menuKnop');
+  mk.addEventListener('click',function(){
+    var o=document.body.classList.toggle('open');
+    mk.setAttribute('aria-expanded',o);mk.setAttribute('aria-label',o?'Menu sluiten':'Menu openen');
+  });
+  document.querySelectorAll('#nav a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('open');mk.setAttribute('aria-expanded','false')})});
+
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  function kies(t){
+    tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){kies(t)});
+    t.addEventListener('keydown',function(e){
+      var n=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
+      if(n){var v=tabs[(i+n+tabs.length)%tabs.length];kies(v);v.focus()}
+    });
+  });
+
+  var d=new Date().getDay();
+  var li=document.querySelector('#uren li[data-d="'+d+'"]');
+  if(li){li.classList.add('nu');
+    document.getElementById('vandaagTekst').textContent='Vandaag open '+li.lastElementChild.textContent;}
+
+  document.getElementById('briefForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    document.getElementById('melding').textContent='Dit is een voorbeeld: er is niets verstuurd.';
+  });
+})();
+</script>
+<!-- counter --><script data-goatcounter="https://kievits.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><!-- /counter -->
+</body>
+</html>

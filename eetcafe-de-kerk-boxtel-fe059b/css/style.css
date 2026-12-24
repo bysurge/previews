@@ -1,0 +1,242 @@
+/* Eetcafé De Kerk: bruin café, rode muren, donker eiken, messing lampen, stout */
+:root {
+  --ossenbloed: #6e1a1c;
+  --kerkrood: #8f2a27;
+  --stout: #1d1411;
+  --eiken: #3a281d;
+  --messing: #c9a052;
+  --schuim: #f3e9d6;
+  --schuim-zacht: #d9cbb2;
+  --serif: "Young Serif", Georgia, serif;
+  --sans: "Karla", system-ui, sans-serif;
+  --breed: 1180px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body {
+  margin: 0; background: var(--schuim); color: var(--stout);
+  font: 400 1.0625rem/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased; padding-bottom: 34px;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.15; margin: 0; }
+h2 { font-size: clamp(2rem, 4.2vw, 3.1rem); }
+p { margin: 0 0 1em; }
+:focus-visible { outline: 3px solid var(--messing); outline-offset: 3px; }
+
+/* Kopbalk */
+.top {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; gap: 2rem;
+  padding: .85rem clamp(1rem, 4vw, 2.5rem);
+  background: rgba(29, 20, 17, .94); color: var(--schuim);
+  backdrop-filter: blur(6px);
+}
+.merk { font-family: var(--serif); font-size: 1.45rem; text-decoration: none; color: var(--schuim); }
+.nav { display: flex; gap: 1.6rem; margin-left: auto; }
+.nav a { text-decoration: none; font-weight: 500; color: var(--schuim-zacht); }
+.nav a:hover { color: var(--messing); }
+.top-bel {
+  text-decoration: none; font-weight: 700; color: var(--stout);
+  background: var(--messing); padding: .5rem 1rem; border-radius: 3px;
+}
+
+/* Knoppen */
+.knop {
+  display: inline-block; text-decoration: none; font-weight: 700;
+  padding: .95rem 1.5rem; border-radius: 3px; transition: background .2s, color .2s;
+}
+.knop-messing { background: var(--messing); color: var(--stout); }
+.knop-messing:hover { background: #dcb466; }
+.knop-lijn { border: 2px solid var(--schuim-zacht); color: var(--schuim); }
+.knop-lijn:hover { border-color: var(--messing); color: var(--messing); }
+
+/* Hero: tekst op ossenbloed, gevel ernaast */
+.hero {
+  display: grid; grid-template-columns: 1.05fr .95fr;
+  min-height: calc(100vh - 62px); background: var(--ossenbloed); color: var(--schuim);
+}
+.hero-foto { order: 2; position: relative; overflow: hidden; }
+.hero-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 60%; }
+.hero-tekst {
+  order: 1; align-self: center;
+  padding: clamp(2.5rem, 6vw, 6rem) clamp(1.25rem, 5vw, 5rem);
+  max-width: 640px; justify-self: end;
+}
+.hero-sinds { font-size: 1.05rem; color: var(--messing); margin-bottom: .6rem; font-weight: 500; }
+.hero h1 {
+  font-size: clamp(4.5rem, 12vw, 9.5rem); line-height: .9; letter-spacing: -.01em;
+  margin-bottom: 1.6rem;
+}
+.hero-lead { font-size: clamp(1.1rem, 1.6vw, 1.3rem); max-width: 34em; color: #f0dfca; }
+.hero-knoppen { display: flex; flex-wrap: wrap; gap: .8rem; margin: 2rem 0 1.8rem; }
+.hero-open {
+  font-size: .95rem; color: var(--schuim-zacht);
+  border-top: 1px solid rgba(243, 233, 214, .25); padding-top: 1rem; max-width: 30em;
+}
+
+/* Verhaal */
+.verhaal {
+  display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem);
+  max-width: var(--breed); margin: 0 auto; padding: clamp(4rem, 9vw, 7.5rem) clamp(1.25rem, 4vw, 2.5rem);
+  align-items: center;
+}
+.verhaal-foto img { border-radius: 2px; box-shadow: 14px 14px 0 var(--kerkrood); }
+.verhaal-tekst { max-width: 36em; }
+.verhaal h2 { margin-bottom: 1.4rem; color: var(--ossenbloed); }
+.verhaal-tekst a { color: var(--kerkrood); font-weight: 700; }
+.handtekening { font-family: var(--serif); font-size: 1.3rem; color: var(--ossenbloed); margin-top: 1.6rem; }
+
+/* Kaart: donker bord met messing */
+.kaart {
+  background: var(--stout); color: var(--schuim);
+  padding: clamp(4rem, 8vw, 7rem) clamp(1.25rem, 4vw, 2.5rem);
+}
+.kaart > * { max-width: var(--breed); margin-left: auto; margin-right: auto; }
+.kaart-kop { display: grid; grid-template-columns: auto 1fr; gap: 1rem 4rem; align-items: end; margin-bottom: 2.4rem; }
+.kaart-kop h2 { color: var(--messing); font-size: clamp(2.6rem, 6vw, 4.6rem); }
+.kaart-kop p { max-width: 36em; margin: 0; color: var(--schuim-zacht); }
+
+.tabs {
+  display: flex; gap: .3rem; overflow-x: auto; scrollbar-width: none;
+  border-bottom: 1px solid rgba(201, 160, 82, .35);
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tabs button {
+  flex: 0 0 auto; background: none; border: 0; cursor: pointer;
+  font: 500 1.05rem var(--sans); color: var(--schuim-zacht);
+  padding: .9rem 1.1rem; border-bottom: 3px solid transparent; margin-bottom: -1px;
+}
+.tabs button:hover { color: var(--schuim); }
+.tabs button[aria-selected="true"] { color: var(--messing); border-bottom-color: var(--messing); }
+
+.panelen { padding-top: 2.4rem; }
+.paneel-intro { color: var(--schuim-zacht); max-width: 40em; margin-bottom: 1.8rem; font-style: italic; }
+.gerechten { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem 3.5rem; }
+.gerechten li { border-bottom: 1px dotted rgba(217, 203, 178, .3); padding-bottom: 1.1rem; }
+.gerechten h3 { font-size: 1.35rem; margin-bottom: .3rem; color: var(--schuim); }
+.gerechten p { margin: 0; color: var(--schuim-zacht); font-size: 1rem; }
+.veg, .gewicht {
+  font-family: var(--sans); font-size: .78rem; font-weight: 700; vertical-align: middle;
+  margin-left: .4rem; padding: .1rem .45rem; border-radius: 2px; white-space: nowrap;
+}
+.veg { background: #4d6b3a; color: #eef3e6; }
+.gewicht { border: 1px solid rgba(201, 160, 82, .6); color: var(--messing); font-weight: 500; }
+
+.paneel-burgers { display: grid; grid-template-columns: minmax(220px, .42fr) 1fr; gap: 3rem; }
+.paneel-burgers[hidden] { display: none; }
+.burger-beeld { position: relative; overflow: hidden; border-radius: 2px; max-height: 760px; }
+.burger-beeld img { width: 100%; height: 100%; object-fit: cover; object-position: 90% 50%; }
+.burger-lijst .gerechten { grid-template-columns: 1fr 1fr; }
+.extra { margin-top: 2rem; padding: 1.3rem 1.5rem; border: 1px solid rgba(201, 160, 82, .45); border-radius: 2px; }
+.extra h3 { font-size: 1.2rem; color: var(--messing); margin-bottom: .6rem; }
+.extra ul { margin: 0; padding-left: 1.1rem; color: var(--schuim-zacht); }
+.extra li { margin: .25rem 0; }
+.kaart-voet { margin-top: 2.6rem; color: var(--schuim-zacht); font-size: .95rem; }
+.kaart-voet a { color: var(--messing); font-weight: 700; }
+.kaart-voet .veg { margin: 0 .3rem 0 0; }
+
+/* Bier */
+.bier { display: grid; grid-template-columns: 1fr 1fr; background: var(--eiken); color: var(--schuim); }
+.bier-foto { overflow: hidden; min-height: 420px; }
+.bier-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; }
+.bier-tekst { padding: clamp(3rem, 7vw, 6rem) clamp(1.25rem, 5vw, 5rem); max-width: 640px; align-self: center; }
+.bier h2 { color: var(--messing); margin-bottom: 1.3rem; }
+.bier-tekst p { color: #ead9c1; }
+.bier-feiten { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 2rem 0; }
+.bier-feiten div { border-top: 2px solid var(--messing); padding-top: .7rem; }
+.bier-feiten dt { font-family: var(--serif); font-size: 2.3rem; color: var(--schuim); line-height: 1; }
+.bier-feiten dd { margin: .35rem 0 0; font-size: .92rem; color: var(--schuim-zacht); }
+.guinness {
+  font-family: var(--serif); font-size: 1.35rem; line-height: 1.35;
+  color: var(--schuim) !important; margin-top: 1.5rem;
+}
+
+/* Live */
+.live {
+  background: var(--kerkrood); color: var(--schuim);
+  padding: clamp(4rem, 8vw, 6.5rem) clamp(1.25rem, 4vw, 2.5rem);
+}
+.live > * { max-width: var(--breed); margin-left: auto; margin-right: auto; }
+.live h2 { margin-bottom: .8rem; }
+.live-intro { font-size: 1.15rem; color: #f2dccb; }
+.live-lijst { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 2.4rem; margin-bottom: 2.4rem; }
+.live-lijst li { border-left: 3px solid var(--messing); padding-left: 1.2rem; }
+.live-lijst h3 { font-size: 1.45rem; margin-bottom: .4rem; }
+.live-lijst p { margin: 0; color: #f2dccb; }
+.live-volg a { color: var(--schuim); font-weight: 700; text-decoration-color: var(--messing); text-underline-offset: 3px; }
+
+/* Bezoek */
+.bezoek {
+  display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2rem, 5vw, 4.5rem);
+  max-width: var(--breed); margin: 0 auto; padding: clamp(4rem, 8vw, 6.5rem) clamp(1.25rem, 4vw, 2.5rem);
+}
+.bezoek h2 { color: var(--ossenbloed); margin-bottom: 1.6rem; }
+.blok { margin-bottom: 1.6rem; }
+.blok h3 { font-size: 1.15rem; color: var(--kerkrood); margin-bottom: .4rem; }
+.blok p { margin: 0 0 .4rem; }
+.blok a { font-weight: 700; color: var(--stout); }
+.tijden { border-collapse: collapse; width: 100%; max-width: 26rem; }
+.tijden th, .tijden td { text-align: left; padding: .35rem 0; border-bottom: 1px solid var(--schuim-zacht); font-weight: 400; }
+.tijden td { text-align: right; font-weight: 700; }
+.kaartje { min-height: 420px; border-radius: 2px; overflow: hidden; border: 6px solid #fff; box-shadow: 0 0 0 1px var(--schuim-zacht); }
+.kaartje iframe { width: 100%; height: 100%; min-height: 420px; border: 0; display: block; }
+
+/* Voet */
+.voet { background: var(--stout); color: var(--schuim-zacht); text-align: center; padding: 3rem 1.25rem 3.5rem; }
+.voet-naam { font-family: var(--serif); font-size: 1.8rem; color: var(--schuim); margin-bottom: .5rem; }
+.voet a { color: var(--schuim); }
+.voet-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.4rem; }
+
+
+.ribbon {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 100;
+  background: var(--stout); color: var(--schuim); text-align: center;
+  font: 500 13px/34px var(--sans); height: 34px; border-top: 2px solid var(--messing);
+}
+
+/* Eén binnenkomst-moment */
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1, .hero-lead, .hero-knoppen, .hero-sinds, .hero-open { animation: op .9s cubic-bezier(.2, .7, .2, 1) both; }
+  .hero-sinds { animation-delay: .05s; }
+  .hero h1 { animation-delay: .15s; }
+  .hero-lead { animation-delay: .3s; }
+  .hero-knoppen { animation-delay: .42s; }
+  .hero-open { animation-delay: .52s; }
+  .hero-foto img { animation: zak 1.6s ease-out both; }
+  @keyframes op { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes zak { from { transform: scale(1.06); } to { transform: none; } }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+@media (max-width: 980px) {
+  .nav { display: none; }
+  .top-bel { margin-left: auto; }
+  .gerechten, .burger-lijst .gerechten { grid-template-columns: 1fr; }
+  .paneel-burgers { grid-template-columns: 1fr; gap: 2rem; }
+  .burger-beeld { max-height: 340px; }
+  .burger-beeld img { object-position: 85% 40%; }
+}
+@media (max-width: 820px) {
+  .hero { grid-template-columns: 1fr; min-height: 0; }
+  .hero-foto { order: 1; height: 40vh; min-height: 260px; }
+  .hero-foto img { object-position: 45% 70%; }
+  .hero-tekst { order: 2; justify-self: stretch; padding-top: 1.8rem; padding-bottom: 3rem; }
+  .verhaal, .bier, .bezoek { grid-template-columns: 1fr; }
+  .verhaal-foto img { box-shadow: 9px 9px 0 var(--kerkrood); }
+  .bier-foto { min-height: 280px; height: 300px; }
+  .kaart-kop { grid-template-columns: 1fr; }
+  .live-lijst { grid-template-columns: 1fr; gap: 1.4rem; }
+  .kaartje, .kaartje iframe { min-height: 320px; }
+}
+@media (max-width: 520px) {
+  .top { padding: .7rem 1rem; }
+  .top-bel { padding: .45rem .8rem; font-size: .92rem; }
+  .hero h1 { font-size: 4.2rem; margin-bottom: 1.1rem; }
+  .knop { width: 100%; text-align: center; }
+  .bier-feiten { grid-template-columns: 1fr 1fr 1fr; gap: .7rem; }
+  .bier-feiten dt { font-size: 1.8rem; }
+  .ribbon { font-size: 12px; }
+}
