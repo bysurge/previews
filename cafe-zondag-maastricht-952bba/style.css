@@ -1,0 +1,137 @@
+:root{
+  --munt:#A9D8BC;     /* muur van het schilderij */
+  --munt-licht:#DCEFE3;
+  --fles:#234E43;     /* diep groen */
+  --mok:#C9677A;      /* de roze mok */
+  --tafel:#7B5D4F;    /* houten tafeltje */
+  --papier:#EEECE6;
+  --inkt:#161616;
+  --kop:"Josefin Sans", system-ui, sans-serif;
+  --tekst:"Karla", system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--papier);color:var(--inkt);font:17px/1.6 var(--tekst)}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--fles)}
+h1,h2,h3{font-family:var(--kop);font-weight:600;line-height:1.1;margin:0 0 .5em}
+h2{font-size:clamp(2rem,4.6vw,3.1rem);letter-spacing:-.01em}
+h3{font-size:1.35rem}
+p{margin:0 0 1em}
+:focus-visible{outline:3px solid var(--mok);outline-offset:3px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+
+/* inktlijn: net niet recht, zoals de tekening */
+.inkt{border:2px solid var(--inkt);border-radius:3px 7px 4px 8px/7px 3px 8px 4px}
+
+.kop{position:sticky;top:0;z-index:20;background:var(--papier);border-bottom:2px solid var(--inkt)}
+.kop .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:16px}
+.kop .logo img{height:30px;width:auto}
+.nav{display:flex;gap:24px;align-items:center}
+.nav a{text-decoration:none;color:var(--inkt);font:600 1rem var(--kop);padding-top:3px}
+.nav a:hover{color:var(--mok)}
+.menuknop{display:none;background:none;border:2px solid var(--inkt);border-radius:4px;font:600 .95rem var(--kop);padding:8px 14px 6px;cursor:pointer;color:var(--inkt)}
+@media (max-width:820px){
+  .menuknop{display:block}
+  .nav{display:none;position:fixed;inset:62px 0 auto 0;background:var(--papier);flex-direction:column;align-items:flex-start;padding:8px 22px 22px;gap:0;border-bottom:2px solid var(--inkt)}
+  .nav.open{display:flex}
+  .nav a{padding:13px 0;width:100%;border-bottom:1px solid #cfccc3;font-size:1.1rem}
+}
+.knop{display:inline-flex;align-items:center;gap:8px;padding:13px 22px 11px;background:var(--inkt);color:var(--papier);text-decoration:none;font:600 1.02rem var(--kop);border:2px solid var(--inkt);border-radius:3px 7px 4px 8px/7px 3px 8px 4px;cursor:pointer}
+.knop:hover{background:var(--fles);border-color:var(--fles)}
+.knop.licht{background:transparent;color:var(--inkt)}
+.knop.licht:hover{background:var(--inkt);color:var(--papier)}
+
+/* hero */
+.hero{background:var(--munt);border-bottom:2px solid var(--inkt);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr minmax(300px,460px);gap:56px;align-items:center;padding-top:56px;padding-bottom:56px}
+.hero h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hero .logo-groot{width:100%;max-width:560px;border:2px solid var(--inkt);background:#fff}
+.hero .tagline{font:500 clamp(1.15rem,2.4vw,1.5rem)/1.35 var(--kop);margin:28px 0 8px;max-width:30ch}
+.hero .sub{font-size:1.08rem;max-width:44ch;color:#1f3a33}
+.hero .knoppen{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.nu{display:inline-flex;gap:10px;align-items:center;margin-top:26px;font-weight:700;background:var(--papier);padding:8px 14px 7px;border:2px solid var(--inkt);border-radius:999px;font-size:.95rem}
+.nu::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--mok);border:1.5px solid var(--inkt)}
+.schilderij{margin:0;transform:rotate(1.6deg);background:#fff;padding:12px 12px 14px;border:2px solid var(--inkt);box-shadow:8px 8px 0 var(--fles)}
+.schilderij img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.schilderij figcaption{font:500 .85rem var(--kop);margin-top:10px;text-align:center}
+@media (max-width:820px){
+  .hero .wrap{grid-template-columns:1fr;gap:34px;padding-top:30px}
+  .schilderij{max-width:300px;margin:0 auto;order:-1}
+  .schilderij img{aspect-ratio:4/4}
+}
+
+section{padding:84px 0}
+@media (max-width:820px){section{padding:60px 0}}
+.intro{max-width:60ch;margin-bottom:36px}
+.intro p{font-size:1.1rem;color:#3c3c3a}
+
+/* over */
+.over{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
+@media (max-width:820px){.over{grid-template-columns:1fr;gap:30px}}
+.beloftes{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.beloftes li{background:#fff;padding:18px 20px 16px}
+.beloftes b{display:block;font:600 1.15rem var(--kop);margin-bottom:2px}
+.quote{margin:30px 0 0;padding:22px 24px 18px;background:var(--mok);color:#fff;font:600 1.3rem/1.3 var(--kop)}
+.quote cite{display:block;font:500 .9rem var(--tekst);margin-top:8px;font-style:normal;opacity:.9}
+.leveranciers{font-size:.98rem;color:#3c3c3a}
+
+/* kaart */
+.kaart{background:var(--fles);color:#eef3ee;border-top:2px solid var(--inkt);border-bottom:2px solid var(--inkt)}
+.kaart h2{color:#fff}
+.kaart .intro p{color:#cfe1d6}
+.tabs{display:flex;flex-wrap:wrap;gap:0;margin-bottom:36px}
+.tabs button{font:600 1.02rem var(--kop);padding:13px 18px 10px;background:var(--papier);color:var(--inkt);border:2px solid var(--inkt);margin:0 -2px -2px 0;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--mok);color:#fff}
+.tabs button:hover{background:var(--munt-licht)}
+.tabs button[aria-selected="true"]:hover{background:var(--mok)}
+.paneel[hidden]{display:none}
+.paneel .tijd{font:600 1.05rem var(--kop);color:var(--munt);margin-bottom:24px}
+.groepen{columns:2;column-gap:56px}
+@media (max-width:860px){.groepen{columns:1}}
+.groep{break-inside:avoid;margin-bottom:36px}
+.groep h3{color:var(--munt);margin-bottom:.2em}
+.groep .noot{font-size:.94rem;color:#b9cfc2;margin:0 0 10px}
+.items{list-style:none;margin:0;padding:0}
+.items li{display:flex;justify-content:space-between;gap:18px;align-items:baseline;padding:9px 0;border-bottom:1px dashed #4f7468}
+.items .n{max-width:46ch}
+.items .n small{display:block;color:#b9cfc2;font-size:.9rem}
+.items .p{white-space:nowrap;font-weight:700;color:#fff;font-variant-numeric:tabular-nums;text-align:right}
+.items .p small{display:block;font-weight:400;color:#b9cfc2;font-size:.8rem}
+.kaart .voet{margin-top:6px;color:#cfe1d6;font-size:.95rem}
+.kaart .voet a{color:var(--munt)}
+
+/* open */
+.open-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+@media (max-width:820px){.open-grid{grid-template-columns:1fr}}
+.tijden{background:#fff;padding:26px 26px 18px}
+.tijden table{width:100%;border-collapse:collapse;font-size:1.05rem}
+.tijden th,.tijden td{text-align:left;padding:12px 0;border-bottom:1px solid #dcd9d1;vertical-align:top}
+.tijden td{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.geenres{margin-top:22px;background:var(--munt);padding:20px 22px 14px}
+.geenres p{margin:0 0 6px}
+.geenres p:first-child{font:600 1.2rem var(--kop)}
+
+/* feestjes */
+.feest{background:var(--munt-licht);border-top:2px solid var(--inkt);border-bottom:2px solid var(--inkt)}
+.feest-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+@media (max-width:820px){.feest-grid{grid-template-columns:1fr}}
+.kaartje{background:#fff;padding:24px 24px 20px}
+.kaartje h3{margin-bottom:.35em}
+form{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+form input{flex:1 1 220px;font:1rem var(--tekst);padding:12px 14px;border:2px solid var(--inkt);border-radius:3px;background:var(--papier)}
+.formbericht{margin-top:10px;font-weight:700;color:var(--fles)}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px}
+.contact-grid iframe{width:100%;min-height:380px;height:100%;border:2px solid var(--inkt);border-radius:3px}
+.adres{font-size:1.15rem;line-height:1.75}
+.pand{max-width:240px;margin-top:22px;border:2px solid var(--inkt)}
+@media (max-width:820px){.contact-grid{grid-template-columns:1fr}}
+
+.voet-site{background:var(--inkt);color:#cfccc3;padding:34px 0 90px;font-size:.92rem}
+.voet-site .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 30px}
+.voet-site a{color:var(--munt)}
+.ribbon{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:50;background:var(--inkt);color:var(--papier);font:600 .8rem var(--tekst);padding:8px 16px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+@media (max-width:600px){.ribbon{font-size:.72rem}}
