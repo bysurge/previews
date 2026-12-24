@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Café De Plaats Montfoort, bruine kroeg sinds 1931</title>
+<meta name="description" content="Café De Plaats in Montfoort: bruine kroeg en familiebedrijf sinds 1931. Koffie, lunch en borrel, zeven dagen per week. Terras, biljart, darten en klaverjassen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --baksteen:#8b3a28;   /* metselwerk van de trapgevel */
+  --eik:#3a2618;        /* bruine kroeg */
+  --laken:#1f4d3b;      /* biljartlaken */
+  --laken-diep:#163a2c;
+  --geel:#e2b33c;       /* gele biljartbal, bier */
+  --rood:#b5202e;       /* rode biljartbal */
+  --papier:#f7f3ee;
+  --zand:#ece2d6;
+  --grijs:#6d5f55;
+  --serif:'Bodoni Moda', Didot, Georgia, serif;
+  --sans:'Mulish', system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--papier);color:var(--eik);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;padding-bottom:34px}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--geel);outline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.05;margin:0}
+h2{font-size:clamp(2.1rem,4.4vw,3.3rem);letter-spacing:-.01em}
+h3{font-size:1.4rem;font-weight:500}
+p{margin:0 0 1em;max-width:62ch}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+section{padding:100px 0}
+.lead{font-size:1.12rem;color:var(--grijs)}
+
+/* header */
+.top{position:sticky;top:0;z-index:30;background:rgba(247,243,238,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(58,38,24,.1)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.merk{font:italic 500 1.45rem/1 var(--serif);text-decoration:none;color:var(--baksteen)}
+.nav{display:flex;gap:24px;align-items:center}
+.nav a{text-decoration:none;font-weight:600;font-size:.93rem}
+.nav a:hover{color:var(--baksteen)}
+.nav .bel{background:var(--baksteen);color:#fff;padding:9px 18px;border-radius:999px}
+.nav .bel:hover{color:#fff;background:#6f2d1f}
+.burger{display:none;background:var(--eik);border:0;width:46px;height:46px;border-radius:10px;cursor:pointer}
+.burger span{display:block;width:20px;height:2px;background:#fff;margin:4px auto}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;min-height:calc(100vh - 68px);max-height:860px;background:var(--baksteen);color:#fff}
+.hero-tekst{padding:70px 6vw 60px max(20px,calc((100vw - 1180px)/2));display:flex;flex-direction:column;justify-content:center}
+.hero .sinds{font:italic 500 1.25rem/1.2 var(--serif);color:var(--zand);margin:0 0 18px}
+.hero h1{font-size:clamp(3.4rem,8.4vw,7.2rem);font-weight:700;letter-spacing:-.02em;line-height:.92}
+.hero h1 span{display:block;font-weight:500;font-style:italic;font-size:.42em;letter-spacing:0;margin-top:14px;color:var(--zand)}
+.hero .zin{font-size:1.15rem;max-width:30ch;margin:30px 0 34px;color:#f6e9df}
+.knoppen{display:flex;flex-wrap:wrap;gap:12px}
+.knop{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 24px;border-radius:999px;font-weight:700;text-decoration:none;font-size:.98rem;border:2px solid transparent;transition:background .2s,color .2s,border-color .2s}
+.knop.geel{background:var(--geel);color:var(--eik)}
+.knop.geel:hover{background:#f0c552}
+.knop.lijn{border-color:rgba(255,255,255,.55);color:#fff}
+.knop.lijn:hover{background:#fff;color:var(--baksteen)}
+.knop.bruin{background:var(--baksteen);color:#fff}
+.knop.bruin:hover{background:#6f2d1f}
+.knop.groen{background:var(--laken);color:#fff}
+.knop.groen:hover{background:var(--laken-diep)}
+.hero-foto{position:relative;overflow:hidden}
+.hero-foto img{width:100%;height:100%;object-fit:cover;object-position:40% 60%;animation:in 1.4s ease-out both}
+@keyframes in{from{transform:scale(1.06);opacity:.4}to{transform:none;opacity:1}}
+.vandaag-kaart{position:absolute;left:24px;bottom:24px;background:var(--papier);color:var(--eik);border-radius:12px;padding:14px 20px;box-shadow:0 14px 40px rgba(0,0,0,.25);font-size:.95rem}
+.vandaag-kaart b{display:block;font:700 1.2rem/1.2 var(--serif);color:var(--baksteen)}
+
+/* welkom */
+.welkom{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:start}
+.welkom .groot{font:500 clamp(1.4rem,2.4vw,1.8rem)/1.4 var(--serif);color:var(--eik);max-width:28ch}
+.seizoen{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px}
+.seizoen div{background:#fff;border-radius:12px;padding:22px 22px 18px;border:1px solid rgba(58,38,24,.1)}
+.seizoen h3{font-size:1.25rem;margin-bottom:8px;color:var(--baksteen)}
+.seizoen p{font-size:.98rem;margin:0;color:var(--grijs)}
+
+/* lunch */
+.lunch{background:var(--zand)}
+.lunch-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;align-items:stretch}
+.lunch-tekst{grid-column:span 1;display:flex;flex-direction:column;justify-content:center}
+.lunch-tekst h2{margin-bottom:22px}
+.lunch figure{margin:0;border-radius:14px;overflow:hidden;min-height:380px}
+.lunch figure img{width:100%;height:100%;object-fit:cover}
+
+/* menukaart */
+.kaart{background:var(--laken);color:#f4efe6;position:relative;overflow:hidden}
+.kaart::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(255,255,255,.07),transparent 65%);pointer-events:none}
+.kaart .wrap{position:relative}
+.kaart-kop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px}
+.kaart h2{color:#fff}
+.kaart .lead{color:#c9d8cf;margin:14px 0 0}
+.ballen{display:flex;gap:10px}
+.ballen i{width:34px;height:34px;border-radius:50%;display:block;box-shadow:inset -5px -6px 10px rgba(0,0,0,.25),inset 4px 4px 8px rgba(255,255,255,.35)}
+.ballen i:nth-child(1){background:#f6f1e6}.ballen i:nth-child(2){background:var(--geel)}.ballen i:nth-child(3){background:var(--rood)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:34px}
+.tabs button{font:700 .95rem var(--sans);background:transparent;color:#e7efe9;border:2px solid rgba(231,239,233,.3);border-radius:999px;padding:10px 18px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.tabs button:hover{border-color:#e7efe9}
+.tabs button[aria-selected="true"]{background:var(--geel);border-color:var(--geel);color:var(--eik)}
+.paneel{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px 46px}
+.paneel[hidden]{display:none}
+.groep h3{color:var(--geel);font-size:1.4rem;margin:0 0 10px;font-style:italic}
+.groep ul{list-style:none;padding:0;margin:0}
+.groep li{padding:9px 0;border-bottom:1px solid rgba(231,239,233,.16);font-size:1.02rem}
+.groep li small{display:block;color:#b7cabe;font-size:.86rem;margin-top:2px}
+.groep .noot{font-size:.9rem;color:#c9d8cf;margin:14px 0 0;font-style:italic}
+
+/* biljart */
+.spel-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:center}
+.spel h2{margin-bottom:22px}
+.datum{display:inline-flex;align-items:center;gap:14px;background:#fff;border:1px solid rgba(58,38,24,.12);border-radius:12px;padding:14px 20px;margin:6px 0 24px}
+.datum b{font:700 1.6rem/1 var(--serif);color:var(--baksteen)}
+.datum span{font-size:.95rem;color:var(--grijs);line-height:1.35}
+.spellen{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:36px}
+.spellen div{background:var(--laken);color:#fff;border-radius:12px;padding:20px 18px}
+.spellen h3{font-size:1.25rem;color:var(--geel);margin-bottom:6px}
+.spellen p{margin:0;font-size:.93rem;color:#d6e3db}
+.spel-foto{border-radius:14px;overflow:hidden;aspect-ratio:4/5}
+.spel-foto img{width:100%;height:100%;object-fit:cover}
+
+/* feesten + werken */
+.feest{background:var(--eik);color:#f3e9df}
+.feest-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.blok{border-radius:16px;padding:44px 40px}
+.blok.feesten{background:var(--baksteen)}
+.blok.werken{background:#4a3222;border:1px solid rgba(255,255,255,.08)}
+.blok h2{color:#fff;font-size:clamp(1.9rem,3.4vw,2.6rem);margin-bottom:18px}
+.blok p{color:#f0e2d7}
+.blok ul{padding-left:20px;margin:0 0 22px}
+.blok li{margin:4px 0}
+.blok .knoppen{margin-top:24px}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.tijden{background:#fff;border-radius:16px;padding:32px 32px 26px;border:1px solid rgba(58,38,24,.12)}
+.tijden h3{font-size:1.7rem;color:var(--baksteen);margin-bottom:12px;font-weight:700}
+.tijden table{width:100%;border-collapse:collapse;font-size:1.02rem}
+.tijden td{padding:10px 2px;border-bottom:1px dotted rgba(58,38,24,.25)}
+.tijden tr:last-child td{border-bottom:0}
+.tijden td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.tijden tr.vandaag td{font-weight:700;color:var(--laken)}
+.tijden tr.vandaag td:first-child::after{content:"vandaag";margin-left:10px;font:700 .72rem/1 var(--sans);background:var(--geel);color:var(--eik);padding:4px 8px;border-radius:99px;vertical-align:2px}
+.tijden .let{font-size:.9rem;color:var(--grijs);margin:14px 0 0}
+.adres{font:500 1.45rem/1.4 var(--serif);margin:18px 0 22px}
+.lijst{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:10px}
+.lijst a{font-weight:600;text-decoration:none}
+.lijst a:hover{text-decoration:underline;color:var(--baksteen)}
+.map{margin-top:56px;border-radius:14px;overflow:hidden;height:360px;border:1px solid rgba(58,38,24,.12)}
+.map iframe{width:100%;height:100%;border:0;display:block}
+
+footer{background:var(--laken-diep);color:#c4d4ca;padding:48px 0 60px;font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
+footer b{font:italic 500 1.3rem var(--serif);color:#fff}
+.ribbon{position:fixed;left:0;right:0;bottom:0;z-index:100;height:34px;background:var(--eik);color:var(--papier);text-align:center;font:600 13px/34px var(--sans);border-top:2px solid var(--geel)}
+
+@media (max-width:960px){
+  body{font-size:16px}
+  .nav{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--papier);padding:8px 20px 18px;border-bottom:1px solid rgba(58,38,24,.12);box-shadow:0 20px 40px rgba(0,0,0,.12)}
+  .nav.open{display:flex}
+  .nav a{padding:13px 0;border-bottom:1px solid rgba(58,38,24,.08)}
+  .nav .bel{text-align:center;margin-top:12px;border:0}
+  .burger{display:block}
+  .hero{grid-template-columns:1fr;max-height:none;min-height:0}
+  .hero-foto{order:-1;height:38vh;min-height:270px}
+  .vandaag-kaart{left:14px;bottom:14px;padding:10px 16px;font-size:.88rem}
+  .vandaag-kaart b{font-size:1.05rem}
+  .hero-tekst{padding:30px 22px 44px}
+  .hero h1{font-size:clamp(3.2rem,15vw,4.6rem)}
+  .hero .zin{margin:22px 0 26px}
+  .knoppen .knop{flex:1 1 140px}
+  section{padding:70px 0}
+  .welkom,.spel-grid,.feest-grid,.contact-grid{grid-template-columns:1fr;gap:40px}
+  .seizoen{grid-template-columns:1fr}
+  .lunch-grid{grid-template-columns:1fr 1fr}
+  .lunch-tekst{grid-column:span 2}
+  .lunch figure{min-height:200px;aspect-ratio:1}
+  .spellen{grid-template-columns:1fr}
+  .spel-foto{aspect-ratio:16/10}
+  .blok{padding:32px 24px}
+  .tijden{padding:24px 20px 20px}
+  .map{height:280px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding:0 20px 6px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:0 0 auto}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="merk" href="#top">Café De Plaats</a>
+    <button class="burger" aria-label="Menu openen" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+    <nav class="nav" id="nav">
+      <a href="#welkom">Welkom</a>
+      <a href="#lunch">Lunch</a>
+      <a href="#menukaart">Menukaart</a>
+      <a href="#biljarten">Biljarten &amp; darten</a>
+      <a href="#feesten">Feesten</a>
+      <a href="#contact">Contact</a>
+      <a class="bel" href="tel:+31630212314">Bel 06-30212314</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="hero-tekst">
+    <p class="sinds">Bruine kroeg in Montfoort, sinds 1931</p>
+    <h1>De Plaats<span>café aan De Plaats 2</span></h1>
+    <p class="zin">Zeven dagen per week open voor koffie, lunch en borrel. Midden in het Groene Hart.</p>
+    <div class="knoppen">
+      <a class="knop geel" href="#menukaart">Bekijk de kaart</a>
+      <a class="knop lijn" href="#contact">Openingstijden &amp; route</a>
+    </div>
+  </div>
+  <div class="hero-foto">
+    <img src="img/eigen-gevel-terras.jpg" alt="De trapgevel van Café De Plaats in Montfoort met het terras en tulpen op de voorgrond">
+    <div class="vandaag-kaart"><b id="vandaag-tijd">Vandaag open vanaf 11.30</b><span id="vandaag-label">zeven dagen per week open</span></div>
+  </div>
+</div>
+
+<section id="welkom">
+  <div class="wrap welkom">
+    <div>
+      <h2>Welkom in de kroeg</h2>
+    </div>
+    <div>
+      <p class="groot">Onze bruine kroeg bestaat al sinds 1931 en is een echt familiebedrijf.</p>
+      <p>De afgelopen vijf jaar is de nieuwe generatie aan de slag gegaan, maar de authentieke sfeer is gebleven. We zijn trots op onze plek in Montfoort, een stad vol geschiedenis in het hart van het Groene Hart. Perfect voor een gezellige borrel, en centraal gelegen aan de mooiste fietsroutes rondom het café.</p>
+      <p>Of je nu komt voor een lunch, een borrel of een potje biljart of darten: bij ons is altijd wat te beleven.</p>
+      <div class="seizoen">
+        <div><h3>In de zomer</h3><p>Genieten op ons grote, zonnige terras.</p></div>
+        <div><h3>In de winter</h3><p>De ideale plek om op te warmen met een lekker drankje.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="lunch" class="lunch">
+  <div class="wrap lunch-grid">
+    <div class="lunch-tekst">
+      <h2>Koffie, taart en lunch na de fietstocht</h2>
+      <p>Midden tussen de fietsroutes van het Groene Hart kom je bij ons even tot rust. Met een kop koffie en een stukje taart van de lokale banketbakker, of een smakelijke lunch.</p>
+      <div class="knoppen"><a class="knop bruin" href="#menukaart">Naar de lunchkaart</a></div>
+    </div>
+    <figure><img src="img/stock-cappuccino.jpg" alt="" loading="lazy"></figure>
+    <figure><img src="img/stock-tosti.webp" alt="" loading="lazy"></figure>
+  </div>
+</section>
+
+<section id="menukaart" class="kaart">
+  <div class="wrap">
+    <div class="kaart-kop">
+      <div>
+        <h2>Menukaart</h2>
+        <p class="lead">Van koffie met appeltaart tot een borrelplank en een speciaalbiertje.</p>
+      </div>
+      <div class="ballen" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Onderdelen van de kaart">
+      <button role="tab" id="t-koffie" aria-controls="p-koffie" aria-selected="true">Koffie &amp; gebak</button>
+      <button role="tab" id="t-lunch" aria-controls="p-lunch" aria-selected="false" tabindex="-1">Lunch</button>
+      <button role="tab" id="t-borrel" aria-controls="p-borrel" aria-selected="false" tabindex="-1">Borrelhapjes</button>
+      <button role="tab" id="t-bier" aria-controls="p-bier" aria-selected="false" tabindex="-1">Bier</button>
+      <button role="tab" id="t-fris" aria-controls="p-fris" aria-selected="false" tabindex="-1">Frisdrank</button>
+      <button role="tab" id="t-wijn" aria-controls="p-wijn" aria-selected="false" tabindex="-1">Wijn</button>
+      <button role="tab" id="t-gin" aria-controls="p-gin" aria-selected="false" tabindex="-1">G&amp;T &amp; cocktails</button>
+    </div>
+
+    <div class="paneel" role="tabpanel" id="p-koffie" aria-labelledby="t-koffie">
+      <div class="groep"><h3>Warme dranken</h3><ul>
+        <li>Koffie</li><li>Koffie decafeïne</li><li>Cappuccino</li><li>Latte macchiato</li><li>Espresso</li><li>Dubbele espresso</li><li>Warme chocolademelk<small>met slagroom</small></li></ul></div>
+      <div class="groep"><h3>Thee &amp; vers</h3><ul>
+        <li>Thee</li><li>Verse gemberthee</li><li>Verse muntthee</li><li>Verse jus d'orange</li></ul></div>
+      <div class="groep"><h3>Gebak</h3><ul>
+        <li>Appeltaart van de bakker<small>met slagroom</small></li><li>Cheesecake</li></ul></div>
+    </div>
+
+    <div class="paneel" role="tabpanel" id="p-lunch" aria-labelledby="t-lunch" hidden>
+      <div class="groep"><h3>Oerbrood</h3><ul>
+        <li>Oerbrood met gehaktbal</li><li>Oerbrood met kroketten van Dobben</li></ul></div>
+      <div class="groep"><h3>Tosti's</h3><ul>
+        <li>Tosti ham en kaas</li><li>Tosti Hawaï</li><li>Tosti caprese</li><li>Tosti salami</li></ul>
+        <p class="noot">Alle tosti's zijn royaal belegd. Maak zelf je keuze uit wit- of bruinbrood.</p></div>
+      <div class="groep"><h3>Warm</h3><ul>
+        <li>Uitsmijter ham of kaas</li><li>Uitsmijter ham en kaas</li><li>Friet met Zaanse mayo</li></ul></div>
+    </div>
+
+    <div class="paneel" role="tabpanel" id="p-borrel" aria-labelledby="t-borrel" hidden>
+      <div class="groep"><h3>Warm</h3><ul>
+        <li>Bittergarnituur mix</li><li>Bitterballen<small>8 stuks</small></li><li>Vlammetjes<small>8 stuks</small></li><li>Kaasstengels<small>8 stuks</small></li><li>Popcorn chicken</li><li>Friet met Zaanse mayo</li></ul></div>
+      <div class="groep"><h3>Koud &amp; knabbels</h3><ul>
+        <li>Oude kaas</li><li>Jonge kaas</li><li>Ossenworst</li><li>Notenmix</li><li>Patato dippers</li><li>Bugles nacho's</li></ul></div>
+      <div class="groep"><h3>Om te delen</h3><ul>
+        <li>Borrelplank</li><li>De Plaats Deluxe<small>oude kaas, jonge kaas, ossenworst, kaasstengels, bitterballen en nootjes</small></li></ul></div>
+    </div>
+
+    <div class="paneel" role="tabpanel" id="p-bier" aria-labelledby="t-bier" hidden>
+      <div class="groep"><h3>Van de tap</h3><ul>
+        <li>Amstel</li><li>Heineken</li><li>Brand Weizen</li><li>Affligem Blond</li><li>Amstel Rosé bier</li></ul></div>
+      <div class="groep"><h3>Speciaalbier</h3><ul>
+        <li>Affligem Dubbel</li><li>Affligem Tripel</li><li>Brand IPA</li><li>Brand Lentebock</li><li>Texels Skuumkoppe</li><li>Texels Skille Wit</li><li>Texels Springtij</li><li>Texels Bock</li><li>Mannenliefde</li></ul></div>
+      <div class="groep"><h3>&nbsp;</h3><ul>
+        <li>Brugse Zot Blond</li><li>La Chouffe Blond</li><li>Vedett Extra White</li><li>Amstel Radler</li><li>Desperados</li><li>Corona</li><li>Apple Bandit</li><li>Liefmans</li></ul></div>
+      <div class="groep"><h3>0.0</h3><ul>
+        <li>Heineken 0.0</li><li>Affligem Blond 0.0</li><li>Amstel Radler 0.0</li><li>Brand Weizen 0.0</li><li>Liefmans 0.0</li><li>Nona June G&amp;T 0.0%</li></ul></div>
+    </div>
+
+    <div class="paneel" role="tabpanel" id="p-fris" aria-labelledby="t-fris" hidden>
+      <div class="groep"><h3>Frisdrank</h3><ul>
+        <li>Pepsi</li><li>Pepsi Max</li><li>Sisi, 7-up of cassis</li><li>Tonic of bitter lemon</li><li>Ginger ale</li><li>Lipton ice tea</li><li>Lipton ice tea green</li><li>Rivella</li></ul></div>
+      <div class="groep"><h3>&nbsp;</h3><ul>
+        <li>Appelsap</li><li>Jus d'orange</li><li>Chocomel of Fristi</li><li>Sourcy blauw of rood</li><li>Fever-Tree Elderflower</li><li>Fever-Tree Indian Tonic</li></ul></div>
+    </div>
+
+    <div class="paneel" role="tabpanel" id="p-wijn" aria-labelledby="t-wijn" hidden>
+      <div class="groep"><h3>Wit</h3><ul>
+        <li>Pasqua Chardonnay</li><li>Arbos Pinot Grigio</li><li>Touraine Sauvignon Blanc</li><li>François Lurton Verdejo</li><li>Winzerkrone</li></ul></div>
+      <div class="groep"><h3>Rosé</h3><ul>
+        <li>Pasqua</li><li>Chou Chou</li><li>AIX</li></ul></div>
+      <div class="groep"><h3>Rood</h3><ul>
+        <li>Pasqua Sangiovese</li><li>Monterre Merlot</li></ul></div>
+      <div class="groep"><h3>Bubbels</h3><ul>
+        <li>Prosecco Follador Frizz</li></ul></div>
+    </div>
+
+    <div class="paneel" role="tabpanel" id="p-gin" aria-labelledby="t-gin" hidden>
+      <div class="groep"><h3>Gin-tonic</h3><ul>
+        <li>Bombay Sapphire</li><li>Gordon's London Dry</li><li>Gordon's London Pink</li><li>Hendrick's<small>met Fever-Tree</small></li><li>Bobby's<small>met Fever-Tree</small></li></ul></div>
+      <div class="groep"><h3>Cocktails</h3><ul>
+        <li>Long Island Ice Tea</li><li>Sex on the Beach</li><li>Aperol Spritz</li><li>Pornstar Martini</li><li>Mixdranken De Plaats</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="biljarten">
+  <div class="wrap spel-grid">
+    <div class="spel">
+      <h2>Biljarten, darten en klaverjassen</h2>
+      <div class="datum"><b>1956</b><span>Biljartvereniging De Plaats<br>opgericht op 17 juni 1956</span></div>
+      <p>Sindsdien is het een plek waar jong en oud samenkomen voor een gezellige en sportieve tijd. Met ongeveer dertig leden is de sfeer altijd warm. Of je nu een doorgewinterde biljarter bent of gewoon een gezellige avond wilt: je bent welkom.</p>
+      <p>De competities zijn op doordeweekse avonden, en je bent van harte uitgenodigd om een keer te komen kijken. Lid worden? Neem contact op met het café, dan brengen we je in contact met het bestuur van de vereniging.</p>
+      <div class="spellen">
+        <div><h3>Biljarten</h3><p>Competitie op doordeweekse avonden.</p></div>
+        <div><h3>Darten</h3><p>Meld je aan voor de woensdagavondcompetitie.</p></div>
+        <div><h3>Klaverjassen</h3><p>Ook aan de kaarttafel ben je welkom.</p></div>
+      </div>
+    </div>
+    <div class="spel-foto"><img src="img/stock-darts.jpg" alt="" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="feesten" class="feest">
+  <div class="wrap feest-grid">
+    <div class="blok feesten">
+      <h2>Feesten en bijeenkomsten</h2>
+      <p>Voor een klein feestje of een grotere gelegenheid: we helpen je graag om er een succes van te maken.</p>
+      <div class="knoppen">
+        <a class="knop geel" href="mailto:info@cafedeplaats.nl?subject=Feest%20of%20bijeenkomst%20bij%20Caf%C3%A9%20De%20Plaats">Mail ons je plannen</a>
+        <a class="knop lijn" href="tel:+31630212314">Bel 06-30212314</a>
+      </div>
+    </div>
+    <div class="blok werken" id="werken">
+      <h2>Werken bij De Plaats</h2>
+      <p>We zoeken horecamedewerkers die het gezellig maken in de kroeg en op het terras.</p>
+      <ul>
+        <li>Barmedewerkers (18+)</li>
+        <li>Terrasmedewerkers (18+)</li>
+        <li>Schoonmaakteam</li>
+        <li>Keuken</li>
+      </ul>
+      <p>Interesse? Mail naar info@cafedeplaats.nl of stuur een app.</p>
+      <div class="knoppen">
+        <a class="knop geel" href="mailto:info@cafedeplaats.nl?subject=Werken%20bij%20Caf%C3%A9%20De%20Plaats">Mail ons</a>
+        <a class="knop lijn" href="https://wa.me/31630212314" target="_blank" rel="noopener">Stuur een app</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="tijden">
+        <h3>Openingstijden</h3>
+        <table><tbody>
+          <tr data-dag="1"><td>Maandag</td><td>11.30 tot sluit</td></tr>
+          <tr data-dag="2"><td>Dinsdag</td><td>11.30 tot sluit</td></tr>
+          <tr data-dag="3"><td>Woensdag</td><td>11.30 tot sluit</td></tr>
+          <tr data-dag="4"><td>Donderdag</td><td>11.30 tot sluit</td></tr>
+          <tr data-dag="5"><td>Vrijdag</td><td>11.30 – 02.00*</td></tr>
+          <tr data-dag="6"><td>Zaterdag</td><td>11.30 – 02.00*</td></tr>
+          <tr data-dag="0"><td>Zondag</td><td>11.30 tot sluit</td></tr>
+        </tbody></table>
+        <p class="let">* In het weekend kun je tot 02.00 uur naar binnen.</p>
+      </div>
+      <div>
+        <h2>Kom langs</h2>
+        <p class="adres">Café De Plaats<br>De Plaats 2<br>3417 EC Montfoort</p>
+        <ul class="lijst">
+          <li>Bellen of appen: <a href="tel:+31630212314">06-30212314</a></li>
+          <li>E-mail: <a href="mailto:info@cafedeplaats.nl">info@cafedeplaats.nl</a></li>
+          <li>Instagram: <a href="https://www.instagram.com/cafedeplaats" target="_blank" rel="noopener">@cafedeplaats</a></li>
+          <li>Facebook: <a href="https://www.facebook.com/cafedeplaats" target="_blank" rel="noopener">facebook.com/cafedeplaats</a></li>
+        </ul>
+        <div class="knoppen">
+          <a class="knop bruin" href="https://www.google.com/maps/dir/?api=1&amp;destination=De%20Plaats%202%2C%203417%20EC%20Montfoort" target="_blank" rel="noopener">Route plannen</a>
+          <a class="knop groen" href="https://wa.me/31630212314" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+    <div class="map">
+      <iframe title="Kaart met de locatie van Café De Plaats, De Plaats 2 in Montfoort" loading="lazy" src="https://maps.google.com/maps?q=De%20Plaats%202%2C%203417%20EC%20Montfoort&amp;z=17&amp;output=embed"></iframe>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Café De Plaats</b><br>De Plaats 2, 3417 EC Montfoort<br>06-30212314</div>
+    <div>Foto van de gevel: Café De Plaats.<br>Overige foto's zijn sfeerbeelden (Unsplash).</div>
+  </div>
+</footer>
+
+<div class="kw-strip" role="note">Voorbeeld door <b>Kievits Webdesign</b><span class="kw-sep">·</span><a href="https://wa.me/31634268481?text=Hoi%20Marco%2C%20ik%20heb%20de%20nieuwe%20website%20voor%20Caf%C3%A9%20de%20Plaats%20gezien." target="_blank" rel="noopener">Interesse? App Marco</a></div>
+<style>.kw-strip{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9999;background:#111;color:#fff;font:500 13px/1.3 system-ui,sans-serif;padding:9px 16px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.3);display:flex;gap:8px;align-items:center}
+.kw-strip b{color:#f0c66b;font-weight:600}.kw-strip a{color:#7ee2a8;font-weight:700;text-decoration:none}.kw-strip a:hover{text-decoration:underline}
+@media (max-width:420px){.kw-strip{font-size:12px;padding:8px 12px}}</style>
+
+<script>
+(function(){
+  var b=document.querySelector('.burger'),n=document.getElementById('nav');
+  b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+  n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false');});});
+  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+  function kies(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});}
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){kies(t);});
+    t.addEventListener('keydown',function(e){var j=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:null;if(j===null)return;var nt=tabs[(j+tabs.length)%tabs.length];kies(nt);nt.focus();});});
+  var d=new Date().getDay(),r=document.querySelector('tr[data-dag="'+d+'"]');
+  if(r){r.classList.add('vandaag');
+    document.getElementById('vandaag-tijd').textContent='Vandaag: '+r.children[1].textContent.replace('*','');
+    document.getElementById('vandaag-label').textContent='zeven dagen per week open';}
+})();
+</script>
+<!-- counter --><script data-goatcounter="https://kievits.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><!-- /counter -->
+</body>
+</html>

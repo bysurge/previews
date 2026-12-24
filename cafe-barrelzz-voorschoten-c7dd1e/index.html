@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Café Barrelzz, het dorpscafé van Voorschoten</title>
+<meta name="description" content="Café Barrelzz aan de Molenlaan in Voorschoten: een echt dorpscafé met bier van de tap, live muziek, bingo, klaverjassen, biljart en pubquiz. Ook Barrelzz & Beds.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Karla:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --mahonie:#2a1710;
+  --mahonie-2:#3a2117;
+  --rood:#a22b2c;
+  --rood-donker:#7e1f21;
+  --messing:#cfa65c;
+  --schuim:#f2e7d3;
+  --papier:#f8f1e4;
+  --inkt:#24150f;
+  --grijs:#6d5a4c;
+  --serif:"Young Serif", Georgia, serif;
+  --sans:"Karla", system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;font-family:var(--sans);font-size:1.0625rem;line-height:1.6;color:var(--inkt);background:var(--papier);padding-bottom:40px}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.12;margin:0}
+h2{font-size:clamp(2rem,4.4vw,3.1rem)}
+h3{font-size:1.45rem}
+p{margin:0 0 1em}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--messing);outline-offset:3px}
+
+/* kop */
+.top{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s, box-shadow .3s}
+.top.vast{background:rgba(42,23,16,.96);box-shadow:0 1px 0 rgba(207,166,92,.25)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
+.merk{font-family:var(--serif);color:var(--schuim);text-decoration:none;font-size:1.35rem;display:flex;align-items:baseline;gap:.35em}
+.merk small{font-family:var(--sans);font-size:.85rem;color:var(--messing);font-style:italic}
+.nav{display:flex;gap:26px;align-items:center}
+.nav a{color:var(--schuim);text-decoration:none;font-size:.98rem}
+.nav a:hover{color:var(--messing)}
+.nav .bel{background:var(--rood);padding:9px 16px;border-radius:999px;font-weight:700}
+.nav .bel:hover{background:var(--rood-donker);color:var(--schuim)}
+.burger{display:none;background:none;border:0;color:var(--schuim);width:44px;height:44px;cursor:pointer;padding:10px}
+.burger span{display:block;height:2px;background:currentColor;margin:5px 0;transition:transform .25s, opacity .25s}
+.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.open .burger span:nth-child(2){opacity:0}
+.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* hero */
+.hero{position:relative;min-height:100svh;color:var(--schuim);display:flex;align-items:flex-end;overflow:hidden;background:var(--mahonie)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 72%;transform:scale(1.06);animation:binnen 2.4s ease-out forwards}
+@keyframes binnen{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,23,16,.82) 0%,rgba(42,23,16,.35) 34%,rgba(42,23,16,.55) 62%,rgba(42,23,16,.95) 100%)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.35fr .8fr;gap:48px;align-items:end;padding:140px 0 70px}
+.hero h1{font-size:clamp(2.6rem,6.6vw,5.4rem);letter-spacing:-.01em;max-width:12ch}
+.hero .lead{font-size:1.2rem;max-width:34em;margin:22px 0 30px;color:#efe1c8}
+.knoppen{display:flex;flex-wrap:wrap;gap:12px}
+.knop{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:700;font-size:1rem;border:2px solid transparent;transition:background .2s, color .2s}
+.knop.rood{background:var(--rood);color:#fff}
+.knop.rood:hover{background:var(--rood-donker)}
+.knop.lijn{border-color:rgba(242,231,211,.6);color:var(--schuim)}
+.knop.lijn:hover{background:var(--schuim);color:var(--inkt)}
+.knop.donker{background:var(--mahonie);color:var(--schuim)}
+.knop.donker:hover{background:var(--rood)}
+
+/* tijdenbord */
+.bord{background:rgba(31,17,11,.88);border:1px solid rgba(207,166,92,.45);border-radius:6px;padding:24px 26px 18px;backdrop-filter:blur(4px);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.bord h2{font-size:1.5rem;color:var(--messing);margin-bottom:4px}
+.bord .nu{font-size:.95rem;color:#e8d8bb;margin:0 0 12px;min-height:1.5em}
+.bord .nu b{color:#fff}
+.tijden{list-style:none;margin:0;padding:0}
+.tijden li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-top:1px dashed rgba(207,166,92,.25);font-variant-numeric:tabular-nums}
+.tijden li.vandaag{color:#fff;font-weight:700}
+.tijden li.vandaag span:first-child::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--rood);margin-right:8px;vertical-align:middle;box-shadow:0 0 0 3px rgba(162,43,44,.35)}
+
+/* secties */
+section{padding:110px 0}
+.intro{max-width:40em}
+.intro p{color:var(--grijs);font-size:1.12rem}
+.kop-rij{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:46px;flex-wrap:wrap}
+
+.cafe{background:var(--papier)}
+.cafe .grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.cafe .tekst h2{margin-bottom:24px}
+.cafe .tekst p{font-size:1.12rem}
+.cafe .foto{position:relative}
+.cafe .foto img{border-radius:4px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.cafe .foto figcaption{position:absolute;left:-26px;bottom:34px;background:var(--rood);color:#fff;padding:14px 20px;font-family:var(--serif);font-size:1.15rem;border-radius:3px;max-width:15em;box-shadow:0 12px 30px rgba(126,31,33,.3)}
+.drie{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:80px;padding-top:44px;border-top:1px solid #dccbb0}
+.drie h3{margin-bottom:10px;color:var(--rood-donker)}
+.drie p{color:var(--grijs);margin:0 0 12px}
+.drie a{font-weight:700;color:var(--inkt);text-decoration-color:var(--messing);text-underline-offset:4px}
+
+/* beleven */
+.beleven{background:var(--mahonie);color:var(--schuim)}
+.beleven .intro p{color:#d9c7a8}
+.lijst{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid rgba(207,166,92,.35);border-bottom:1px solid rgba(207,166,92,.35);margin:10px 0 70px}
+.lijst div{padding:28px 18px 26px;border-right:1px solid rgba(207,166,92,.2)}
+.lijst div:last-child{border-right:0}
+.lijst b{display:block;font-family:var(--serif);font-weight:400;font-size:1.5rem;color:#fff;margin-bottom:6px}
+.lijst span{color:#cdb894;font-size:.98rem}
+.gratis{display:inline-block;background:var(--messing);color:var(--inkt);font-weight:700;padding:8px 16px;border-radius:999px;font-size:.98rem}
+.diner{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+.diner .fotos{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
+.diner .fotos img{width:100%;height:100%;object-fit:cover;border-radius:4px;aspect-ratio:3/4}
+.diner .fotos img:last-child{margin-top:60px;aspect-ratio:3/4}
+.diner h3{font-size:clamp(1.8rem,3.4vw,2.5rem);margin-bottom:18px}
+.diner p{color:#e2d2b6}
+.diner ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+.diner li{padding-left:22px;position:relative}
+.diner li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:2px;background:var(--messing)}
+
+/* kaart */
+.kaart{background:var(--schuim)}
+.kaart .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:start}
+.kaart .fotos{position:sticky;top:96px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.kaart .fotos img{border-radius:4px;aspect-ratio:3/4;object-fit:cover;width:100%}
+.kaart .fotos img:nth-child(2){margin-top:48px}
+.menu{border-top:2px solid var(--inkt)}
+.menu article{padding:30px 0;border-bottom:1px solid #d8c6a8;display:grid;grid-template-columns:200px 1fr;gap:24px}
+.menu h3{color:var(--rood-donker)}
+.menu p{margin:0;color:#4d3b2f}
+.menu .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.menu .tags span{background:var(--papier);border:1px solid #d8c6a8;border-radius:999px;padding:3px 12px;font-size:.9rem;color:var(--inkt)}
+.kaart .noot{margin-top:24px;color:var(--grijs);font-style:italic}
+
+/* vieren */
+.vieren{background:var(--rood);color:#fff;padding:90px 0}
+.vieren .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:center}
+.vieren p{font-size:1.15rem;color:#f9e5df;max-width:32em}
+.vieren .gelegenheden{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 30px}
+.vieren .gelegenheden span{border:1px solid rgba(255,255,255,.5);padding:7px 15px;border-radius:999px}
+.vieren .knop.licht{background:var(--schuim);color:var(--inkt)}
+.vieren .knop.licht:hover{background:#fff}
+.vieren img{border-radius:4px;aspect-ratio:4/3;object-fit:cover;width:100%;box-shadow:0 24px 50px rgba(60,10,10,.35)}
+
+/* beds */
+.beds{background:var(--papier)}
+.beds .grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:10px}
+.verblijf{background:#fff;border:1px solid #e3d4ba;border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.verblijf img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.verblijf .in{padding:26px 28px 30px;display:flex;flex-direction:column;flex:1}
+.verblijf h3{margin-bottom:10px}
+.verblijf p{color:var(--grijs)}
+.verblijf ul{margin:0 0 18px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.verblijf li{background:var(--schuim);border-radius:999px;padding:3px 12px;font-size:.9rem}
+.verblijf .knop{margin-top:auto;align-self:flex-start}
+.ligging{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:44px;color:var(--grijs)}
+.ligging b{display:block;color:var(--inkt);font-family:var(--serif);font-weight:400;font-size:1.2rem;margin-bottom:4px}
+
+/* fotos */
+.fotos-sectie{background:var(--mahonie-2);color:var(--schuim);padding-bottom:90px}
+.fotos-sectie .intro p{color:#d9c7a8}
+.strook{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:220px;gap:12px}
+.strook figure{margin:0;position:relative;overflow:hidden;border-radius:4px}
+.strook img{width:100%;height:100%;object-fit:cover}
+.strook figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 14px 10px;background:linear-gradient(transparent,rgba(20,10,6,.85));font-size:.92rem}
+.strook .a{grid-column:span 2;grid-row:span 2}
+.strook .b{grid-column:span 2}
+.strook .c{grid-column:span 2}
+.strook .d{grid-column:span 2;grid-row:span 2}
+.strook .e,.strook .f{grid-column:span 1}
+
+/* contact */
+.contact{background:var(--papier)}
+.contact .grid{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.gegevens{display:grid;gap:22px;margin:30px 0}
+.gegevens div b{display:block;font-family:var(--serif);font-weight:400;font-size:1.25rem;color:var(--rood-donker)}
+.gegevens a{font-weight:700;text-underline-offset:4px;text-decoration-color:var(--messing)}
+.kaartje{border-radius:6px;overflow:hidden;border:1px solid #e0cfb3;margin-top:8px}
+.kaartje iframe{width:100%;height:300px;border:0;display:block}
+form{background:#fff;border:1px solid #e3d4ba;border-radius:6px;padding:30px}
+form h3{margin-bottom:6px}
+form p.sub{color:var(--grijs);margin-bottom:20px}
+label{display:block;font-weight:700;font-size:.95rem;margin:14px 0 6px}
+input,textarea{width:100%;font:inherit;padding:12px 14px;border:1px solid #cdb999;border-radius:4px;background:var(--papier);color:var(--inkt)}
+textarea{min-height:120px;resize:vertical}
+form button{margin-top:18px;border:0;cursor:pointer;font:inherit}
+.melding{display:none;margin-top:16px;padding:12px 14px;background:var(--schuim);border-left:4px solid var(--rood);border-radius:3px}
+.melding.zien{display:block}
+
+footer{background:var(--mahonie);color:#cdb894;padding:44px 0 50px;font-size:.95rem}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer b{color:var(--schuim);font-family:var(--serif);font-weight:400;font-size:1.2rem}
+.ribbon{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--inkt);color:var(--schuim);text-align:center;font-size:.8rem;padding:8px 10px;letter-spacing:.02em;border-top:1px solid rgba(207,166,92,.4)}
+
+/* telefoon */
+@media (max-width:980px){
+  .hero .wrap{grid-template-columns:1fr;gap:34px;padding:120px 0 56px}
+  .cafe .grid,.kaart .grid,.vieren .wrap,.contact .grid,.diner{grid-template-columns:1fr;gap:40px}
+  .kaart .fotos{position:static}
+  .lijst{grid-template-columns:repeat(2,1fr)}
+  .lijst div{border-bottom:1px solid rgba(207,166,92,.2)}
+  .lijst div:nth-child(2n){border-right:0}
+  .lijst div:last-child{grid-column:span 2;border-bottom:0}
+  .drie{grid-template-columns:1fr;gap:24px}
+  .strook{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px}
+  .strook figure{grid-column:span 1!important;grid-row:span 1!important}
+  .strook .a,.strook .d{grid-column:span 2!important;grid-row:span 2!important}
+}
+@media (max-width:760px){
+  .burger{display:block}
+  .nav{position:fixed;inset:68px 0 auto;flex-direction:column;align-items:stretch;gap:0;background:var(--mahonie);padding:8px 20px 22px;transform:translateY(-120%);transition:transform .3s;box-shadow:0 20px 30px rgba(0,0,0,.3)}
+  .open .nav{transform:none}
+  .top.open{background:var(--mahonie)}
+  .nav a{padding:13px 0;border-bottom:1px solid rgba(207,166,92,.18);font-size:1.08rem}
+  .nav .bel{margin-top:14px;text-align:center;border:0}
+  section{padding:76px 0}
+  .hero{min-height:auto}
+  .hero .wrap{padding:110px 0 40px}
+  .hero img{object-position:50% 80%}
+  .hero::after{background:linear-gradient(180deg,rgba(42,23,16,.75) 0%,rgba(42,23,16,.78) 40%,rgba(42,23,16,.86) 70%,rgba(42,23,16,.97) 100%)}
+  .hero .lead{font-size:1.08rem;margin:16px 0 24px}
+  .knop{padding:13px 18px}
+  .menu article{grid-template-columns:1fr;gap:8px}
+  .beds .grid,.ligging{grid-template-columns:1fr}
+  .cafe .foto figcaption{left:12px;bottom:12px}
+  .diner .fotos img:last-child{margin-top:30px}
+}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="merk" href="#start">Café Barrelzz <small>Voorschoten</small></a>
+    <button class="burger" aria-label="Menu openen" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <nav class="nav" id="menu" aria-label="Hoofdmenu">
+      <a href="#cafe">Het café</a>
+      <a href="#beleven">Te beleven</a>
+      <a href="#kaart">Kaart</a>
+      <a href="#beds">Barrelzz &amp; Beds</a>
+      <a href="#fotos">Foto's</a>
+      <a href="#contact">Contact</a>
+      <a class="bel" href="tel:+31653684942">Bel 06 53684942</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="start">
+  <img src="img/005.webp" alt="De lange houten bar van Café Barrelzz met rode barkrukken">
+  <div class="wrap">
+    <div>
+      <h1>Het gezelligste dorpscafé van Voorschoten</h1>
+      <p class="lead">Een huiselijke sfeer, een warme huiskamer en oprechte gastvrijheid. Voor een biertje na het werk, een borrel met vrienden of alles wat u wilt vieren. Molenlaan 35.</p>
+      <div class="knoppen">
+        <a class="knop rood" href="tel:+31653684942">Bel 06 53684942</a>
+        <a class="knop lijn" href="#beleven">Wat er te beleven is</a>
+      </div>
+    </div>
+    <aside class="bord" aria-labelledby="tijden-kop">
+      <h2 id="tijden-kop">Openingstijden</h2>
+      <p class="nu" id="nu"></p>
+      <ul class="tijden" id="tijden">
+        <li data-dag="1"><span>Maandag</span><span>15.00 tot 22.00</span></li>
+        <li data-dag="2"><span>Dinsdag</span><span>15.00 tot 22.00</span></li>
+        <li data-dag="3"><span>Woensdag</span><span>15.00 tot 24.00</span></li>
+        <li data-dag="4"><span>Donderdag</span><span>15.00 tot 24.00</span></li>
+        <li data-dag="5"><span>Vrijdag</span><span>15.00 tot 01.00</span></li>
+        <li data-dag="6"><span>Zaterdag</span><span>15.00 tot 01.00</span></li>
+        <li data-dag="0"><span>Zondag</span><span>15.00 tot 20.00</span></li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<section class="cafe" id="cafe">
+  <div class="wrap">
+    <div class="grid">
+      <div class="tekst">
+        <h2>Eén van de laatste ouderwetse dorpscafés</h2>
+        <p>Welkom bij Café Barrelzz. Bij ons vindt u een huiselijke sfeer, een warme huiskamer en oprechte gastvrijheid. Kom langs en ervaar de gemoedelijkheid zelf.</p>
+        <p>Wij willen dat u de warmte, gezelligheid en gemoedelijkheid van Café Barrelzz onthoudt. Onze persoonlijke touch maakt ons anders dan andere cafés in Voorschoten: een plek waar u zich direct thuis voelt.</p>
+        <div class="knoppen" style="margin-top:28px">
+          <a class="knop donker" href="#kaart">Bekijk de kaart</a>
+        </div>
+      </div>
+      <figure class="foto">
+        <img src="img/006.webp" alt="Het overdekte terras van Café Barrelzz met lampjes en lantaarns" loading="lazy">
+        <figcaption>Ons overdekte terras</figcaption>
+      </figure>
+    </div>
+    <div class="drie">
+      <div>
+        <h3>Warmte en gezelligheid</h3>
+        <p>Een plek waar u zich direct thuis voelt, met een persoonlijke touch.</p>
+      </div>
+      <div>
+        <h3>Meer dan alleen een café</h3>
+        <p>Een heerlijk biertje, een goed glas wijn en regelmatig live muziek.</p>
+        <a href="#beleven">Bekijk wat er te doen is</a>
+      </div>
+      <div>
+        <h3>Het dorpscafé gevoel</h3>
+        <p>De ideale plek om te ontspannen, bij te praten met vrienden en te genieten van het leven.</p>
+        <a href="#fotos">Bekijk de foto's</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="beleven" id="beleven">
+  <div class="wrap">
+    <div class="kop-rij">
+      <div class="intro">
+        <h2>Er is altijd iets te beleven</h2>
+        <p style="margin-top:18px">Van live muziek tot bingo, klaverjassen en biljarten. Kom langs en geniet van de ongedwongen sfeer van ons dorpscafé.</p>
+      </div>
+      <span class="gratis">De toegang is altijd gratis</span>
+    </div>
+    <div class="lijst">
+      <div><b>Live muziek</b><span>Regelmatig, ook op zondagmiddag</span></div>
+      <div><b>Bingo</b><span>Gezellig met het hele café</span></div>
+      <div><b>Klaverjassen</b><span>Voor de liefhebbers van een kaartje</span></div>
+      <div><b>Biljart</b><span>Een potje stoten aan de tafel</span></div>
+      <div><b>Pubquiz</b><span>Test uw kennis met uw team</span></div>
+    </div>
+    <div class="diner">
+      <div class="fotos">
+        <img src="img/004.webp" alt="Opgemaakte borden tijdens de wildavond van Café Barrelzz" loading="lazy">
+        <img src="img/003.webp" alt="De barbecue van Café Barrelzz" loading="lazy">
+      </div>
+      <div>
+        <h3>Vier keer per jaar een prachtig diner op tafel</h3>
+        <p>Laat ik niet vergeten dat we vier keer per jaar een prachtig diner op tafel zetten. Daarnaast vieren we de seizoenen samen met onze gasten.</p>
+        <ul>
+          <li><b>Wildavond</b>: proef de herfst, met culinaire hoogstandjes en een warme, gezellige sfeer.</li>
+          <li><b>Barbecue</b>: onze jaarlijkse zomerse barbecue met vrolijke gezichten en lekkere happen.</li>
+          <li><b>Halloween</b>: een avond vol kostuums, speciale drankjes en natuurlijk veel gezelligheid.</li>
+        </ul>
+        <p style="margin-top:22px">Wanneer het volgende diner of optreden is, hoort u aan de bar, via Facebook of als u even belt.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="kaart" id="kaart">
+  <div class="wrap">
+    <div class="grid">
+      <div class="fotos">
+        <img src="img/012.webp" alt="De tapkranen op de bar van Café Barrelzz" loading="lazy">
+        <img src="img/013.webp" alt="Een cocktail in een coupeglas bij Café Barrelzz" loading="lazy">
+      </div>
+      <div>
+        <h2>Van de tap, uit de fles en voor de kleine trek</h2>
+        <p class="intro" style="margin:18px 0 34px;color:var(--grijs);font-size:1.12rem">Van klassieke bieren tot heerlijke cocktails en smakelijke snacks, in een gemoedelijke, huiselijke sfeer.</p>
+        <div class="menu">
+          <article>
+            <h3>Bier</h3>
+            <div>
+              <p>Een breed scala aan bieren, van bekende pilseners tot speciaalbieren. Voor ieder wat wils.</p>
+              <div class="tags"><span>Pilsener</span><span>Speciaalbier</span><span>Bockbier in het najaar</span><span>Zomerbier</span></div>
+            </div>
+          </article>
+          <article>
+            <h3>Wijnen en cocktails</h3>
+            <div>
+              <p>Een zorgvuldig geselecteerde wijnkaart en verrassende cocktails. Laat u verwennen door onze bartenders met een smaakvolle cocktail.</p>
+              <div class="tags"><span>Wijnkaart</span><span>Cocktails</span></div>
+            </div>
+          </article>
+          <article>
+            <h3>Snacks en lekkernijen</h3>
+            <div>
+              <p>Voor de kleine trek: een heerlijke tosti en bittergarnituren. Perfect om te delen met vrienden of bij uw drankje.</p>
+              <div class="tags"><span>Tosti</span><span>Bittergarnituur</span></div>
+            </div>
+          </article>
+        </div>
+        <p class="noot">Wat er vandaag op de tap staat, vertellen we u graag aan de bar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="vieren" id="vieren">
+  <div class="wrap">
+    <div>
+      <h2>Iets te vieren?</h2>
+      <p style="margin-top:18px">Wij zijn er voor een gezellig avondje uit en alles wat u wenst te vieren. Neem contact op, dan denken we graag met u mee.</p>
+      <div class="gelegenheden"><span>Bedrijfsborrel</span><span>Verjaardag</span><span>Bruiloft</span><span>Gewoon een avondje uit</span></div>
+      <div class="knoppen">
+        <a class="knop licht" href="tel:+31653684942">Bel 06 53684942</a>
+        <a class="knop lijn" href="mailto:info@cafebarrelzz.nl">Mail info@cafebarrelzz.nl</a>
+      </div>
+    </div>
+    <img src="img/005.webp" alt="De bar van Café Barrelzz" loading="lazy" style="object-position:50% 85%">
+  </div>
+</section>
+
+<section class="beds" id="beds">
+  <div class="wrap">
+    <div class="kop-rij">
+      <div class="intro">
+        <h2>Barrelzz &amp; Beds</h2>
+        <p style="margin-top:18px">Ontdek de rust en het gemak van Barrelzz &amp; Beds. Overnacht in onze eenvoudige studio of het pas gerenoveerde appartement, centraal gelegen tussen Den Haag en Leiden.</p>
+      </div>
+    </div>
+    <div class="grid">
+      <article class="verblijf">
+        <img src="img/008.webp" alt="Slaapkamer met tweepersoonsbed in Barrelzz & Beds" loading="lazy">
+        <div class="in">
+          <h3>Eenvoudige studio</h3>
+          <p>Een comfortabele en praktische verblijfplaats. Ideaal voor een kort verblijf of als budgetvriendelijke optie. Geniet van de basisvoorzieningen en de gemoedelijke sfeer.</p>
+          <a class="knop donker" href="https://airbnb.com/h/barrelzz1" target="_blank" rel="noopener">Bekijk en boek op Airbnb</a>
+        </div>
+      </article>
+      <article class="verblijf">
+        <img src="img/010.webp" alt="Uitzicht vanuit Barrelzz & Beds op het water met bootjes" loading="lazy">
+        <div class="in">
+          <h3>Pas gerenoveerd appartement</h3>
+          <p>Comfort en stijl in ons recent gerenoveerde appartement. Perfect voor een comfortabel verblijf of voor wie wat meer ruimte zoekt.</p>
+          <ul><li>Koelkast</li><li>Waterkoker</li><li>Koffiezetapparaat</li><li>Magnetron</li><li>Airfryer</li></ul>
+          <a class="knop donker" href="https://airbnb.com/h/barrelzz2" target="_blank" rel="noopener">Bekijk en boek op Airbnb</a>
+        </div>
+      </article>
+    </div>
+    <div class="ligging">
+      <div><b>Rust en gemak</b>Een rustige uitvalsbasis, dichtbij alle voorzieningen.</div>
+      <div><b>Leiden en Den Haag</b>De levendige steden zijn gemakkelijk bereikbaar.</div>
+      <div><b>Bus en trein</b>Een bushalte vlakbij en het station op 15 minuten lopen.</div>
+    </div>
+  </div>
+</section>
+
+<section class="fotos-sectie" id="fotos">
+  <div class="wrap">
+    <div class="kop-rij">
+      <div class="intro">
+        <h2>Een kijkje bij Barrelzz</h2>
+        <p style="margin-top:18px">Van sfeervolle avonden tot speciale evenementen: een impressie van wat ons dorpscafé te bieden heeft.</p>
+      </div>
+    </div>
+    <div class="strook">
+      <figure class="a"><img src="img/005.webp" alt="De bar van Café Barrelzz" loading="lazy" style="object-position:50% 70%"><figcaption>De bar</figcaption></figure>
+      <figure class="b"><img src="img/012.webp" alt="Tapkranen" loading="lazy" style="object-position:50% 30%"><figcaption>Aan de tap</figcaption></figure>
+      <figure class="c"><img src="img/004.webp" alt="Borden tijdens de wildavond" loading="lazy"><figcaption>Wildavond</figcaption></figure>
+      <figure class="d"><img src="img/006.webp" alt="Het terras" loading="lazy" style="object-position:50% 45%"><figcaption>Het terras</figcaption></figure>
+      <figure class="e"><img src="img/003.webp" alt="Barbecue" loading="lazy"><figcaption>Barbecue</figcaption></figure>
+      <figure class="f"><img src="img/013.webp" alt="Cocktail" loading="lazy"><figcaption>Cocktails</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <h2>Kom langs of neem contact op</h2>
+        <p style="margin-top:18px;color:var(--grijs);font-size:1.12rem">Voor reserveringen en al uw vragen staan we voor u klaar.</p>
+        <div class="gegevens">
+          <div><b>Adres</b>Molenlaan 35, 2251 CB Voorschoten</div>
+          <div><b>Telefoon</b><a href="tel:+31653684942">06 53684942</a></div>
+          <div><b>E-mail</b><a href="mailto:info@cafebarrelzz.nl">info@cafebarrelzz.nl</a></div>
+          <div><b>Facebook</b>Volg Café Barrelzz op Facebook voor optredens en avonden.</div>
+        </div>
+        <div class="kaartje">
+          <iframe title="Kaart met de locatie van Café Barrelzz, Molenlaan 35 in Voorschoten" loading="lazy" src="https://maps.google.com/maps?q=Molenlaan%2035%2C%202251%20CB%20Voorschoten&amp;z=16&amp;output=embed"></iframe>
+        </div>
+      </div>
+      <form id="formulier" novalidate>
+        <h3>Stuur ons een bericht</h3>
+        <p class="sub">Een vraag, een reservering of iets te vieren? Laat het weten.</p>
+        <label for="naam">Naam</label>
+        <input id="naam" name="naam" autocomplete="name" required>
+        <label for="mail">E-mailadres</label>
+        <input id="mail" name="mail" type="email" autocomplete="email" required>
+        <label for="bericht">Bericht</label>
+        <textarea id="bericht" name="bericht" required></textarea>
+        <button class="knop rood" type="submit">Verstuur bericht</button>
+        <p class="melding" id="melding" role="status">Dit is een voorbeeld: er is niets verstuurd. Bel of mail Café Barrelzz gerust rechtstreeks.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Café Barrelzz</b><br>Molenlaan 35, 2251 CB Voorschoten</div>
+    <div>06 53684942<br>info@cafebarrelzz.nl</div>
+    <div>&copy; 2026 Café Barrelzz</div>
+  </div>
+</footer>
+
+<div class="kw-strip" role="note">Voorbeeld door <b>Kievits Webdesign</b><span class="kw-sep">·</span><a href="https://wa.me/31634268481?text=Hoi%20Marco%2C%20ik%20heb%20de%20nieuwe%20website%20voor%20Caf%C3%A9%20Barrelzz%20gezien." target="_blank" rel="noopener">Interesse? App Marco</a></div>
+<style>.kw-strip{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9999;background:#111;color:#fff;font:500 13px/1.3 system-ui,sans-serif;padding:9px 16px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.3);display:flex;gap:8px;align-items:center}
+.kw-strip b{color:#f0c66b;font-weight:600}.kw-strip a{color:#7ee2a8;font-weight:700;text-decoration:none}.kw-strip a:hover{text-decoration:underline}
+@media (max-width:420px){.kw-strip{font-size:12px;padding:8px 12px}}</style>
+
+<script>
+(function(){
+  var top=document.getElementById('top'), burger=top.querySelector('.burger');
+  function kop(){top.classList.toggle('vast', scrollY>40)}
+  addEventListener('scroll',kop,{passive:true}); kop();
+  burger.addEventListener('click',function(){
+    var open=top.classList.toggle('open');
+    burger.setAttribute('aria-expanded',open); burger.setAttribute('aria-label',open?'Menu sluiten':'Menu openen');
+  });
+  top.querySelectorAll('.nav a').forEach(function(a){a.addEventListener('click',function(){top.classList.remove('open');burger.setAttribute('aria-expanded','false')})});
+
+  // openingstijden: vandaag markeren
+  var tijden={1:[15,22],2:[15,22],3:[15,24],4:[15,24],5:[15,25],6:[15,25],0:[15,20]};
+  var nu=new Date(), d=nu.getDay(), u=nu.getHours()+nu.getMinutes()/60;
+  var rij=document.querySelector('#tijden li[data-dag="'+d+'"]'); if(rij) rij.classList.add('vandaag');
+  var gister=(d+6)%7, t=tijden[d], g=tijden[gister], el=document.getElementById('nu');
+  function fmt(h){h=h%24;return (h<10?'0':'')+h+'.00'}
+  if(g[1]>24 && u<g[1]-24) el.innerHTML='<b>Nu open</b> tot '+fmt(g[1]);
+  else if(u>=t[0] && u<t[1]) el.innerHTML='<b>Nu open</b> tot '+fmt(t[1]);
+  else if(u<t[0]) el.innerHTML='Vandaag open vanaf <b>'+fmt(t[0])+'</b>';
+  else el.innerHTML='Morgen weer open vanaf <b>15.00</b>';
+
+  var f=document.getElementById('formulier');
+  f.addEventListener('submit',function(e){e.preventDefault();document.getElementById('melding').classList.add('zien')});
+})();
+</script>
+<!-- counter --><script data-goatcounter="https://kievits.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><!-- /counter -->
+</body>
+</html>
