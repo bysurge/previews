@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Café The Jack, het rockcafé van Stratumseind in Eindhoven</title>
+<meta name="description" content="Café The Jack, rockcafé op Stratumseind 55 in Eindhoven: live muziek, ruim 100 speciaalbieren, pubquiz op woensdag, darts, pool en een oude arcadekast.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1b130e; --oak:#2a1d15; --oak-2:#36261b; --bone:#efe4cd; --bone-dim:#c9bba3;
+  --whiskey:#d38c2f; --whiskey-2:#e9a94c; --blood:#9c2c22; --line:rgba(239,228,205,.14);
+  --display:"Alfa Slab One",Georgia,serif; --cond:"Barlow Condensed","Arial Narrow",sans-serif; --body:"Barlow",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--ink);color:var(--bone);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:var(--whiskey-2)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--whiskey-2);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.08;margin:0;letter-spacing:.005em}
+h2{font-size:clamp(2.1rem,5vw,3.4rem)}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+.lead{color:var(--bone-dim);max-width:60ch;font-size:1.05rem}
+
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:10px 20px;transition:background .3s}
+.top.solid{background:rgba(27,19,14,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top .mark img{height:34px;width:auto;filter:invert(1) sepia(.35) brightness(.98)}
+.top nav{display:flex;gap:26px}
+.top nav a{color:var(--bone);text-decoration:none;font:600 1.05rem var(--cond);letter-spacing:.04em}
+.top nav a:hover{color:var(--whiskey-2)}
+.burger{display:none;background:none;border:1px solid var(--line);color:var(--bone);font:600 1rem var(--cond);padding:7px 12px;border-radius:4px;cursor:pointer}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;padding:110px 0 64px;isolation:isolate;overflow:hidden}
+.hero .bg{position:absolute;inset:0;z-index:-2;background:url(img/stock-gitarist.jpg) 62% 30%/cover}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(90deg,rgba(27,19,14,.94) 0%,rgba(27,19,14,.72) 42%,rgba(27,19,14,.15) 80%),
+  linear-gradient(0deg,var(--ink) 0%,rgba(27,19,14,0) 35%)}
+.lockup{width:min(520px,100%);display:grid;justify-items:center;gap:6px;margin-bottom:28px}
+.lockup img{filter:invert(1) sepia(.4) brightness(.97)}
+.lockup .crest{width:100%;opacity:.92}
+.lockup .logo{width:86%}
+.lockup .band{width:78%;margin-top:-4px}
+.lockup .crest,.lockup .logo,.lockup .band{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.lockup .logo{animation-delay:.12s}.lockup .band{animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h1.tag{font-size:clamp(1.6rem,3.6vw,2.5rem);max-width:20ch}
+.hero p{max-width:46ch;color:var(--bone-dim);font-size:1.1rem;margin:14px 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:3px;font:700 1.08rem var(--cond);letter-spacing:.04em;text-decoration:none;border:2px solid var(--whiskey);background:var(--whiskey);color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--whiskey-2);border-color:var(--whiskey-2)}
+.btn.ghost{background:transparent;color:var(--bone);border-color:rgba(239,228,205,.45)}
+.btn.ghost:hover{border-color:var(--bone)}
+.now{display:inline-flex;align-items:center;gap:10px;margin-top:26px;font:600 1.05rem var(--cond);letter-spacing:.03em;color:var(--bone)}
+.now i{width:10px;height:10px;border-radius:50%;background:var(--bone-dim)}
+.now.open i{background:#7fc26b;box-shadow:0 0 0 4px rgba(127,194,107,.18)}
+
+section{padding:96px 0}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 40px;margin-bottom:40px}
+
+/* agenda: ticket stubs */
+#agenda{background:var(--ink)}
+.quiz{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px;padding:22px 26px;margin-bottom:28px;background:var(--blood);border-radius:6px;color:#fbeee0}
+.quiz b{font:400 clamp(1.5rem,3vw,2rem) var(--display)}
+.quiz span{font:600 1.15rem var(--cond);letter-spacing:.03em}
+.quiz small{display:block;font:500 1rem var(--body);opacity:.85}
+.tickets{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+.ticket{position:relative;display:grid;grid-template-columns:92px 1fr;background:var(--bone);color:var(--ink);border-radius:6px;overflow:hidden;min-height:132px}
+.ticket::before,.ticket::after{content:"";position:absolute;left:84px;width:16px;height:16px;border-radius:50%;background:var(--ink)}
+.ticket::before{top:-8px}.ticket::after{bottom:-8px}
+.ticket .date{display:grid;place-content:center;text-align:center;border-right:2px dashed rgba(27,19,14,.35);padding:10px 6px;background:#e3d4b6}
+.ticket .d{font:400 2.5rem/1 var(--display)}
+.ticket .m{font:700 1rem var(--cond);letter-spacing:.06em;margin-top:4px}
+.ticket .info{padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.ticket h3{font-size:1.3rem;line-height:1.15}
+.ticket .when{font:600 1rem var(--cond);color:#6b5543;letter-spacing:.02em}
+.ticket a{align-self:flex-start;font:700 .98rem var(--cond);letter-spacing:.04em;color:var(--blood);text-decoration:none;border-bottom:2px solid currentColor}
+.agenda-foot{margin-top:26px;color:var(--bone-dim);font-size:.98rem}
+
+/* beer */
+#bier{background:linear-gradient(180deg,var(--oak) 0%,var(--ink) 100%)}
+.beer-top{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;margin-bottom:44px}
+.beer-top figure{margin:0;border-radius:6px;overflow:hidden;aspect-ratio:4/3}
+.beer-top figure img{width:100%;height:100%;object-fit:cover}
+.big-n{font:400 clamp(4rem,10vw,7rem)/.9 var(--display);color:var(--whiskey)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tabs button{background:transparent;color:var(--bone);border:1px solid var(--line);border-radius:40px;padding:8px 16px;font:600 1.02rem var(--cond);letter-spacing:.03em;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.tabs button span{opacity:.6;margin-left:4px}
+.beers{list-style:none;margin:0;padding:0;columns:2;column-gap:48px}
+.beer{break-inside:avoid;display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:13px 0;border-bottom:1px solid var(--line)}
+.beer .n{font-weight:600;font-size:1.05rem}
+.beer .p{font:700 1.08rem var(--cond);color:var(--whiskey-2);text-align:right;white-space:nowrap}
+.beer .s{grid-column:1/-1;font-size:.92rem;color:var(--bone-dim)}
+.beer .x{font-size:.9rem;color:var(--bone-dim);margin-top:4px;grid-column:1/-1}
+.note{margin-top:22px;font-size:.95rem;color:var(--bone-dim)}
+
+/* cafe */
+#cafe{background:var(--ink)}
+.cafe-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.cafe-copy p{color:var(--bone-dim);max-width:56ch}
+.cafe-copy p:first-of-type{color:var(--bone);font-size:1.15rem}
+.doen{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
+.doen div{padding:16px 18px;border:1px solid var(--line);border-radius:6px}
+.doen b{display:block;font:700 1.15rem var(--cond);letter-spacing:.03em;color:var(--whiskey-2)}
+.doen span{font-size:.95rem;color:var(--bone-dim)}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:240px 200px;gap:12px}
+.mosaic img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+.mosaic img:first-child{grid-column:1/-1}
+
+/* bands + newsletter */
+#bands{background:var(--oak)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+form{display:grid;gap:12px}
+label{font:600 .98rem var(--cond);letter-spacing:.03em;color:var(--bone-dim);display:grid;gap:5px}
+input,textarea{font:inherit;color:var(--bone);background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:4px;padding:11px 13px;width:100%}
+textarea{min-height:110px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.msg{display:none;padding:12px 14px;border-radius:4px;background:rgba(211,140,47,.16);color:var(--bone);font-size:.95rem}
+.msg.show{display:block}
+.news{padding:30px;border:2px solid var(--whiskey);border-radius:6px;align-self:start}
+.news h3{font-size:1.7rem;margin-bottom:8px}
+.news p{color:var(--bone-dim);margin:0 0 16px}
+
+/* info */
+#info{background:var(--ink)}
+.info-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px}
+.hours{width:100%;border-collapse:collapse;font-size:1.05rem}
+.hours td{padding:10px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;font:600 1.1rem var(--cond);letter-spacing:.03em}
+.hours tr.today td{color:var(--whiskey-2)}
+.hours tr.closed td:last-child{color:var(--bone-dim);font-weight:500}
+.addr{margin-top:30px;display:grid;gap:18px}
+.addr h3{font:700 1.15rem var(--cond);letter-spacing:.04em;color:var(--whiskey-2);margin-bottom:2px}
+.addr p{margin:0;color:var(--bone)}
+.map{border-radius:6px;overflow:hidden;min-height:420px;border:1px solid var(--line)}
+.map iframe{width:100%;height:100%;min-height:420px;border:0;filter:grayscale(.6) sepia(.25) brightness(.9)}
+
+footer{background:#140e0a;padding:56px 0 90px;color:var(--bone-dim);font-size:.95rem}
+.foot{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:36px}
+footer img.f-logo{width:180px;filter:invert(1) sepia(.35) brightness(.9);margin-bottom:12px}
+footer h3{font:700 1.05rem var(--cond);letter-spacing:.04em;color:var(--bone);margin-bottom:8px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+footer a{color:var(--bone-dim)}
+.credit{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-size:.85rem}
+
+.ribbon{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:60;background:rgba(20,14,10,.92);color:var(--bone);border:1px solid var(--line);padding:6px 14px;border-radius:30px;font:500 .8rem var(--body);white-space:nowrap}
+
+@media (max-width:900px){
+  .beer-top,.cafe-grid,.split,.info-grid{grid-template-columns:1fr;gap:34px}
+  .beers{columns:1}
+  .foot{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .top nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:rgba(27,19,14,.98);border-bottom:1px solid var(--line)}
+  .top nav a{padding:14px 20px;border-top:1px solid var(--line)}
+  .top.menu-open nav{display:flex}
+  .top.menu-open{background:rgba(27,19,14,.98)}
+  .burger{display:block}
+  section{padding:72px 0}
+  .hero{padding-bottom:48px}
+  .hero .bg{background-position:70% 30%}
+  .hero::before{background:linear-gradient(0deg,var(--ink) 8%,rgba(27,19,14,.78) 55%,rgba(27,19,14,.45) 100%)}
+  .lockup{width:100%}
+  .quiz{grid-template-columns:1fr;gap:6px}
+  .tickets{grid-template-columns:1fr}
+  .doen,.two{grid-template-columns:1fr 1fr}
+  .mosaic{grid-template-rows:200px 150px}
+  .news{padding:22px}
+  .ribbon{font-size:.72rem;bottom:8px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <a class="mark" href="#home" aria-label="Café The Jack, naar boven"><img src="img/header-logo.png" alt="The Jack"></a>
+  <nav id="menu" aria-label="Hoofdmenu">
+    <a href="#agenda">Agenda</a>
+    <a href="#bier">Bierlijst</a>
+    <a href="#cafe">Over The Jack</a>
+    <a href="#bands">Bands</a>
+    <a href="#info">Tijden &amp; contact</a>
+  </nav>
+  <button class="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="bg" role="img" aria-label=""></div>
+  <div class="wrap">
+    <div class="lockup">
+      <img class="crest" src="img/header-crest.png" alt="">
+      <img class="logo" src="img/header-logo.png" alt="Café The Jack">
+      <img class="band" src="img/header-ribbon.png" alt="Rockcafé Eindhoven">
+    </div>
+    <h1 class="tag">Welkom thuis in het rockcafé van Stratumseind.</h1>
+    <p>Een stevig potje gitaren, live muziek van over de hele wereld en meer dan 100 speciaalbieren. Stratumseind 55, Eindhoven.</p>
+    <div class="btns">
+      <a class="btn" href="#agenda">Bekijk de agenda</a>
+      <a class="btn ghost" href="#bier">Naar de bierlijst</a>
+    </div>
+    <div class="now" id="now"><i></i><span>Wo en do vanaf 19:30, vr vanaf 15:00, za vanaf 13:00, zo vanaf 12:00</span></div>
+  </div>
+</section>
+
+<section id="agenda">
+  <div class="wrap">
+    <div class="head">
+      <h2>Live in The Jack</h2>
+      <p class="lead">Bands van dichtbij en ver weg, op een paar meter van de bar. Kaartjes koop je online via WeTicket.</p>
+    </div>
+
+    <div class="quiz">
+      <b>Pubquiz</b>
+      <span>Iedere woensdag<small>Aanvang 20.00 uur, de quiz start om 20.30 uur</small></span>
+      <a class="btn ghost" href="#info" style="color:#fbeee0">Openingstijden</a>
+    </div>
+
+    <ul class="tickets" id="shows">
+      <li class="ticket" data-date="2027-01-09"><div class="date"><span class="d">9</span><span class="m">jan</span></div><div class="info"><div><h3>The Pukes</h3><div class="when">zaterdag, 19:30 uur</div></div><a href="https://cafethejack.weticket.io/" target="_blank" rel="noopener">Tickets</a></div></li>
+      <li class="ticket" data-date="2027-01-29"><div class="date"><span class="d">29</span><span class="m">jan</span></div><div class="info"><div><h3>Skyjoggers</h3><div class="when">vrijdag, 20:00 uur</div></div><a href="https://cafethejack.weticket.io/" target="_blank" rel="noopener">Tickets</a></div></li>
+      <li class="ticket" data-date="2027-01-30"><div class="date"><span class="d">30</span><span class="m">jan</span></div><div class="info"><div><h3>Der Mancha Red's New Year's Rockception part II</h3><div class="when">zaterdag, 19:30 uur</div></div><a href="https://cafethejack.weticket.io/" target="_blank" rel="noopener">Tickets</a></div></li>
+      <li class="ticket" data-date="2027-01-31"><div class="date"><span class="d">31</span><span class="m">jan</span></div><div class="info"><div><h3>What the Heck</h3><div class="when">zondag, 15:00 uur</div></div><a href="https://cafethejack.weticket.io/" target="_blank" rel="noopener">Tickets</a></div></li>
+      <li class="ticket" data-date="2027-03-04"><div class="date"><span class="d">4</span><span class="m">mrt</span></div><div class="info"><div><h3>Creatures + Sons of Lioth (B)</h3><div class="when">donderdag, 20:00 uur</div></div><a href="https://cafethejack.weticket.io/" target="_blank" rel="noopener">Tickets</a></div></li>
+      <li class="ticket" data-date="2027-03-06"><div class="date"><span class="d">6</span><span class="m">mrt</span></div><div class="info"><div><h3>Into The Void | Eindhoven</h3><div class="when">zaterdag, 18:00 uur</div></div><a href="https://cafethejack.weticket.io/" target="_blank" rel="noopener">Tickets</a></div></li>
+      <li class="ticket" data-date="2027-05-13"><div class="date"><span class="d">13</span><span class="m">mei</span></div><div class="info"><div><h3>Psychlona | Effenaar Show</h3><div class="when">donderdag, 20:00 uur</div></div><a href="https://cafethejack.weticket.io/" target="_blank" rel="noopener">Tickets</a></div></li>
+      <li class="ticket" data-date="2027-09-24"><div class="date"><span class="d">24</span><span class="m">sep</span></div><div class="info"><div><h3>Britallica</h3><div class="when">vrijdag, 20:00 uur</div></div><a href="https://cafethejack.weticket.io/" target="_blank" rel="noopener">Tickets</a></div></li>
+    </ul>
+    <p class="agenda-foot">Alle shows en kaartjes: <a href="https://cafethejack.weticket.io/" target="_blank" rel="noopener">cafethejack.weticket.io</a>. The Jack staat ook in de agenda van <a href="https://www.podiuminfo.nl/podium/1988/concerten/The-Jack/Eindhoven/" target="_blank" rel="noopener">Podiuminfo</a>.</p>
+  </div>
+</section>
+
+<section id="bier">
+  <div class="wrap">
+    <div class="beer-top">
+      <div>
+        <div class="big-n">100+</div>
+        <h2>speciaalbieren, van trappist tot zware stout</h2>
+        <p class="lead">Trappisten, Belgische klassiekers, hazy IPA's in blik en imperial stouts die je langzaam drinkt. Daarnaast staan er verschillende bieren op de tap. Hieronder de actuele kaart; die wisselt regelmatig.</p>
+      </div>
+      <figure><img src="img/stock-tap.jpg" alt="" loading="lazy"></figure>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Bierstijlen" id="tabs"></div>
+    <ul class="beers" id="beers" aria-live="polite"></ul>
+    <p class="note">Stand van de bierlijst: 9 december 2026 (via Untappd). Prijzen per blik, fles of glas; vraag aan de bar wat er vandaag binnen is.</p>
+  </div>
+</section>
+
+<section id="cafe">
+  <div class="wrap cafe-grid">
+    <div class="cafe-copy">
+      <h2>De plek voor gitaren en een goed glas</h2>
+      <p style="margin-top:22px">Café The Jack is dé plek waar je heen gaat voor een stevig potje gitaren of een heerlijk speciaal biertje. Met regelmaat live muziek van over de hele wereld en nog veel meer: barbecueën, speciaalbiermiddagen, pubquizzen en zelfs bingo.</p>
+      <p>Niets is te gek, zolang het maar gezellig is. Vragen? Mail naar <a href="mailto:info@cafethejack.nl">info@cafethejack.nl</a>.</p>
+      <div class="doen">
+        <div><b>Darten</b><span>Gooi een potje tussen twee biertjes door.</span></div>
+        <div><b>Poolen</b><span>De keu ligt klaar.</span></div>
+        <div><b>Tafelvoetbal</b><span>Voor wie het wil uitvechten.</span></div>
+        <div><b>Arcadekast</b><span>Zelfs een oude arcadekast.</span></div>
+        <div><b>Barbecue</b><span>Ook barbecueën staat op het programma.</span></div>
+        <div><b>Bingo</b><span>Ja, ook in een rockcafé.</span></div>
+      </div>
+    </div>
+    <div class="mosaic">
+      <img src="img/stock-kroeg.jpg" alt="" loading="lazy">
+      <img src="img/stock-darts.jpg" alt="" loading="lazy">
+      <img src="img/stock-pool.jpg" alt="" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section id="bands">
+  <div class="wrap split">
+    <div>
+      <h2>Spelen in The Jack?</h2>
+      <p class="lead" style="margin:16px 0 26px">Bands die graag op het podium van The Jack willen staan, kunnen zich hier melden.</p>
+      <form class="demo" novalidate>
+        <div class="two">
+          <label>Naam band<input name="band" autocomplete="organization"></label>
+          <label>Contactpersoon<input name="naam" autocomplete="name"></label>
+        </div>
+        <div class="two">
+          <label>E-mail<input type="email" name="email" autocomplete="email"></label>
+          <label>Genre<input name="genre"></label>
+        </div>
+        <label>Link naar muziek (Spotify, YouTube, Bandcamp)<input name="link"></label>
+        <label>Bericht<textarea name="bericht"></textarea></label>
+        <button class="btn" type="submit">Aanmelding versturen</button>
+        <div class="msg" role="status">Dit is een voorbeeld: er is niets verstuurd.</div>
+      </form>
+    </div>
+    <div class="news">
+      <h3>Mis geen vette live muziek meer</h3>
+      <p>Schrijf je in voor de nieuwsbrief en hoor als eerste welke bands er naar Stratumseind komen.</p>
+      <form class="demo" novalidate>
+        <label>Je e-mailadres<input type="email" name="email" autocomplete="email"></label>
+        <button class="btn" type="submit">Inschrijven</button>
+        <div class="msg" role="status">Dit is een voorbeeld: er is niets verstuurd.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="info">
+  <div class="wrap info-grid">
+    <div>
+      <h2>Openingstijden</h2>
+      <table class="hours" style="margin-top:24px" id="hours">
+        <tr class="closed" data-d="1"><td>Maandag</td><td>gesloten</td></tr>
+        <tr class="closed" data-d="2"><td>Dinsdag</td><td>gesloten</td></tr>
+        <tr data-d="3"><td>Woensdag</td><td>19:30 – 02:00</td></tr>
+        <tr data-d="4"><td>Donderdag</td><td>19:30 – 02:00</td></tr>
+        <tr data-d="5"><td>Vrijdag</td><td>15:00 – 04:00</td></tr>
+        <tr data-d="6"><td>Zaterdag</td><td>13:00 – 04:00</td></tr>
+        <tr data-d="0"><td>Zondag</td><td>12:00 – 02:00</td></tr>
+      </table>
+      <div class="addr">
+        <div><h3>Adres</h3><p>Café The Jack<br>Stratumseind 55<br>5611 EP Eindhoven</p></div>
+        <div><h3>E-mail</h3><p><a href="mailto:info@cafethejack.nl">info@cafethejack.nl</a></p></div>
+        <div><h3>Met de bus</h3><p>Bus 10, 12, 20, 24, 170, 171, 172 en 173: halte Smalle Haven<br>Bus 10, 20 en 24: halte Bilderdijklaan</p></div>
+      </div>
+    </div>
+    <div class="map">
+      <iframe title="Kaart met de locatie van Café The Jack, Stratumseind 55 in Eindhoven" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Stratumseind%2055%2C%205611%20EP%20Eindhoven&amp;z=16&amp;output=embed"></iframe>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <img class="f-logo" src="img/header-logo.png" alt="The Jack">
+        <p>Rockcafé op Stratumseind 55, Eindhoven.<br>KvK 17240320<br>btw NL001889744B66</p>
+      </div>
+      <div>
+        <h3>Volg The Jack</h3>
+        <ul>
+          <li><a href="https://www.facebook.com/cafethejack/" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.facebook.com/040Rocks" target="_blank" rel="noopener">040Rocks</a></li>
+          <li><a href="https://www.podiuminfo.nl/podium/1988/concerten/The-Jack/Eindhoven/" target="_blank" rel="noopener">Podiuminfo</a></li>
+          <li><a href="https://cafethejack.weticket.io/" target="_blank" rel="noopener">Tickets via WeTicket</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Partners</h3>
+        <ul>
+          <li><a href="http://www.jackdaniels.com" target="_blank" rel="noopener">Jack Daniel's</a></li>
+          <li><a href="http://www.bavaria.nl" target="_blank" rel="noopener">Bavaria</a></li>
+          <li><a href="http://www.coca-cola.nl" target="_blank" rel="noopener">Coca-Cola</a></li>
+          <li><a href="http://www.drumstation.nl" target="_blank" rel="noopener">Drumstation</a></li>
+          <li><a href="http://www.aalstwaalreapk.nl" target="_blank" rel="noopener">Aalst-Waalre APK</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="credit">© Café The Jack. Sfeerfoto's: Unsplash, ter illustratie.</p>
+  </div>
+</footer>
+
+<div class="kw-strip" role="note">Voorbeeld door <b>Kievits Webdesign</b><span class="kw-sep">·</span><a href="https://wa.me/31634268481?text=Hoi%20Marco%2C%20ik%20heb%20de%20nieuwe%20website%20voor%20Caf%C3%A9%20The%20Jack%20gezien." target="_blank" rel="noopener">Interesse? App Marco</a></div>
+<style>.kw-strip{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9999;background:#111;color:#fff;font:500 13px/1.3 system-ui,sans-serif;padding:9px 16px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.3);display:flex;gap:8px;align-items:center}
+.kw-strip b{color:#f0c66b;font-weight:600}.kw-strip a{color:#7ee2a8;font-weight:700;text-decoration:none}.kw-strip a:hover{text-decoration:underline}
+@media (max-width:420px){.kw-strip{font-size:12px;padding:8px 12px}}</style>
+
+<script>
+// Header + mobile menu
+const top_ = document.getElementById('top'), burger = document.querySelector('.burger');
+addEventListener('scroll', () => top_.classList.toggle('solid', scrollY > 40), {passive:true});
+burger.addEventListener('click', () => { const o = top_.classList.toggle('menu-open'); burger.setAttribute('aria-expanded', o); burger.textContent = o ? 'Sluiten' : 'Menu'; });
+document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', () => { top_.classList.remove('menu-open'); burger.setAttribute('aria-expanded', false); burger.textContent = 'Menu'; }));
+
+// Open now? (hours run past midnight)
+const H = {0:['12:00','02:00'],3:['19:30','02:00'],4:['19:30','02:00'],5:['15:00','04:00'],6:['13:00','04:00']};
+(function(){
+  const n = new Date(), mins = n.getHours()*60+n.getMinutes(), m = t => +t.slice(0,2)*60 + +t.slice(3);
+  const today = n.getDay(), yday = (today+6)%7; let txt = null, open = false;
+  if (H[yday] && mins < m(H[yday][1])) { open = true; txt = 'Nu open, tot ' + H[yday][1] + ' uur'; }
+  else if (H[today] && mins >= m(H[today][0])) { open = true; txt = 'Nu open, tot ' + H[today][1] + ' uur'; }
+  else if (H[today]) txt = 'Vandaag open vanaf ' + H[today][0] + ' uur';
+  else { for (let i=1;i<7;i++){ const d=(today+i)%7; if(H[d]){ txt = 'Vandaag gesloten, ' + ['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'][d] + ' weer open vanaf ' + H[d][0] + ' uur'; break; } } }
+  const el = document.getElementById('now'); el.classList.toggle('open', open); el.querySelector('span').textContent = txt;
+  const row = document.querySelector('#hours tr[data-d="'+today+'"]'); if (row) row.classList.add('today');
+})();
+
+// Hide shows that have passed
+(function(){ const t = new Date(); t.setHours(0,0,0,0);
+  document.querySelectorAll('#shows .ticket').forEach(li => { if (new Date(li.dataset.date+'T23:59') < t) li.remove(); }); })();
+
+// Beer list (Untappd, stand 9-12-2026)
+const B = [
+ // [naam, stijl, abv, brouwerij, verpakking, prijs, groep, extra]
+ ['Pilsener','Pilsner','5%','Bavaria','klein glas','3,90','tap'],
+ ['Guinness Draught','Irish dry stout','4,2%','Guinness','25 cl van de tap','4,50','tap'],
+ ['Weihenstephaner Hefeweizen','Hefeweizen','5,4%','Weihenstephaner','25 of 50 cl van de tap, klein glas','4,50','tap'],
+ ['La Chouffe Blonde','Belgian strong ale','8%',"d'Achouffe",'klein glas','5,50','tap'],
+ ['Punk IPA','American IPA','5,2%','BrewDog','25 cl van de tap','5,50','tap'],
+ ['Opgebokt!','Doppelbock','7,5%','Van Moll','klein glas','6,70','tap'],
+ ['Emerald Daze','New England IPA','8%','BrewDog','klein glas','8,80','tap'],
+ ['Rodenbach Fruitage','Fruitbier','3,4%','Brouwerij Rodenbach','25 cl van de tap','4,90','tap'],
+
+ ['Rocket Science','Imperial IPA','7,8%','Nepo Brewing','44 cl blik','12,30','ipa'],
+ ['Rare Sighting','New England IPA','6,3%','Vocation Brewery','44 cl blik','12,10','ipa'],
+ ['Winter In Bangalore','American IPA','6%','Amager Bryghus','44 cl blik','11,00','ipa'],
+ ['Ace High','American IPA','6,5%','Oso Brew Co','44 cl blik','11,60','ipa'],
+ ['Serendipity','New England IPA','6%','Oso Brew Co','44 cl blik','11,90','ipa'],
+ ['The Night of the Blood Orange Moon','Red IPA','6,7%','Verdant Brewing Co','44 cl blik','13,60','ipa'],
+ ['Hazesprayer','Imperial IPA','8%','Verdant Brewing Co','44 cl blik','16,60','ipa'],
+ ['Nebulous Sky','Imperial IPA','8,4%','Verdant Brewing Co','44 cl blik','16,60','ipa'],
+ ['Quadruple Juice Punch','Quadruple IPA','11%','Frontaal Brewing Co.','33 cl blik','8,80','ipa','Gebrouwen met dezelfde mix van Citra, Mosaic en Sabro, maar met nog meer hop en mout: een enorme punch van sappigheid.'],
+ ['Blinding Lights','New England IPA','6,5%','Frontaal Brewing Co.','44 cl blik','11,90','ipa'],
+ ['Typhon (fraise)','Fruited pale ale','5%','Aerofab','44 cl blik','11,30','ipa'],
+ ['Fuga','White IPA','6%','Aerofab','44 cl blik','11,30','ipa'],
+ ['Wild Horizont','New England IPA','6%','HORIZONT Brewing','44 cl blik','11,00','ipa'],
+ ['Signals','American IPA','5,6%','Attic Brew Co.','44 cl blik','10,60','ipa'],
+ ['Summer Memories','White IPA','5,5%','Brouwerij Kees','44 cl blik','10,60','ipa'],
+ ['Kook-Ka-Kaa-Ka','Extra pale ale','5%','Bird Brewery','33 cl blik','7,00','ipa'],
+ ['Underrated','Imperial IPA','8,3%','Anagram Brewery','44 cl blik','13,60','ipa'],
+ ['Hazy Jane','New England IPA','5%','BrewDog','33 cl blik','6,60','ipa'],
+ ['Hazy Jane Tropical','New England IPA','5%','BrewDog','33 cl blik','5,90','ipa'],
+ ['Double Hazy','Imperial IPA','7,2%','BrewDog','44 cl blik','9,30','ipa'],
+ ['Elvis Juice','Fruited IPA','6,5%','BrewDog','33 cl blik','6,80','ipa'],
+
+ ['Dark Harvest','Imperial porter','10%','Vocation Brewery','44 cl blik','14,10','donker'],
+ ['Winter Wizard','Imperial stout','12%','Amager Bryghus','44 cl blik','13,90','donker'],
+ ['Barefoot Bigfoot','American barleywine','11%','vandeStreek bier','33 cl blik','8,40','donker'],
+ ['Trifecta B.A.','Imperial stout','10,5%','Frontaal Brewing Co.','38 cl fles','14,60','donker'],
+ ['Pime Öö','Imperial stout','13,6%','Põhjala','33 cl fles','9,70','donker'],
+ ['Bloodline','Imperial porter','9%','Nurme','44 cl blik','13,20','donker'],
+ ['TORTA','Imperial stout','10,5%','Tuletorn Brewing','44 cl blik','14,90','donker'],
+ ['Dubstep In Dubai','Imperial stout','11%','Amager Bryghus','44 cl blik','14,40','donker'],
+ ['Vanilla Marble.','Imperial stout','11%','Moon Lark Brewery','50 cl blik','17,40','donker'],
+ ['Marble.','Imperial stout','11%','Moon Lark Brewery','50 cl blik','16,70','donker'],
+ ['Captain Blackbird Oak Aged Rum 2026','Imperial stout','10%','Bird Brewery','33 cl blik','9,80','donker'],
+
+ ['150 Watt','Belgische quadrupel','10%','100 Watt Brewery','33 cl fles','7,70','belgisch'],
+ ['Tripel Karmeliet','Belgische tripel','8,4%','Bosteels','33 cl fles','8,50','belgisch'],
+ ['Palm Spéciale','Belgische pale ale','5,2%','Palm','25 cl fles','4,20','belgisch'],
+ ['Hoegaarden Wit','Witbier','4,9%','Hoegaarden','33 cl fles','4,80','belgisch'],
+ ['Delirium Tremens','Belgian strong golden ale','8,5%','Delirium - Huyghe Brewery','33 cl fles','7,30','belgisch'],
+ ['Duvel','Belgian strong golden ale','8,5%','Moortgat','33 cl fles','7,10','belgisch'],
+ ['Brugse Zot','Belgisch blond','6%','De Halve Maan','33 cl fles','7,30','belgisch'],
+ ['OMER.','Belgian strong golden ale','8%','Vander Ghinste','33 cl fles','7,10','belgisch'],
+ ['Gouden Carolus Tripel','Belgische tripel','9%','Het Anker','33 cl fles','7,40','belgisch'],
+ ['Gouden Carolus Classic','Belgian strong dark ale','8,5%','Het Anker','33 cl fles','7,40','belgisch'],
+ ['La Trappe Witte Trappist','Witbier','5,5%','De Koningshoeven','33 cl fles','5,90','belgisch'],
+ ['La Trappe Blond','Blond','6,5%','De Koningshoeven','33 cl fles','6,20','belgisch'],
+ ['La Trappe Dubbel','Dubbel','7%','De Koningshoeven','33 cl fles','6,20','belgisch'],
+ ['La Trappe Tripel','Tripel','8%','De Koningshoeven','33 cl fles','6,90','belgisch'],
+ ['La Trappe Quadrupel','Quadrupel','10%','De Koningshoeven','33 cl fles','7,80','belgisch'],
+
+ ['Lemon Candy','Sour','5%','Frontaal Brewing Co.','33 cl blik','6,70','zuur'],
+ ['Smooth Criminals: Exotic Cream','Smoothie sour','6,5%','Frontaal Brewing Co.','33 cl blik','8,00','zuur'],
+ ['Kriek Max','Kriek','3,5%','Vander Ghinste','25 cl fles','5,50','zuur'],
+ ['Kasteel Rouge','Fruitbier','8%','Honsebrouck','33 cl fles','7,70','zuur'],
+ ['Irish Cider','Cider','4,5%','Magners','33 cl fles','5,90','zuur'],
+
+ ['Trip at the Brain','Pilsner','4,5%','HORIZONT Brewing','44 cl blik','10,80','licht'],
+ ['Wesley','Tarwebier','3,5%','Brouwerij Verstraete','33 cl blik','6,50','licht'],
+ ['Bavaria','Pilsner','5%','Bavaria','30 cl fles','4,20','licht'],
+ ['Corona','Mexicaanse lager','4,5%','Grupo Modelo','33 cl fles','6,90','licht'],
+ ['Desperados','Lager','5,9%','Desperados','33 cl fles','7,40','licht'],
+ ['Bavaria Radler Citroen 2.0%','Radler','2%','Bavaria','33 cl fles','4,20','licht'],
+
+ ['Wanderlust','IPA','0,3%','Van Moll','33 cl blik','6,50','nul'],
+ ['Bavaria 0.0%','Pilsner','0%','Bavaria','33 cl fles','4,20','nul'],
+ ['Bavaria 0.0% Wit','Witbier','0%','Bavaria','33 cl fles','4,50','nul'],
+ ['Bavaria 0.0% Radler Citroen','Radler','0%','Bavaria','33 cl fles','4,50','nul']
+];
+const G = [['alles','Alles'],['tap','Van de tap'],['ipa','IPA & pale ale'],['donker','Stout & porter'],['belgisch','Belgisch & trappist'],['zuur','Zuur, fruit & cider'],['licht','Pils & lager'],['nul','Alcoholvrij']];
+const tabs = document.getElementById('tabs'), list = document.getElementById('beers');
+function show(g){
+  tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.g === g));
+  list.innerHTML = B.filter(b => g === 'alles' || b[6] === g).map(b =>
+    `<li class="beer"><span class="n">${b[0]}</span><span class="p">€ ${b[5]}</span><span class="s">${b[1]}, ${b[2]}, ${b[3]}, ${b[4]}</span>${b[7] ? `<span class="x">${b[7]}</span>` : ''}</li>`).join('');
+}
+tabs.innerHTML = G.map(([k,l]) => `<button role="tab" data-g="${k}" aria-controls="beers" aria-selected="false">${l}<span>${k==='alles'?B.length:B.filter(b=>b[6]===k).length}</span></button>`).join('');
+tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(b.dataset.g); });
+show('tap');
+
+// Demo forms
+document.querySelectorAll('form.demo').forEach(f => f.addEventListener('submit', e => { e.preventDefault(); f.querySelector('.msg').classList.add('show'); }));
+</script>
+<!-- counter --><script data-goatcounter="https://kievits.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><!-- /counter -->
+</body>
+</html>
