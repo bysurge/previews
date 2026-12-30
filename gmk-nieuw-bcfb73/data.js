@@ -59,13 +59,13 @@ window.SITE = {
     titel: "Alles voor uw dak",
     tekst: "Voor particulieren, VvE's en bedrijven. Eerst een gratis inspectie, daarna een vaste prijs in een duidelijke offerte.",
     items: [
-      { naam: "Dakreparatie en lekkage", foto: "img/platdak.webp", pos: "50% 50%",
+      { naam: "Dakreparatie en lekkage", foto: "img/g-dakwerker.webp", pos: "40% 50%",
         tekst: "Dak lek, losse pannen of schade na een storm? We sporen de oorzaak op en lossen het blijvend op. Bij stormschade maken we foto's en een verslag voor uw verzekeraar.",
         punten: ["24/7 spoed", "Bitumen, EPDM en pannen", "Verslag voor de verzekeraar"] },
-      { naam: "Plat dak vervangen", foto: "img/p3.webp", pos: "50% 50%",
+      { naam: "Plat dak vervangen", foto: "img/g-aan-het-werk.webp", pos: "50% 22%",
         tekst: "Lekt uw platte dak steeds vaker, of is de bedekking ouder dan 20 jaar? We vervangen het met bitumen of EPDM, op verzoek meteen met isolatie.",
         punten: ["Bitumen of EPDM", "Inclusief isolatie mogelijk", "Tot 10 jaar garantie"] },
-      { naam: "Pannendaken en nokvorsten", foto: "img/pannen.webp", pos: "50% 40%",
+      { naam: "Pannendaken en nokvorsten", foto: "img/g-pannendak.webp", pos: "50% 45%",
         tekst: "Dakpannen vervangen, verschoven pannen terugleggen, nokvorsten opnieuw vastzetten en vogelprofielen plaatsen.",
         punten: ["Pannen herstellen", "Nokvorsten vastzetten", "Vogelprofielen"] },
       { naam: "Lood, zink en dakgoten", foto: "img/zink.webp", pos: "50% 45%",
@@ -85,10 +85,10 @@ window.SITE = {
     titel: "Recent werk",
     tekst: "Van een aanbouw in de tuin tot een bedrijfsdak van honderden vierkante meters.",
     items: [
-      { foto: "img/p1.webp", label: "Platte daken van een tuinoverkapping", sub: "Plat dak", pos: "50% 55%" },
+      { foto: "img/g-platdak-groot.webp", label: "Groot plat dak in aanleg", sub: "Plat dak", pos: "50% 45%" },
       { foto: "img/p2.webp", label: "Dakkapel met nieuw zinkwerk", sub: "Lood en zink", pos: "50% 50%" },
-      { foto: "img/hero.webp", label: "Bedrijfsdak opnieuw bekleed", sub: "Bitumen", pos: "50% 60%" },
-      { foto: "img/p4.webp", label: "Nieuwe dakbedekking op een uitbouw", sub: "Bitumen", pos: "50% 50%" },
+      { foto: "img/g-stad.webp", label: "Plat dak met lichtkoepel", sub: "Bitumen", pos: "50% 60%" },
+      { foto: "img/g-overkapping.webp", label: "Overkapping en schuur met plat dak", sub: "Plat dak", pos: "45% 50%" },
       { foto: "img/p5.webp", label: "Pannendak met steiger", sub: "Pannendak", pos: "50% 40%" }
     ]
   },
@@ -121,7 +121,7 @@ window.SITE = {
       "Dak Onderhoud GMK is gespecialiseerd in dakreparaties, dakonderhoud en renovaties. Onze vakmensen hebben jarenlange ervaring met alle soorten daken: bitumen, EPDM, pannen, lood en zink.",
       "We leggen de lat hoog. Daarvoor werken we samen met u: transparant, met goede communicatie en duidelijke afspraken. Zo weet u altijd waar u aan toe bent."
     ],
-    foto: "img/over.webp", fotoPos: "50% 50%", fotoAlt: "Dakwerk door Dak Onderhoud GMK op een Amsterdams pannendak",
+    foto: "img/g-over.webp", fotoPos: "46% 50%", fotoAlt: "Dakdekker van Dak Onderhoud GMK op een plat dak met uitzicht over de stad",
     knop: "Neem contact op"
   },
 
